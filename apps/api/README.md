@@ -13,7 +13,7 @@ bun dev
 Or run only the API from this directory:
 
 ```bash
-uv run uvicorn main:app --reload --port 8000
+uv run uvicorn main:app --reload --port 50080
 ```
 
-The health endpoint is available at `http://localhost:8000/api/v1/health`.
+The health endpoint is available at `http://localhost:50080/api/v1/health`.
