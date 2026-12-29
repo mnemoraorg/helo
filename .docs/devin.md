@@ -33,6 +33,8 @@ helo/
 ├── AGENTS.md
 ├── .devin/
 │   ├── rules/
+│   │   ├── principles/
+│   │   │   └── soc.md
 │   │   ├── workflow/
 │   │   │   ├── baseline.md
 │   │   │   ├── branching.md
@@ -75,6 +77,8 @@ Use one file per concern. Devin discovers rules recursively, so larger areas can
 
 ```text
 .devin/rules/
+├── principles/
+│   └── soc.md            # model-decided Separation of Concerns architecture rules
 ├── workflow/
 │   ├── baseline.md        # small always-on implementation and verification rules
 │   ├── branching.md       # model-decided branch/commit/local integration rules
