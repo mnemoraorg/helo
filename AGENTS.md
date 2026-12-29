@@ -9,6 +9,7 @@ These instructions apply across the repository. More specific rules in `.devin/r
 - Follow [`.devin/rules/api/structure.md`](.devin/rules/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/api/` activate for FastAPI, persistence, integrations, testing, and worker tasks.
 - Follow [`.devin/rules/web.md`](.devin/rules/web.md) when working in `apps/web/`.
 - Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
+- Read [`.docs/port.md`](.docs/port.md) before adding, moving, or removing local application or service listeners.
 - `.devin/skills/icm-architect/` is available for designing or restructuring agent-readable process and knowledge workspaces. Use it only when the user asks for that kind of workspace or the task clearly matches it.
 
 ## Product direction
