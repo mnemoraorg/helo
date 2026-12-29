@@ -42,6 +42,7 @@ apps/api/
 - `config/` owns environment parsing and settings validation. Feature code should not read `os.environ` directly.
 - `core/` owns shared technical utilities such as API errors, response helpers, security helpers, logging, and request context. Do not put feature business logic in `core/`.
 - `ext/` owns FastAPI runtime wiring such as lifespan, middleware, dependency providers, and construction of shared external-service clients. Keep business rules out of `ext/`.
+- Within `ext/`, keep middleware implementations in `ext/middleware/`, exception handlers in `ext/exceptions/`, and registration/composition in each package's `__init__.py`.
 - `modules/` owns feature/domain code and business rules. Feature services should not depend on FastAPI request or response objects.
 - `routes/` owns thin HTTP endpoints, `APIRouter` composition, and API versioning.
 - `workers/` owns background automation jobs and reuses services from `modules/`.

@@ -1,7 +1,7 @@
 import re
 from uuid import uuid4
 
-from fastapi import FastAPI, Request
+from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.responses import Response
 
@@ -21,7 +21,3 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
         return response
-
-
-def register_middleware(app: FastAPI) -> None:
-    app.add_middleware(RequestContextMiddleware)
