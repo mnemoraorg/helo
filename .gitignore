@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # Dependencies
 node_modules
 .pnp
@@ -11,6 +9,7 @@ node_modules
 .env.development.local
 .env.test.local
 .env.production.local
+credentials.json
 
 # Testing
 coverage
@@ -26,7 +25,6 @@ coverage
 out/
 build
 dist
-
 
 # Debug
 npm-debug.log*
