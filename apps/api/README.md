@@ -17,3 +17,7 @@ uv run uvicorn main:app --reload --port 50080
 ```
 
 The health endpoint is available at `http://localhost:50080/api/v1/health`.
+
+## API contract
+
+The native Postman resources in [`postman/collections/-v1/`](../../postman/collections/-v1/) document the versioned HTTP contract and runnable examples. Follow the [Postman authoring rules](../../.devin/rules/api/postman.md) when adding or changing endpoints.

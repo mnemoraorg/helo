@@ -39,3 +39,5 @@ Route functions should only:
 Route modules should not own business rules, support automation decisions, or provider logic. Feature services should not depend on FastAPI `Request` or `Response` objects.
 
 Prefer one consistent JSON error shape. Keep feature input/output schemas in the owning module under `modules/<feature>/schemas.py` unless they are purely transport-specific.
+
+When changing a public endpoint contract, update the native Postman resources in the same change; follow the [Postman rules](postman.md).

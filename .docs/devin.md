@@ -44,6 +44,7 @@ helo/
 │   │   │   ├── fastapi.md
 │   │   │   ├── data.md
 │   │   │   ├── integrations.md
+│   │   │   ├── postman.md
 │   │   │   ├── testing.md
 │   │   │   └── workers.md
 │   │   ├── turborepo.md
@@ -85,6 +86,7 @@ Use one file per concern. Devin discovers rules recursively, so larger areas can
 │   ├── fastapi.md         # model-decided FastAPI/HTTP rules
 │   ├── data.md            # model-decided persistence rules
 │   ├── integrations.md    # model-decided external provider rules
+│   ├── postman.md         # model-decided Postman contract rules
 │   ├── testing.md         # model-decided testing rules
 │   └── workers.md         # model-decided worker rules
 ├── turborepo.md           # Bun/Turbo workspace behavior
