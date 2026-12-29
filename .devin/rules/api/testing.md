@@ -7,7 +7,7 @@ trigger: model_decision
 
 - Keep tests under `apps/api/tests/`, organized by unit, integration, and e2e responsibility.
 - Prefer unit tests for feature services, policies, and pure business logic.
-- Prefer integration tests for Flask routes, request validation, response shapes, database behavior, and provider adapters.
+- Prefer integration tests for FastAPI routers, request validation, response models, database behavior, and provider adapters.
 - Reserve e2e tests for critical support-automation flows.
 - Do not use real customer messages, credentials, provider tokens, or personal data in tests.
 - Test behavior rather than implementation details.

@@ -41,8 +41,9 @@ helo/
 │   │   │   └── remote-delivery.md
 │   │   ├── api/
 │   │   │   ├── structure.md
-│   │   │   ├── flask.md
+│   │   │   ├── fastapi.md
 │   │   │   ├── data.md
+│   │   │   ├── integrations.md
 │   │   │   ├── testing.md
 │   │   │   └── workers.md
 │   │   ├── turborepo.md
@@ -81,8 +82,9 @@ Use one file per concern. Devin discovers rules recursively, so larger areas can
 │   └── local-services.md  # model-decided local service lifecycle rules
 ├── api/
 │   ├── structure.md       # glob-activated API ownership and safety rules
-│   ├── flask.md           # model-decided Flask/HTTP rules
+│   ├── fastapi.md         # model-decided FastAPI/HTTP rules
 │   ├── data.md            # model-decided persistence rules
+│   ├── integrations.md    # model-decided external provider rules
 │   ├── testing.md         # model-decided testing rules
 │   └── workers.md         # model-decided worker rules
 ├── turborepo.md           # Bun/Turbo workspace behavior
