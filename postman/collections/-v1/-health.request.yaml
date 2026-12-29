@@ -1,0 +1,11 @@
+$kind: http-request
+name: /health
+description: Checks that the helo API process is running and returns its basic health status. This endpoint is currently unauthenticated and does not verify database, LLM provider, or Google integration availability.
+url: "{{host-api}}/v1/health"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+examples: ./.resources/-health.resources/examples
+order: 1000

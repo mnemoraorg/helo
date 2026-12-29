@@ -1,0 +1,3 @@
+$kind: collection
+name: /v1
+description: Helo version 1 API requests. Folders organize route families; each request contains its complete URL, authentication notes, body when applicable, and saved response examples.
