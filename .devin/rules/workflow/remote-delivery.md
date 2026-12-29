@@ -1,0 +1,17 @@
+---
+description: "Helo remote delivery workflow. Apply when pushing branches, opening or merging pull requests, waiting for CI, or synchronizing remote branches."
+trigger: model_decision
+---
+
+# Remote delivery rules
+
+Use this loop only when remote delivery is explicitly requested:
+
+1. Sync the integration branch with its remote using fast-forward-only updates, then create an intent-specific feature branch.
+2. Implement and verify the requested change; commit only intended files.
+3. Push the feature branch and open a PR targeting the integration branch. Never push directly to `development`, `staging`, or `main`.
+4. Wait for required CI and any repository-required approvals; do not merge with failing checks. In a solo-maintainer repository with no independent reviewer, the PR author may merge after required checks pass if repository rules allow it. GitHub does not accept self-approval.
+5. Merge only after required checks pass and any required approvals are satisfied, preserving individual commits with a merge commit.
+6. Delete the remote and local feature branch, fetch/prune, and fast-forward local branches where possible. Leave the working tree on the integration branch.
+
+If a required CI check, merge, or sync is blocked, report it instead of treating delivery as complete. Local-only commits are not backed up remotely.
