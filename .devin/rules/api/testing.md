@@ -12,4 +12,6 @@ trigger: model_decision
 - Do not use real customer messages, credentials, provider tokens, or personal data in tests.
 - Test behavior rather than implementation details.
 - Keep test fixtures and factories close to the tests that use them.
-- Once a test runner is introduced, document the exact narrow and full test commands here.
+- Run the full API test suite directly with `cd apps/api && uv run pytest`.
+- Run a narrow test file with `cd apps/api && uv run pytest tests/test_initialization.py` (replace the filename as needed).
+- Through Turborepo, run `bun run test` from the repository root; do not use Bun's built-in `bun test` command for the API suite.
