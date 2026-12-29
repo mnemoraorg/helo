@@ -37,7 +37,7 @@ For each public, versioned endpoint being introduced or changed, add or update i
 - Include the exact HTTP method and full URL, `Accept` and `Content-Type` headers when applicable, and any query or path parameters.
 - Include a body for operations that accept one. Use Postman variables for local credentials or private input; explain required and optional fields and relevant constraints in the description.
 - Set authentication deliberately. Do not save real cookies, bearer tokens, provider keys, service tokens, or credentials in collection resources.
-- Add saved response examples for successful responses and each important documented error status. Match the implemented HTTP status, JSON shape, stable error shape, and response body exactly. Helo does not yet have a global response envelope; do not invent one in examples before the API implements it.
+- Add saved response examples for successful responses and each important documented error status. Match the implemented HTTP status, JSON shape, stable error shape, and response body exactly. Helo has a global error envelope shaped as `{ "error": { "code", "message", "details?" } }`, but successful responses are not globally wrapped; do not invent a success envelope.
 - Use synthetic example data only. Prefer `example.test` addresses, synthetic identifiers, and redacted placeholders. Never save real customer messages, support history, personal data, provider responses containing customer data, passwords, session tokens, cookies, or provider keys.
 
 ## Current endpoint notes
