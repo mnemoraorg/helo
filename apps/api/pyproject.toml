@@ -13,3 +13,11 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.5",
 ]
+
+[dependency-groups]
+dev = [
+    "google-auth-oauthlib>=1.6.0",
+    "ipykernel>=7.4.0",
+    "nest-asyncio>=1.6.0",
+    "pydantic-evals>=2.85.0",
+]
