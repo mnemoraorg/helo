@@ -1,0 +1,38 @@
+# Helo repository instructions
+
+## Scope and routing
+
+These instructions apply across the repository. More specific rules in `.devin/rules/` take precedence when their activation conditions match.
+
+- Follow [`.devin/rules/workflow/baseline.md`](.devin/rules/workflow/baseline.md) for baseline implementation and verification behavior; specialized workflow rules in `.devin/rules/workflow/` activate for branching, delivery, promotion, and service-lifecycle tasks.
+- Follow [`.devin/rules/turborepo.md`](.devin/rules/turborepo.md) for Bun, package, script, and Turborepo configuration work.
+- Follow [`.devin/rules/api/structure.md`](.devin/rules/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/api/` activate for FastAPI, persistence, integrations, Postman contracts, testing, and worker tasks.
+- Follow [`.devin/rules/web.md`](.devin/rules/web.md) when working in `apps/web/`.
+- Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
+- Read [`.docs/port.md`](.docs/port.md) before adding, moving, or removing local application or service listeners.
+- `.devin/skills/icm-architect/` is available for designing or restructuring agent-readable process and knowledge workspaces. Use it only when the user asks for that kind of workspace or the task clearly matches it.
+
+## Product direction
+
+Helo is intended to be an open-source, self-hostable customer-support platform that reduces repetitive inbox work with intelligent, knowledge-driven responses. Treat customer messages, support history, customer identity, and provider credentials as sensitive.
+
+## Repository map
+
+- `apps/api/` — uv-managed FastAPI application for `helo-api`, exposed to Turborepo through a thin `package.json` adapter.
+- `packages/` — shared TypeScript, ESLint, and UI packages inherited from the Turborepo scaffold.
+- `.devin/rules/` — Devin-native modular behavior rules.
+- `.devin/skills/` — repository-local Devin skills.
+- `.docs/` — stable product, engineering, and agent-configuration reference material.
+
+This repository is an early scaffold. Starter-template files and documentation may describe applications that no longer exist; inspect the actual tree before acting.
+
+## Engineering rules
+
+- Use Bun for JavaScript/TypeScript workspace operations and uv for Python operations.
+- Inspect existing code, package scripts, and nearby patterns before editing. Reuse existing dependencies and conventions.
+- Prefer the smallest complete change. Do not create speculative directories, packages, abstractions, or placeholder features.
+- Preserve unrelated working-tree changes. Never commit secrets, `.env` files, credentials, build output, generated output, dependency directories, or local state.
+
+## Verification
+
+Run the narrowest relevant checks for each change and report the results. For documentation-only changes, check the changed documentation rather than running application builds.
