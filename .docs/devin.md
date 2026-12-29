@@ -10,7 +10,7 @@ Devin uses different kinds of markdown for different jobs:
 | ------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | `AGENTS.md`                     | Short, cross-tool, always-on project rules and routing | Loaded automatically at session start                                                   |
 | `AGENTS.local.md`               | Personal local rules that should not be committed      | Loaded automatically when present; keep gitignored                                      |
-| `.devin/rules/*.md`             | Devin-native modular rules, one concern per file       | Activated according to each file's frontmatter                                          |
+| `.devin/rules/**/*.md`          | Devin-native modular rules, one concern per file       | Discovered recursively and activated according to each file's frontmatter               |
 | `.devin/global_rules.md`        | One Devin-native always-on rules file                  | Loaded automatically when present                                                       |
 | `.devin/skills/<name>/SKILL.md` | Reusable workflows or methods Devin can invoke         | Used when invoked explicitly or selected because the task matches the skill description |
 | `.docs/`                        | Long-lived human and agent reference material          | Read only when linked, requested, or needed                                             |
@@ -33,9 +33,19 @@ helo/
 ├── AGENTS.md
 ├── .devin/
 │   ├── rules/
-│   │   ├── workflow.md
+│   │   ├── workflow/
+│   │   │   ├── baseline.md
+│   │   │   ├── branching.md
+│   │   │   ├── local-services.md
+│   │   │   ├── promotions.md
+│   │   │   └── remote-delivery.md
+│   │   ├── api/
+│   │   │   ├── structure.md
+│   │   │   ├── flask.md
+│   │   │   ├── data.md
+│   │   │   ├── testing.md
+│   │   │   └── workers.md
 │   │   ├── turborepo.md
-│   │   ├── api.md
 │   │   └── web.md
 │   └── skills/
 │       └── icm-architect/
@@ -59,15 +69,33 @@ The Turborepo-managed block in `AGENTS.md` is generated and may be re-added by T
 
 ## Modular rules in `.devin/rules/`
 
-Use one file per concern:
+Use one file per concern. Devin discovers rules recursively, so larger areas can be split into subdirectories:
 
 ```text
 .devin/rules/
-├── workflow.md       # branch, commit, delivery, verification behavior
-├── turborepo.md      # Bun/Turbo workspace behavior
-├── api.md            # apps/api rules
-└── web.md            # apps/web rules, when the web app exists
+├── workflow/
+│   ├── baseline.md        # small always-on implementation and verification rules
+│   ├── branching.md       # model-decided branch/commit/local integration rules
+│   ├── remote-delivery.md # model-decided push/PR/CI rules
+│   ├── promotions.md      # model-decided staging/release promotion rules
+│   └── local-services.md  # model-decided local service lifecycle rules
+├── api/
+│   ├── structure.md       # glob-activated API ownership and safety rules
+│   ├── flask.md           # model-decided Flask/HTTP rules
+│   ├── data.md            # model-decided persistence rules
+│   ├── testing.md         # model-decided testing rules
+│   └── workers.md         # model-decided worker rules
+├── turborepo.md           # Bun/Turbo workspace behavior
+└── web.md                 # apps/web rules, when the web app exists
 ```
+
+Nesting alone does not reduce token usage. If every nested rule uses the same broad glob, they can still activate together. Token efficiency comes from activation design:
+
+- Keep small baseline rules `always_on` or broadly globbed.
+- Use `model_decision` for specialized instructions that are only sometimes relevant.
+- Use narrower globs for rules truly scoped to one subtree.
+- Do not duplicate the same instruction in multiple rule files.
+- Do not place loose notes in `.devin/rules/`; every markdown file there is treated as a rule.
 
 Rules support frontmatter controlling activation:
 

@@ -4,9 +4,9 @@
 
 These instructions apply across the repository. More specific rules in `.devin/rules/` take precedence when their activation conditions match.
 
-- Follow [`.devin/rules/workflow.md`](.devin/rules/workflow.md) for implementation, verification, commit, and delivery behavior.
+- Follow [`.devin/rules/workflow/baseline.md`](.devin/rules/workflow/baseline.md) for baseline implementation and verification behavior; specialized workflow rules in `.devin/rules/workflow/` activate for branching, delivery, promotion, and service-lifecycle tasks.
 - Follow [`.devin/rules/turborepo.md`](.devin/rules/turborepo.md) for Bun, package, script, and Turborepo configuration work.
-- Follow [`.devin/rules/api.md`](.devin/rules/api.md) when working in `apps/api/`.
+- Follow [`.devin/rules/api/structure.md`](.devin/rules/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/api/` activate for Flask, persistence, testing, and worker tasks.
 - Follow [`.devin/rules/web.md`](.devin/rules/web.md) when working in `apps/web/`.
 - Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
 - `.devin/skills/icm-architect/` is available for designing or restructuring agent-readable process and knowledge workspaces. Use it only when the user asks for that kind of workspace or the task clearly matches it.
