@@ -8,8 +8,8 @@ These ports are assigned for helo local development. A port is not expected to b
 
 ## Port ranges
 
-- `5000X` (`50000`–`50009`) is for client-facing applications and frontends.
-- `5008X` (`50080`–`50089`) is for backend and internal HTTP services.
+- `5000X` (`50000` - `50009`) is for client-facing applications and frontends.
+- `5008X` (`50080` - `50089`) is for backend and internal HTTP services.
 
 No client-facing application exists yet. When one is added, allocate its development port from `5000X`; `50000` is the natural first allocation unless explicitly changed.
 
