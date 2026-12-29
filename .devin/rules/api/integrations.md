@@ -12,6 +12,7 @@ trigger: model_decision
 - Construct Pydantic AI agents and provider clients behind a small integration boundary in `ext/` or a feature-owned adapter. Business services should depend on the narrow capability they need, not on provider-specific objects.
 - Treat prompts, support history, customer messages, generated drafts, and provider responses as sensitive. Do not log them by default.
 - Free and low-cost models may change availability, rate limits, quality, and upstream providers. Handle provider errors and timeouts without exposing sensitive data.
+- `pydantic-evals`, `ipykernel`, and `nest-asyncio` are development-only evaluation and notebook tools. Do not import them from runtime API or worker code.
 - Before production use, review provider data-retention and routing behavior and expose the strictest appropriate privacy controls through configuration.
 
 ## Google APIs
