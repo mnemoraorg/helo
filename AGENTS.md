@@ -17,7 +17,7 @@ Helo is intended to be an open-source, self-hostable customer-support platform t
 
 ## Repository map
 
-- `apps/api/` — uv-managed Python application scaffold for `helo-api`; currently minimal.
+- `apps/api/` — uv-managed FastAPI application for `helo-api`, exposed to Turborepo through a thin `package.json` adapter.
 - `packages/` — shared TypeScript, ESLint, and UI packages inherited from the Turborepo scaffold.
 - `.devin/rules/` — Devin-native modular behavior rules.
 - `.devin/skills/` — repository-local Devin skills.
