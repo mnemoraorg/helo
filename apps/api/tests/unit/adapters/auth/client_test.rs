@@ -3,7 +3,7 @@ use std::time::Duration;
 use axum::{Router, http::StatusCode, routing::get};
 use tokio::net::TcpListener;
 
-use api::{auth::client::AuthClient, error::AppError};
+use api::{adapters::auth::client::AuthClient, error::AppError};
 
 async fn spawn_mock(status: StatusCode, body: &'static str) -> String {
     let app = Router::new().route(

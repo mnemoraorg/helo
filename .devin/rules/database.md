@@ -14,6 +14,7 @@ These rules apply to every helo database schema, including schemas owned by appl
 - Map camelCase application or framework fields to snake_case database columns, such as `createdAt` → `created_at` and `lastRequest` → `last_request`.
 - When a framework generates schema objects, configure its supported field/model mappings so the physical database names remain snake_case.
 - If a framework cannot map a nonconforming generated name, document the exception in the owning service's rule before accepting it.
+- Prefix channel-specific tables with their channel (`email_threads`, `email_messages`, `email_attachments`, `email_mailboxes`). Message-shaped concepts multiply in a support product — internal notes, future chat or SMS channels — so bare names like `messages` become ambiguous fast.
 
 ## Ownership and migrations
 

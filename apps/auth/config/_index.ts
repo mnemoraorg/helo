@@ -3,6 +3,7 @@ import { loadBetterAuthConfig } from "@config/better-auth";
 import { loadCorsConfig } from "@config/cors";
 import { loadDatabaseConfig } from "@config/db";
 import { loadGoogleConfig } from "@config/google";
+import { loadInternalConfig } from "@config/internal";
 
 export function buildConfig() {
   const application = loadApplicationConfig();
@@ -10,6 +11,7 @@ export function buildConfig() {
   const cors = loadCorsConfig();
   const database = loadDatabaseConfig();
   const google = loadGoogleConfig();
+  const internal = loadInternalConfig();
 
   if (betterAuth.cookieDomain) {
     const cookieDomain = betterAuth.cookieDomain.replace(/^\./, "");
@@ -34,6 +36,7 @@ export function buildConfig() {
     cors,
     database,
     google,
+    internal,
   };
 }
 

@@ -23,6 +23,10 @@ export type DatabaseConfig = {
   url: string;
 };
 
+export type InternalConfig = {
+  serviceSecret: string | undefined;
+};
+
 export type GoogleConfig = {
   clientId: string;
   clientSecret: string;

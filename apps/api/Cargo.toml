@@ -6,13 +6,16 @@ default-run = "api"
 
 [dependencies]
 axum = "0.8"
+base64 = "0.22"
 chrono = { version = "0.4.46", features = ["serde"] }
 diesel = { version = "2.4", default-features = false, features = ["chrono", "postgres", "r2d2", "uuid"] }
 diesel_migrations = "2.4.0"
 dotenvy = "0.15"
 pq-sys = { version = "0.7", default-features = false, features = ["bundled"] }
-reqwest = { version = "0.13.6", default-features = false, features = ["rustls", "json"] }
+reqwest = { version = "0.13.6", default-features = false, features = ["rustls", "json", "query"] }
+rust-s3 = { version = "=0.38.0", default-features = false, features = ["tokio-rustls-tls", "fail-on-err"] }
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
 tower-http = { version = "0.6", features = ["cors", "request-id"] }

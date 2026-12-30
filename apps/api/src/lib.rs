@@ -1,9 +1,10 @@
-pub mod auth;
+pub mod adapters;
 #[path = "../config/mod.rs"]
 pub mod config;
 pub mod db;
 pub mod domain;
 pub mod error;
+pub mod extractors;
 pub mod middleware;
 pub mod routes;
 pub mod state;
