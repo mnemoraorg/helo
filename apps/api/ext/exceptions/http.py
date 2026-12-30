@@ -16,10 +16,12 @@ def _error_code(status_code: int) -> str:
 
 
 async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
+    error_code = _error_code(exc.status_code)
+    request.state.error_code = error_code
     message = exc.detail if isinstance(exc.detail, str) else "Request failed"
     details = None if exc.detail is None or isinstance(exc.detail, str) else exc.detail
     return JSONResponse(
         status_code=exc.status_code,
-        content=error_payload(_error_code(exc.status_code), message, jsonable_encoder(details)),
+        content=error_payload(error_code, message, jsonable_encoder(details)),
         headers=exc.headers,
     )

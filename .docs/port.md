@@ -2,9 +2,10 @@
 
 These ports are assigned for helo local development. A port is not expected to be listening unless its corresponding application or service is running.
 
-| Service |    Port | Local address            | Configuration           |
-| ------- | ------: | ------------------------ | ----------------------- |
-| API     | `50080` | <http://localhost:50080> | `apps/api/package.json` |
+| Service |    Port | Local address            | Configuration            |
+| ------- | ------: | ------------------------ | ------------------------ |
+| API     | `50080` | <http://localhost:50080> | `apps/api/package.json`  |
+| Auth    | `50081` | <http://localhost:50081> | `apps/auth/package.json` |
 
 ## Port ranges
 

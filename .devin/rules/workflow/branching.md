@@ -18,6 +18,12 @@ trigger: model_decision
 
 Use `<type>(<scope>): <imperative summary>`, for example `feat(api): draft support responses`. Omit an unnecessary scope. Use a concise subject, followed by a blank line and `-` bullets describing what changed and why. Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`. For breaking changes, append `!` and include a `BREAKING CHANGE:` footer. Pull-request titles use the same Conventional Commit format. Preserve individual commits with a merge commit rather than squashing them.
 
+Merge commits are commits too:
+
+- Never accept generated subjects such as `Merge pull request #...`.
+- Give every integration, promotion, or PR merge commit an explicit Conventional Commit subject that summarizes the delivered intent.
+- Use the merge body to summarize meaningful included changes and validation when useful.
+
 ## Local loop
 
 Run this loop for retained work:

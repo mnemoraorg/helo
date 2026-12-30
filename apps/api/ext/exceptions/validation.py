@@ -19,6 +19,7 @@ def _validation_error_details(exc: RequestValidationError) -> Any:
 async def request_validation_error_handler(
     request: Request, exc: RequestValidationError
 ) -> JSONResponse:
+    request.state.error_code = "validation_error"
     return JSONResponse(
         status_code=422,
         content=error_payload(
