@@ -53,34 +53,72 @@ impl<P: TokenProvider> GmailClient<P> {
             .header(header::AUTHORIZATION, format!("Bearer {token}"))
     }
 
-    /// Executes a request; on 401 refreshes the token once through the
-    /// provider and retries once. Access tokens expire after ~1 hour while
-    /// a full sync of a large mailbox can take longer, so expiry mid-sync
-    /// is expected rather than exceptional.
+    /// Executes a request with the two transient-failure responses Gmail
+    /// expects callers to handle:
+    ///
+    /// - 401: access tokens expire after ~1 hour while a sync can run
+    ///   longer, so expiry mid-sync is expected. Refresh once through the
+    ///   provider and retry.
+    /// - 429 / quota-403: quota is a signal to respond to, not a wall.
+    ///   Back off exponentially and retry; the per-minute window resets
+    ///   quickly, so a few attempts usually suffice.
     async fn execute(
         &self,
         build: impl Fn(&str) -> reqwest::RequestBuilder,
     ) -> Result<reqwest::Response, GmailError> {
-        let token = self.token.read().await.clone();
-        let response = build(&token).send().await.map_err(|error| {
-            tracing::warn!(%error, "gmail request failed");
-            GmailError::Unavailable
-        })?;
+        const MAX_QUOTA_RETRIES: u32 = 4;
 
-        if response.status() != reqwest::StatusCode::UNAUTHORIZED {
+        let mut refreshed = false;
+        let mut quota_retries = 0u32;
+        let mut backoff = Duration::from_secs(2);
+
+        loop {
+            let token = self.token.read().await.clone();
+            let response = build(&token).send().await.map_err(|error| {
+                tracing::warn!(%error, "gmail request failed");
+                GmailError::Unavailable
+            })?;
+            let status = response.status();
+
+            if status == reqwest::StatusCode::UNAUTHORIZED && !refreshed {
+                refreshed = true;
+                let fresh = self.provider.fresh_access_token().await.inspect_err(|error| {
+                    tracing::warn!(%error, "gmail token refresh failed");
+                })?;
+                tracing::info!("gmail access token refreshed after 401");
+                *self.token.write().await = fresh;
+                continue;
+            }
+
+            if (status == reqwest::StatusCode::TOO_MANY_REQUESTS
+                || status == reqwest::StatusCode::FORBIDDEN)
+                && quota_retries < MAX_QUOTA_RETRIES
+            {
+                let body = response.text().await.unwrap_or_default();
+                let quota_related = status == reqwest::StatusCode::TOO_MANY_REQUESTS
+                    || body.contains("rateLimitExceeded")
+                    || body.contains("userRateLimitExceeded")
+                    || body.contains("quotaExceeded")
+                    || body.contains("Quota exceeded");
+
+                if quota_related {
+                    quota_retries += 1;
+                    tracing::warn!(
+                        attempt = quota_retries,
+                        backoff_ms = backoff.as_millis() as u64,
+                        "gmail quota hit; backing off"
+                    );
+                    tokio::time::sleep(backoff).await;
+                    backoff = (backoff * 2).min(Duration::from_secs(60));
+                    continue;
+                }
+
+                tracing::warn!(%status, body = %body.chars().take(300).collect::<String>(), "gmail request errored");
+                return Err(GmailError::Unavailable);
+            }
+
             return Ok(response);
         }
-
-        let fresh = self.provider.fresh_access_token().await.inspect_err(|error| {
-            tracing::warn!(%error, "gmail token refresh failed");
-        })?;
-        tracing::info!("gmail access token refreshed after 401");
-        *self.token.write().await = fresh.clone();
-
-        build(&fresh).send().await.map_err(|error| {
-            tracing::warn!(%error, "gmail request failed after token refresh");
-            GmailError::Unavailable
-        })
     }
 
     pub async fn get_profile(&self) -> Result<GmailProfile, GmailError> {

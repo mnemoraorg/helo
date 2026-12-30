@@ -49,7 +49,14 @@ struct PendingUpload {
     mime_type: String,
 }
 
-const THREAD_FETCH_DELAY_MS: u64 = 1200;
+const THREAD_FETCH_DELAY_MS: u64 = 100;
+
+/// Bounds the initial backfill to the most recently active threads.
+/// Deeper history is not required for correctness: the baseline historyId
+/// marks present state, incremental sync captures everything going forward,
+/// and any ancient thread that reactivates is re-fetched wholesale at that
+/// moment. Gmail remains the store of record for deep history.
+const INITIAL_SYNC_MAX_PAGES: usize = 3;
 
 #[derive(Debug, thiserror::Error)]
 #[error("mailbox sync failed")]
@@ -121,20 +128,36 @@ impl MailSyncService {
 
         let mut page_token: Option<String> = None;
         let mut thread_count = 0usize;
+        let mut failed_count = 0usize;
+        let mut pages = 0usize;
         loop {
             let page = gmail.list_threads(page_token.as_deref()).await.map_err(|error| {
                 tracing::warn!(%error, "gmail thread listing failed");
                 SyncFailure
             })?;
+            pages += 1;
             for thread_ref in &page.threads {
-                self.sync_thread(gmail, mailbox, &thread_ref.id).await?;
+                if let Err(error) = self.sync_thread(gmail, mailbox, &thread_ref.id).await {
+                    failed_count += 1;
+                    tracing::warn!(%error, thread_id = %thread_ref.id, "thread sync failed; continuing");
+                }
                 thread_count += 1;
+                if thread_count % 25 == 0 {
+                    tracing::info!(mailbox_id = %mailbox.id, threads = thread_count, "full sync progress");
+                }
                 tokio::time::sleep(std::time::Duration::from_millis(THREAD_FETCH_DELAY_MS)).await;
+            }
+            if pages >= INITIAL_SYNC_MAX_PAGES {
+                tracing::info!(mailbox_id = %mailbox.id, pages, "initial backfill capped; deeper history stays lazy");
+                break;
             }
             match page.next_page_token {
                 Some(token) => page_token = Some(token),
                 None => break,
             }
+        }
+        if failed_count > 0 {
+            tracing::warn!(mailbox_id = %mailbox.id, failed = failed_count, "some threads failed during full sync");
         }
 
         self.record_sync_state(mailbox, &profile.history_id, Some(&profile.email_address))
