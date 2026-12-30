@@ -168,7 +168,14 @@ impl<P: TokenProvider> GmailClient<P> {
             })
             .await?;
 
-        if response.status() == reqwest::StatusCode::GONE {
+        // Gmail answers an expired or unknown history cursor with either
+        // 410 GONE or 404 NOT_FOUND. Since users/me/history itself always
+        // exists, a 404 here unambiguously means the cursor is dead — both
+        // signal the caller to fall back to a full resync.
+        if matches!(
+            response.status(),
+            reqwest::StatusCode::GONE | reqwest::StatusCode::NOT_FOUND
+        ) {
             return Err(GmailError::HistoryExpired);
         }
         self.parse_json_response(response).await
