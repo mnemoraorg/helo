@@ -3,7 +3,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import type { Context, Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 
-import type { GoogleTokenService } from "@/tokens/google";
+import type { GoogleTokenService } from "@/modules/tokens/google/service";
 
 export type InternalDependencies = {
   serviceSecret: string | undefined;

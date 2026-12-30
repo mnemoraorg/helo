@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 
 import type { AuthAppConfig } from "@config/_index";
 import type { createPostgresDatabase } from "@/db/postgres/client";
-import { userModel } from "@/user";
+import { userModel } from "@/models/user";
 
 type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"];
 

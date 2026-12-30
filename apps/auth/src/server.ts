@@ -2,9 +2,9 @@ import { buildConfig } from "@config/_index";
 import { createApp } from "@/app";
 import { createAuth } from "@/auth/better-auth";
 import { createPostgresDatabase } from "@/db/postgres/client";
-import { createGoogleAccountStore } from "@/tokens/google-account-store";
-import { createGoogleRefresher } from "@/tokens/google-refresher";
-import { createGoogleTokenService } from "@/tokens/google";
+import { createGoogleAccountStore } from "@/modules/tokens/google/account-store";
+import { createGoogleRefresher } from "@/modules/tokens/google/refresher";
+import { createGoogleTokenService } from "@/modules/tokens/google/service";
 
 export async function startServer() {
   const config = buildConfig();

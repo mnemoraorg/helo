@@ -37,6 +37,13 @@ globs: "apps/auth/**"
 - Error semantics use the helo envelope: wrong or missing bearer is `401`, missing `authUserId` is `400`, no linked Google account is `404`, no offline access (no refresh token) is `409`, and a rejected Google refresh is `502` — a rejected refresh usually means the user revoked access and must re-consent.
 - Token ownership stays in this service: domain services must not read `auth.account` directly, copy OAuth client credentials, or implement their own refresh logic.
 
+## Module layout
+
+- `src/modules/` owns feature modules. Provider-specific token logic lives in `src/modules/tokens/<provider>/` — currently only `google/` with `service.ts` (freshness decisions), `account-store.ts` (persistence adapter), and `refresher.ts` (provider HTTP adapter). Add parallel provider directories when new sign-in or mailbox providers arrive; do not branch provider logic with conditionals inside an existing provider's files.
+- `src/models/` owns table and schema mapping definitions such as the BetterAuth user model.
+- `src/http/routes/` owns thin transport handlers; keep token-refresh decisions and provider HTTP details inside the owning module.
+- Row-shaped types belong to their persistence adapter, not the service logic that consumes them.
+
 ## Runtime and persistence
 
 - Use Bun for scripts and TypeScript execution.

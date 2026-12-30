@@ -1,9 +1,15 @@
 import { sql } from "kysely";
 
 import type { createPostgresDatabase } from "@/db/postgres/client";
-import type { GoogleAccountRow } from "@/tokens/google";
 
 type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"];
+
+export type GoogleAccountRow = {
+  id: string;
+  access_token: string | null;
+  access_token_expires_at: Date | null;
+  refresh_token: string | null;
+};
 
 export type GoogleAccountStore = {
   findAccount(authUserId: string): Promise<GoogleAccountRow | null>;

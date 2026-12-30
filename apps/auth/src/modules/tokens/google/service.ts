@@ -1,12 +1,5 @@
-import type { GoogleAccountStore } from "@/tokens/google-account-store";
-import type { GoogleRefresher } from "@/tokens/google-refresher";
-
-export type GoogleAccountRow = {
-  id: string;
-  access_token: string | null;
-  access_token_expires_at: Date | null;
-  refresh_token: string | null;
-};
+import type { GoogleAccountStore } from "@/modules/tokens/google/account-store";
+import type { GoogleRefresher } from "@/modules/tokens/google/refresher";
 
 export type GoogleTokenResult =
   | { ok: true; accessToken: string; expiresAt: Date | null }
