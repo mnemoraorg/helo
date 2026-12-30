@@ -45,12 +45,18 @@ helo/
 │   │   │   └── structure.md
 │   │   ├── api/
 │   │   │   ├── structure.md
+│   │   │   ├── persistence.md
+│   │   │   ├── auth-integration.md
+│   │   │   ├── postman.md
+│   │   │   └── testing.md
+│   │   ├── ai/
+│   │   │   ├── structure.md
 │   │   │   ├── fastapi.md
 │   │   │   ├── data.md
 │   │   │   ├── integrations.md
-│   │   │   ├── postman.md
 │   │   │   ├── testing.md
 │   │   │   └── workers.md
+│   │   ├── database.md
 │   │   ├── turborepo.md
 │   │   └── web.md
 │   └── skills/
@@ -88,13 +94,19 @@ Use one file per concern. Devin discovers rules recursively, so larger areas can
 │   ├── promotions.md      # model-decided staging/release promotion rules
 │   └── local-services.md  # model-decided local service lifecycle rules
 ├── api/
-│   ├── structure.md       # glob-activated API ownership and safety rules
+│   ├── structure.md       # glob-activated Rust API ownership and safety rules
+│   ├── persistence.md     # model-decided Diesel persistence rules
+│   ├── auth-integration.md # model-decided auth-service integration rules
+│   ├── postman.md         # model-decided Postman contract rules
+│   └── testing.md         # model-decided Rust testing rules
+├── ai/
+│   ├── structure.md       # glob-activated AI service ownership and safety rules
 │   ├── fastapi.md         # model-decided FastAPI/HTTP rules
 │   ├── data.md            # model-decided persistence rules
 │   ├── integrations.md    # model-decided external provider rules
-│   ├── postman.md         # model-decided Postman contract rules
 │   ├── testing.md         # model-decided testing rules
 │   └── workers.md         # model-decided worker rules
+├── database.md            # model-decided cross-service database rules
 ├── turborepo.md           # Bun/Turbo workspace behavior
 └── web.md                 # apps/web rules, when the web app exists
 ```

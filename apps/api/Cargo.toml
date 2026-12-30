@@ -1,0 +1,31 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2024"
+default-run = "api"
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4.46", features = ["serde"] }
+diesel = { version = "2.4", default-features = false, features = ["chrono", "postgres", "r2d2", "uuid"] }
+diesel_migrations = "2.4.0"
+dotenvy = "0.15"
+pq-sys = { version = "0.7", default-features = false, features = ["bundled"] }
+reqwest = { version = "0.13.6", default-features = false, features = ["rustls", "json", "query"] }
+rust-s3 = { version = "=0.38.0", default-features = false, features = ["tokio-rustls-tls", "fail-on-err"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+tower-http = { version = "0.6", features = ["cors", "request-id"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.30.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+postgresql_embedded = "0.22.0"
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }

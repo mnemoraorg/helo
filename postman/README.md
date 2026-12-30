@@ -16,7 +16,7 @@ Keep credentials, provider tokens, cookies, and customer data out of committed c
 
 ## Try the health request
 
-1. Start the API with `bun dev` from the repository root, or `uv run uvicorn main:app --no-access-log --reload --port 50080` from `apps/api/`.
+1. Start the API with `bun dev` from the repository root, or `cargo run` from `apps/api/`.
 2. Select the local environment containing `host-api`.
 3. Run **`/health`** in the `/v1` collection.
 4. Expect a `200 OK` response matching the saved synthetic example:

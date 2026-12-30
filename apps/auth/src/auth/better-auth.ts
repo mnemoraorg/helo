@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 
 import type { AuthAppConfig } from "@config/_index";
 import type { createPostgresDatabase } from "@/db/postgres/client";
-import { userModel } from "@/user";
+import { userModel } from "@/models/user";
 
 type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"];
 
@@ -68,6 +68,9 @@ export function createAuth(authDatabase: AuthDatabase, config: AuthAppConfig) {
       google: {
         clientId: config.google.clientId,
         clientSecret: config.google.clientSecret,
+        accessType: "offline",
+        prompt: "consent",
+        scope: ["https://www.googleapis.com/auth/gmail.modify"],
       },
     },
     emailAndPassword: {

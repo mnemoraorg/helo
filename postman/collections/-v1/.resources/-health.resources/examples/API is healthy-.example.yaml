@@ -18,6 +18,7 @@ response:
     type: json
     content: |-
       {
-        "status": "ok"
+        "status": "ok",
+        "service": "helo-api"
       }
 order: 1000
