@@ -12,10 +12,6 @@ class Settings(BaseSettings):
 
     database_url: SecretStr | None = None
 
-    google_client_id: str = ""
-    google_client_secret: SecretStr | None = None
-    google_refresh_token: SecretStr | None = None
-
     openrouter_api_key: SecretStr | None = None
     classifier_model: str = ""
     agent_model: str = ""

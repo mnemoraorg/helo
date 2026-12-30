@@ -41,6 +41,8 @@ helo/
 │   │   │   ├── local-services.md
 │   │   │   ├── promotions.md
 │   │   │   └── remote-delivery.md
+│   │   ├── auth/
+│   │   │   └── structure.md
 │   │   ├── api/
 │   │   │   ├── structure.md
 │   │   │   ├── fastapi.md

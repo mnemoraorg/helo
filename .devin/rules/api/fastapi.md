@@ -27,6 +27,13 @@ routes/
 
 Expose endpoints under `/api/v1/...` using `APIRouter` composition.
 
+## Logging
+
+- Use the application access logger for request logs. It may log request IDs, methods, paths without query strings, statuses, safe error codes, and durations.
+- Never log request or response bodies, full query strings, authorization headers, cookies, provider keys, validation input values, customer messages, or personal data.
+- Disable uvicorn's duplicate access log with `--no-access-log` in run commands so raw query strings are not logged outside the application logger.
+- Log unexpected exception tracebacks only in server-side error logs and correlate them to access logs with the same request ID.
+
 ## Endpoint boundaries
 
 Route functions should only:
