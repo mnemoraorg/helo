@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "uv run uvicorn main:app --reload --port 50080",
+    "dev": "uv run uvicorn main:app --no-access-log --reload --port 50080",
     "test": "uv run pytest"
   }
 }
