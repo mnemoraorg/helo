@@ -20,7 +20,7 @@ apps/api/
 ├── src/
 │   ├── main.rs                # Loads config, creates the optional DB pool, starts server
 │   ├── lib.rs                 # Builds the Axum Router for tests and runtime
-│   ├── error.rs               # AppError to HTTP status and JSON responses
+│   ├── error/                 # Error taxonomy in mod.rs, HTTP rendering in response.rs
 │   ├── middleware/            # Request logging and shared HTTP middleware
 │   ├── state.rs               # Shared AppState passed to handlers
 │   ├── db/                    # Shared PostgreSQL pool and blocking connection helper
