@@ -1,8 +1,8 @@
 import { describe, expect, it, mock } from "bun:test";
 
-import { createGoogleTokenService } from "@/tokens/google";
-import type { GoogleAccountRow } from "@/tokens/google";
-import type { GoogleRefreshOutcome } from "@/tokens/google-refresher";
+import { createGoogleTokenService } from "@/modules/google/tokens/service";
+import type { GoogleAccountRow } from "@/modules/google/tokens/account-store";
+import type { GoogleRefreshOutcome } from "@/modules/google/tokens/refresher";
 
 const NOW = 1_700_000_000_000;
 

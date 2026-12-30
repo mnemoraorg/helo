@@ -1,8 +1,8 @@
 import { describe, expect, it, mock } from "bun:test";
 
 import { createApp } from "@/app";
-import { createGoogleTokenService } from "@/tokens/google";
-import type { GoogleTokenResult } from "@/tokens/google";
+import { createGoogleTokenService } from "@/modules/google/tokens/service";
+import type { GoogleTokenResult } from "@/modules/google/tokens/service";
 
 const cors = {
   allowedHeaders: ["Content-Type", "Authorization"],
