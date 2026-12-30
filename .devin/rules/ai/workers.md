@@ -1,9 +1,9 @@
 ---
-description: "Helo API worker rules. Apply when changing background jobs, automation workers, scheduling, queues, or asynchronous support-processing behavior."
+description: "Helo AI service worker rules. Apply when changing background jobs, automation workers, scheduling, queues, or asynchronous support-processing behavior."
 trigger: model_decision
 ---
 
-# API worker rules
+# AI service worker rules
 
 - `workers/` owns background automation jobs and worker entrypoints.
 - Workers should compose configuration, infrastructure, and feature services; keep entrypoints small.

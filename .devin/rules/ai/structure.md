@@ -1,20 +1,20 @@
 ---
-description: "Helo API structure, runtime, ownership, and safety rules"
+description: "Helo AI service structure, runtime, ownership, and safety rules"
 trigger: glob
-globs: "apps/api/**"
+globs: "apps/ai/**"
 ---
 
-# API structure rules
+# AI service structure rules
 
 ## Runtime and layout
 
-- `apps/api/` is a uv-managed Python application named `helo-api`.
+- `apps/ai/` is a uv-managed Python application named `helo-ai`.
 - Python `>=3.14` is required; `.python-version` pins `3.14`.
 - FastAPI is the chosen HTTP framework.
 - Use `uv` for Python environment, dependency, and run operations. Prefer `uv add` for dependencies instead of editing `pyproject.toml` dependency arrays by hand.
 - The project uses `--no-package`. Do not add a build backend, top-level `helo_api/` package, or `src/` layout unless the user explicitly revisits those decisions.
-- `apps/api/package.json` is only a thin Turborepo task adapter that invokes `uv`. Do not use it for Python dependencies; Python dependencies belong in `pyproject.toml` and `uv.lock`.
-- Run Python, FastAPI, test, and worker commands with `apps/api/` as the working directory, and make deployment entrypoints do the same.
+- `apps/ai/package.json` is only a thin Turborepo task adapter that invokes `uv`. Do not use it for Python dependencies; Python dependencies belong in `pyproject.toml` and `uv.lock`.
+- Run Python, FastAPI, test, and worker commands with `apps/ai/` as the working directory, and make deployment entrypoints do the same.
 - Add `__init__.py` to importable Python directories; do not rely on namespace-package behavior for application code.
 - Treat customer-support data as sensitive. Never commit or log secrets, credentials, provider tokens, customer messages, or personal data.
 
@@ -23,7 +23,7 @@ globs: "apps/api/**"
 Use the flat application layout:
 
 ```text
-apps/api/
+apps/ai/
 ├── package.json  # Turborepo task adapter
 ├── main.py       # create_app() and application composition
 ├── config/       # environment and configuration loading

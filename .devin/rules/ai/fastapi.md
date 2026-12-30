@@ -1,9 +1,9 @@
 ---
-description: "Helo FastAPI HTTP rules. Apply when changing main.py, FastAPI app composition, routes, routers, versioning, request parsing, response models, dependencies, middleware, or API error handling."
+description: "Helo AI service FastAPI HTTP rules. Apply when changing main.py, FastAPI app composition, routes, routers, versioning, request parsing, response models, dependencies, middleware, or API error handling."
 trigger: model_decision
 ---
 
-# FastAPI HTTP rules
+# AI service FastAPI HTTP rules
 
 ## Application composition
 

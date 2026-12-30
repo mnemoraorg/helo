@@ -1,0 +1,9 @@
+{
+  "name": "helo-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "uv run uvicorn main:app --no-access-log --reload --port 50082",
+    "test": "uv run pytest"
+  }
+}

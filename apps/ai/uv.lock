@@ -641,7 +641,7 @@ wheels = [
 ]
 
 [[package]]
-name = "helo-api"
+name = "helo-ai"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

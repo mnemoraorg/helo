@@ -1,9 +1,9 @@
 ---
-description: "Helo API persistence rules. Apply when changing database configuration, migrations, ORM models, repositories, sessions, or persistence boundaries."
+description: "Helo AI service persistence rules. Apply when changing database configuration, migrations, ORM models, repositories, sessions, or persistence boundaries."
 trigger: model_decision
 ---
 
-# API persistence rules
+# AI service persistence rules
 
 - `db/` owns database connection/session setup, shared database base objects, migration configuration, and migrations.
 - `psycopg[binary]` is installed as the PostgreSQL driver. No ORM or migration framework has been chosen yet; inspect product requirements and current dependencies before introducing one.

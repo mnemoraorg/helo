@@ -6,7 +6,8 @@ These instructions apply across the repository. More specific rules in `.devin/r
 
 - Follow [`.devin/rules/workflow/baseline.md`](.devin/rules/workflow/baseline.md) for baseline implementation and verification behavior; specialized workflow rules in `.devin/rules/workflow/` activate for branching, delivery, promotion, and service-lifecycle tasks.
 - Follow [`.devin/rules/turborepo.md`](.devin/rules/turborepo.md) for Bun, package, script, and Turborepo configuration work.
-- Follow [`.devin/rules/api/structure.md`](.devin/rules/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/api/` activate for FastAPI, persistence, integrations, Postman contracts, testing, and worker tasks.
+- Follow [`.devin/rules/ai/structure.md`](.devin/rules/ai/structure.md) when working in `apps/ai/`; specialized AI service rules in `.devin/rules/ai/` activate for FastAPI, persistence, integrations, testing, and worker tasks.
+- Follow [`.devin/rules/api/postman.md`](.devin/rules/api/postman.md) when changing the versioned HTTP contract or Postman resources.
 - Follow [`.devin/rules/auth/structure.md`](.devin/rules/auth/structure.md) when working in `apps/auth/`.
 - Follow [`.devin/rules/web.md`](.devin/rules/web.md) when working in `apps/web/`.
 - Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
@@ -19,7 +20,7 @@ Helo is intended to be an open-source, self-hostable customer-support platform t
 
 ## Repository map
 
-- `apps/api/` — uv-managed FastAPI application for `helo-api`, exposed to Turborepo through a thin `package.json` adapter.
+- `apps/ai/` — uv-managed FastAPI application for `helo-ai`, the AI-engineering service, exposed to Turborepo through a thin `package.json` adapter.
 - `apps/auth/` — standalone Bun/Hono BetterAuth authentication service for `helo-auth`.
 - `packages/` — shared TypeScript, ESLint, and UI packages inherited from the Turborepo scaffold.
 - `.devin/rules/` — Devin-native modular behavior rules.
