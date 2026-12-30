@@ -130,7 +130,9 @@ impl GmailClient {
         response: reqwest::Response,
     ) -> Result<T, GmailError> {
         if !response.status().is_success() {
-            tracing::warn!(status = %response.status(), "gmail request errored");
+            let status = response.status();
+            let body = response.text().await.unwrap_or_default();
+            tracing::warn!(%status, body = %body.chars().take(300).collect::<String>(), "gmail request errored");
             return Err(GmailError::Unavailable);
         }
         response.json().await.map_err(|error| {

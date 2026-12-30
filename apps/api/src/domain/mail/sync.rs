@@ -8,7 +8,7 @@ use crate::adapters::gmail::extract::{
     extract_attachments, extract_body_text, header, parse_from_header,
 };
 use crate::adapters::gmail::types::GmailMessage;
-use crate::adapters::storage::client::ObjectStore;
+use crate::adapters::cloudflare::r2::client::ObjectStore;
 use crate::db::{DbPool, with_connection};
 use crate::domain::mail::repository::list_mailboxes::{SyncableMailbox, list_mailboxes};
 use crate::domain::mail::repository::update_attachment_object_key::update_attachment_object_key;
@@ -48,6 +48,8 @@ struct PendingUpload {
     gmail_attachment_id: String,
     mime_type: String,
 }
+
+const THREAD_FETCH_DELAY_MS: u64 = 1200;
 
 #[derive(Debug, thiserror::Error)]
 #[error("mailbox sync failed")]
@@ -123,6 +125,7 @@ impl MailSyncService {
             for thread_ref in &page.threads {
                 self.sync_thread(gmail, mailbox, &thread_ref.id).await?;
                 thread_count += 1;
+                tokio::time::sleep(std::time::Duration::from_millis(THREAD_FETCH_DELAY_MS)).await;
             }
             match page.next_page_token {
                 Some(token) => page_token = Some(token),

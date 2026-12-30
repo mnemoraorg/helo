@@ -6,7 +6,7 @@ use tokio::net::TcpListener;
 use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 
 use api::{
-    adapters::{auth::tokens::TokenDoorClient, storage::client::ObjectStore},
+    adapters::{auth::tokens::TokenDoorClient, cloudflare::r2::client::ObjectStore},
     build_router,
     config::Config,
     domain::mail::sync::MailSyncService,
