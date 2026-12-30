@@ -42,7 +42,7 @@ For each public, versioned endpoint being introduced or changed, add or update i
 
 ## Current endpoint notes
 
-- `GET {{host-api}}/v1/health`: unauthenticated health check; no request body. It currently confirms that the API process can serve requests and returns `{"status":"ok"}`. It does not verify PostgreSQL, OpenRouter, Google APIs, or worker availability.
+- `GET {{host-api}}/v1/health`: unauthenticated health check; no request body. It confirms that the API process can serve requests and returns `{"status":"ok","service":"helo-api"}`. It is process liveness only and does not verify PostgreSQL, the auth service, or any other dependency.
 
 ## Editing and verification
 
