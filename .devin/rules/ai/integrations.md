@@ -1,9 +1,9 @@
 ---
-description: "Helo API external integration and LLM provider rules. Apply when changing OpenRouter, Pydantic AI, Google APIs, OAuth, provider credentials, model routing, or customer-data processing by external services."
+description: "Helo AI service external integration and LLM provider rules. Apply when changing OpenRouter, Pydantic AI, Google APIs, OAuth, provider credentials, model routing, or customer-data processing by external services."
 trigger: model_decision
 ---
 
-# API integration rules
+# AI service integration rules
 
 ## LLM providers
 

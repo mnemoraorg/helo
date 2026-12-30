@@ -1,6 +1,6 @@
 # helo-api
 
-FastAPI application for helo's support-automation backend.
+Rust/Axum application for helo's main business API. AI-engineering concerns (classification, drafting, retrieval, evaluation) live separately in `apps/ai`.
 
 ## Development
 
@@ -13,14 +13,18 @@ bun dev
 Or run only the API from this directory:
 
 ```bash
-uv run uvicorn main:app --no-access-log --reload --port 50080
+cargo run
 ```
 
 The health endpoint is available at `http://localhost:50080/api/v1/health`.
 
-## Logging
+## Database
 
-The application access logger emits one safe line per request with the request ID, method, path without query string, status or error code, and duration. Uvicorn's built-in access log is disabled in local run commands so raw query strings are not duplicated into logs.
+Migrations are explicit and never run automatically at startup:
+
+```bash
+cargo run --bin migrate
+```
 
 ## Testing
 
@@ -33,11 +37,11 @@ bun run test
 Or run only the API tests from this directory:
 
 ```bash
-uv run pytest
+cargo test
 ```
 
-Do not use Bun's built-in `bun test` command for the Python API suite.
+Integration tests boot an isolated embedded PostgreSQL; no Docker or external database is required.
 
-## API contract
+## Logging
 
-The native Postman resources in [`postman/collections/-v1/`](../../postman/collections/-v1/) document the versioned HTTP contract and runnable examples. Follow the [Postman authoring rules](../../.devin/rules/api/postman.md) when adding or changing endpoints.
+The request logger emits one safe structured line per request with the request ID, method, path without query string, status, and latency. Incoming `x-request-id` values are propagated to responses and forwarded to the auth service so one caller request can be correlated across services.

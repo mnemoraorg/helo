@@ -6,44 +6,72 @@ globs: "apps/api/**"
 
 # API structure rules
 
+The API is a Rust/Axum service using PostgreSQL and Diesel. It owns helo's main business endpoints and domain data. AI-engineering concerns (classification, drafting, retrieval, evaluation, workers) belong to the Python service in `apps/ai`, not here.
+
 ## Runtime and layout
-
-- `apps/api/` is a uv-managed Python application named `helo-api`.
-- Python `>=3.14` is required; `.python-version` pins `3.14`.
-- FastAPI is the chosen HTTP framework.
-- Use `uv` for Python environment, dependency, and run operations. Prefer `uv add` for dependencies instead of editing `pyproject.toml` dependency arrays by hand.
-- The project uses `--no-package`. Do not add a build backend, top-level `helo_api/` package, or `src/` layout unless the user explicitly revisits those decisions.
-- `apps/api/package.json` is only a thin Turborepo task adapter that invokes `uv`. Do not use it for Python dependencies; Python dependencies belong in `pyproject.toml` and `uv.lock`.
-- Run Python, FastAPI, test, and worker commands with `apps/api/` as the working directory, and make deployment entrypoints do the same.
-- Add `__init__.py` to importable Python directories; do not rely on namespace-package behavior for application code.
-- Treat customer-support data as sensitive. Never commit or log secrets, credentials, provider tokens, customer messages, or personal data.
-
-## Owned structure
-
-Use the flat application layout:
 
 ```text
 apps/api/
-├── package.json  # Turborepo task adapter
-├── main.py       # create_app() and application composition
-├── config/       # environment and configuration loading
-├── core/         # shared technical utilities
-├── db/           # database infrastructure and migrations
-├── ext/          # FastAPI runtime wiring and external-service adapters
-├── modules/      # feature/domain modules and business logic
-├── routes/       # versioned FastAPI HTTP layer
-├── tests/        # unit, integration, and e2e tests
-└── workers/      # background automation jobs
+├── Cargo.toml                 # Rust dependencies and package config
+├── Cargo.lock                 # Locked Rust dependency versions
+├── package.json               # Thin scripts for Turborepo
+├── .env.example               # Safe configuration example
+├── config/                    # Environment-backed application, CORS, and DB config
+├── src/
+│   ├── main.rs                # Loads config, creates the optional DB pool, starts server
+│   ├── lib.rs                 # Builds the Axum Router for tests and runtime
+│   ├── error/                 # Error taxonomy in mod.rs, HTTP rendering in response.rs
+│   ├── middleware/            # Request logging and shared HTTP middleware
+│   ├── state.rs               # Shared AppState passed to handlers
+│   ├── db/                    # Shared PostgreSQL pool and blocking connection helper
+│   ├── domain/<feature>/      # Helo feature rules, repositories, and services
+│   └── routes/                # Thin Axum HTTP/JSON handlers
+│       └── v1/                # Versioned feature routers, DTOs, and handlers
+└── tests/
+    ├── unit.rs                # Unit test module entrypoint
+    ├── unit/                  # Unit tests mirroring production ownership
+    ├── integration.rs         # Integration test module entrypoint
+    └── integration/           # PostgreSQL repository and end-to-end HTTP tests
 ```
 
-## Baseline boundaries
+This tree documents placement, not a checklist. Add a directory with its first real file; do not create empty feature, domain, model, or schema directories for symmetry.
 
-- `main.py` owns `create_app()` and composition only: create the FastAPI app, load configuration, wire runtime dependencies, register routers, and register error handlers.
-- `config/` owns environment parsing and settings validation. Feature code should not read `os.environ` directly.
-- `core/` owns shared technical utilities such as API errors, response helpers, security helpers, logging, and request context. Do not put feature business logic in `core/`.
-- `ext/` owns FastAPI runtime wiring such as lifespan, middleware, dependency providers, and construction of shared external-service clients. Keep business rules out of `ext/`.
-- Within `ext/`, keep middleware implementations in `ext/middleware/`, exception handlers in `ext/exceptions/`, and registration/composition in each package's `__init__.py`.
-- `modules/` owns feature/domain code and business rules. Feature services should not depend on FastAPI request or response objects.
-- `routes/` owns thin HTTP endpoints, `APIRouter` composition, and API versioning.
-- `workers/` owns background automation jobs and reuses services from `modules/`.
-- Do not create empty feature files or directories for symmetry. Add files when real code needs them.
+## Module responsibilities
+
+- **`config/`:** Owns environment-backed configuration. Routes and services should use typed config rather than reading environment variables directly.
+- **`main.rs` + `lib.rs`:** `main.rs` boots configuration, the optional PostgreSQL pool, and the TCP listener. `lib.rs` builds and exports the router so tests can exercise the app without binding a port.
+- **`state.rs`:** Holds dependencies shared by handlers. Add state only when a real feature needs it.
+- **`domain/<feature>/`:** Owns helo feature rules, pure validation, repositories, and service operations. Keep pure domain code independent of Axum/HTTP types; services coordinate repositories and transactions.
+- **`db/`:** Owns shared PostgreSQL infrastructure. Add Diesel schema and persistence models only with the first real schema-backed feature.
+- **`routes/`:** Owns thin handlers and request/response DTOs. Versioned feature code belongs under `routes/v1/<feature>/`. Keep raw SQL and business rules out of handlers.
+- **`tests/`:** Keeps Rust tests under `apps/api/tests/`, mirroring feature and route ownership.
+
+## Backbone files and areas
+
+- Loose files at the `src/` root are the crate backbone: `main.rs` is the entrypoint, `lib.rs` is composition, `state.rs` holds shared dependencies. Directories are areas containing multiple related files.
+- A single cohesive file stays flat; do not wrap it in a directory for symmetry. A file earns a directory when it mixes independent responsibilities or grows multiple files' worth of one responsibility.
+
+## Error ownership
+
+- `src/error/` owns the crate-level error contract. `mod.rs` is the taxonomy: the `AppError` variants describing what can go wrong. `response.rs` is the rendering: HTTP status mapping, the envelope shape, and error logging.
+- Adding an error variant is taxonomy work; changing the envelope, statuses, or error logging is rendering work. Keep them in their respective files.
+- Feature-specific error detail lives with its feature in `domain/<feature>/` and converts into `AppError` at the feature boundary. Do not leak Diesel, reqwest, or transport error types into feature logic, and do not invent parallel per-feature HTTP error types.
+
+## Routing and ownership
+
+- Helo's HTTP contract is versioned from the start: every public endpoint lives under `/api/v1/`, including the health check.
+- Put versioned handlers under `src/routes/v1/<feature>/`; route ownership follows the feature/domain, not necessarily the URL prefix.
+- Give a route feature a `mod.rs`, a `dto.rs`, and operation-named handler files when it has real endpoints. Do not create empty feature folders.
+- Mount version routers in `routes/v1/mod.rs`. Update the Postman contract resources when the HTTP contract changes.
+- Mirror route ownership in `tests/unit/routes/v1/<feature>_test.rs`.
+
+## Error and logging contract
+
+- Errors use helo's global envelope: `{ "error": { "code", "message", "details?" } }`. Successful responses are not globally wrapped.
+- The request logger emits one structured line per request with the request id, method, path without query string, status, and latency. Never log query strings, bodies, cookies, authorization headers, provider keys, customer messages, or personal data.
+- `x-request-id` is generated when absent, propagated to responses, and forwarded to the auth service so one caller request correlates across services.
+
+## Safety
+
+- Treat customer-support data as sensitive. Never commit or log secrets, credentials, provider tokens, customer messages, or personal data.
+- Do not create speculative endpoints, features, or abstractions beyond approved scope.
