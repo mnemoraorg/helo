@@ -2,10 +2,10 @@ use chrono::{DateTime, Utc};
 use diesel::prelude::*;
 use uuid::Uuid;
 
-use crate::db::schema::messages;
+use crate::db::schema::email_messages;
 
 #[derive(Debug, Clone, Queryable, Selectable, Identifiable)]
-#[diesel(table_name = messages)]
+#[diesel(table_name = email_messages)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct MessageModel {
     pub id: Uuid,
@@ -22,7 +22,7 @@ pub struct MessageModel {
 }
 
 #[derive(Debug, Insertable)]
-#[diesel(table_name = messages)]
+#[diesel(table_name = email_messages)]
 pub struct NewMessageModel<'a> {
     pub thread_id: Uuid,
     pub gmail_message_id: &'a str,

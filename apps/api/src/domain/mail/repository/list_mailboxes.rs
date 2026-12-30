@@ -1,6 +1,6 @@
 use diesel::prelude::*;
 
-use crate::db::schema::{mailboxes, users};
+use crate::db::schema::{email_mailboxes, users};
 use crate::error::AppError;
 
 #[derive(Debug, Clone)]
@@ -12,12 +12,12 @@ pub struct SyncableMailbox {
 }
 
 pub fn list_mailboxes(connection: &mut PgConnection) -> Result<Vec<SyncableMailbox>, AppError> {
-    let rows = mailboxes::table
-        .inner_join(users::table.on(mailboxes::owner_user_id.eq(users::id)))
+    let rows = email_mailboxes::table
+        .inner_join(users::table.on(email_mailboxes::owner_user_id.eq(users::id)))
         .select((
-            mailboxes::id,
-            mailboxes::email_address,
-            mailboxes::history_id,
+            email_mailboxes::id,
+            email_mailboxes::email_address,
+            email_mailboxes::history_id,
             users::auth_user_id,
         ))
         .load::<(uuid::Uuid, String, Option<String>, String)>(connection)?;

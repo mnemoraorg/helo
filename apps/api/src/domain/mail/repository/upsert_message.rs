@@ -2,7 +2,7 @@ use chrono::{DateTime, Utc};
 use diesel::prelude::*;
 use uuid::Uuid;
 
-use crate::db::schema::messages;
+use crate::db::schema::email_messages;
 use crate::error::AppError;
 
 pub struct MessageUpsert<'a> {
@@ -17,25 +17,25 @@ pub struct MessageUpsert<'a> {
 }
 
 pub fn upsert_message(connection: &mut PgConnection, values: MessageUpsert<'_>) -> Result<Uuid, AppError> {
-    let id = diesel::insert_into(messages::table)
+    let id = diesel::insert_into(email_messages::table)
         .values((
-            messages::thread_id.eq(values.thread_id),
-            messages::gmail_message_id.eq(values.gmail_message_id),
-            messages::rfc_message_id.eq(values.rfc_message_id),
-            messages::from_address.eq(values.from_address),
-            messages::from_name.eq(values.from_name),
-            messages::sent_at.eq(values.sent_at),
-            messages::snippet.eq(values.snippet),
-            messages::body_text.eq(values.body_text),
+            email_messages::thread_id.eq(values.thread_id),
+            email_messages::gmail_message_id.eq(values.gmail_message_id),
+            email_messages::rfc_message_id.eq(values.rfc_message_id),
+            email_messages::from_address.eq(values.from_address),
+            email_messages::from_name.eq(values.from_name),
+            email_messages::sent_at.eq(values.sent_at),
+            email_messages::snippet.eq(values.snippet),
+            email_messages::body_text.eq(values.body_text),
         ))
-        .on_conflict((messages::thread_id, messages::gmail_message_id))
+        .on_conflict((email_messages::thread_id, email_messages::gmail_message_id))
         .do_update()
         .set((
-            messages::snippet.eq(values.snippet),
-            messages::body_text.eq(values.body_text),
-            messages::updated_at.eq(Utc::now()),
+            email_messages::snippet.eq(values.snippet),
+            email_messages::body_text.eq(values.body_text),
+            email_messages::updated_at.eq(Utc::now()),
         ))
-        .returning(messages::id)
+        .returning(email_messages::id)
         .get_result::<Uuid>(connection)?;
 
     Ok(id)

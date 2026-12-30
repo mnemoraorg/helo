@@ -2,10 +2,10 @@ use chrono::{DateTime, Utc};
 use diesel::prelude::*;
 use uuid::Uuid;
 
-use crate::db::schema::attachments;
+use crate::db::schema::email_attachments;
 
 #[derive(Debug, Clone, Queryable, Selectable, Identifiable)]
-#[diesel(table_name = attachments)]
+#[diesel(table_name = email_attachments)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct AttachmentModel {
     pub id: Uuid,
@@ -20,7 +20,7 @@ pub struct AttachmentModel {
 }
 
 #[derive(Debug, Insertable)]
-#[diesel(table_name = attachments)]
+#[diesel(table_name = email_attachments)]
 pub struct NewAttachmentModel<'a> {
     pub message_id: Uuid,
     pub gmail_attachment_id: &'a str,

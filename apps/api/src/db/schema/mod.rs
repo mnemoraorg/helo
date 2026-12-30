@@ -8,7 +8,7 @@ diesel::table! {
 }
 
 diesel::table! {
-    helo.mailboxes (id) {
+    helo.email_mailboxes (id) {
         id -> Uuid,
         owner_user_id -> Uuid,
         email_address -> Text,
@@ -20,7 +20,7 @@ diesel::table! {
 }
 
 diesel::table! {
-    helo.threads (id) {
+    helo.email_threads (id) {
         id -> Uuid,
         mailbox_id -> Uuid,
         gmail_thread_id -> Text,
@@ -33,7 +33,7 @@ diesel::table! {
 }
 
 diesel::table! {
-    helo.messages (id) {
+    helo.email_messages (id) {
         id -> Uuid,
         thread_id -> Uuid,
         gmail_message_id -> Text,
@@ -49,7 +49,7 @@ diesel::table! {
 }
 
 diesel::table! {
-    helo.attachments (id) {
+    helo.email_attachments (id) {
         id -> Uuid,
         message_id -> Uuid,
         gmail_attachment_id -> Text,
@@ -62,9 +62,9 @@ diesel::table! {
     }
 }
 
-diesel::joinable!(mailboxes -> users (owner_user_id));
-diesel::joinable!(threads -> mailboxes (mailbox_id));
-diesel::joinable!(messages -> threads (thread_id));
-diesel::joinable!(attachments -> messages (message_id));
+diesel::joinable!(email_mailboxes -> users (owner_user_id));
+diesel::joinable!(email_threads -> email_mailboxes (mailbox_id));
+diesel::joinable!(email_messages -> email_threads (thread_id));
+diesel::joinable!(email_attachments -> email_messages (message_id));
 
-diesel::allow_tables_to_appear_in_same_query!(users, mailboxes, threads, messages, attachments);
+diesel::allow_tables_to_appear_in_same_query!(users, email_mailboxes, email_threads, email_messages, email_attachments);

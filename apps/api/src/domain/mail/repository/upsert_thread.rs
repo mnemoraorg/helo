@@ -2,7 +2,7 @@ use chrono::{DateTime, Utc};
 use diesel::prelude::*;
 use uuid::Uuid;
 
-use crate::db::schema::threads;
+use crate::db::schema::email_threads;
 use crate::error::AppError;
 
 pub struct ThreadUpsert<'a> {
@@ -14,23 +14,23 @@ pub struct ThreadUpsert<'a> {
 }
 
 pub fn upsert_thread(connection: &mut PgConnection, values: ThreadUpsert<'_>) -> Result<Uuid, AppError> {
-    let id = diesel::insert_into(threads::table)
+    let id = diesel::insert_into(email_threads::table)
         .values((
-            threads::mailbox_id.eq(values.mailbox_id),
-            threads::gmail_thread_id.eq(values.gmail_thread_id),
-            threads::subject.eq(values.subject),
-            threads::snippet.eq(values.snippet),
-            threads::last_message_at.eq(values.last_message_at),
+            email_threads::mailbox_id.eq(values.mailbox_id),
+            email_threads::gmail_thread_id.eq(values.gmail_thread_id),
+            email_threads::subject.eq(values.subject),
+            email_threads::snippet.eq(values.snippet),
+            email_threads::last_message_at.eq(values.last_message_at),
         ))
-        .on_conflict((threads::mailbox_id, threads::gmail_thread_id))
+        .on_conflict((email_threads::mailbox_id, email_threads::gmail_thread_id))
         .do_update()
         .set((
-            threads::subject.eq(values.subject),
-            threads::snippet.eq(values.snippet),
-            threads::last_message_at.eq(values.last_message_at),
-            threads::updated_at.eq(Utc::now()),
+            email_threads::subject.eq(values.subject),
+            email_threads::snippet.eq(values.snippet),
+            email_threads::last_message_at.eq(values.last_message_at),
+            email_threads::updated_at.eq(Utc::now()),
         ))
-        .returning(threads::id)
+        .returning(email_threads::id)
         .get_result::<Uuid>(connection)?;
 
     Ok(id)
