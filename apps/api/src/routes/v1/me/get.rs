@@ -1,9 +1,8 @@
 use axum::{Json, extract::State};
 
 use crate::{
-    auth::extractor::AuthUser, db,
-    domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
-    error::AppError, routes::v1::me::dto::MeResponse, state::AppState,
+    db, domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
+    error::AppError, routes::auth_user::AuthUser, routes::v1::me::dto::MeResponse, state::AppState,
 };
 
 pub async fn me(

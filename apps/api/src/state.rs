@@ -1,4 +1,4 @@
-use crate::{auth::client::AuthClient, config::Config, db::DbPool};
+use crate::{adapters::auth::client::AuthClient, config::Config, db::DbPool};
 
 #[derive(Debug, Clone)]
 pub struct AppState {

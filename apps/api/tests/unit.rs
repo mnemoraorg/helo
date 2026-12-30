@@ -1,6 +1,8 @@
 mod unit {
-    mod auth {
-        mod client_test;
+    mod adapters {
+        mod auth {
+            mod client_test;
+        }
     }
     mod routes {
         mod errors_test;

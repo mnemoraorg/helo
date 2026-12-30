@@ -1,4 +1,4 @@
-pub mod auth;
+pub mod adapters;
 #[path = "../config/mod.rs"]
 pub mod config;
 pub mod db;
