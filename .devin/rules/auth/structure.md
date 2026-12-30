@@ -23,6 +23,12 @@ globs: "apps/auth/**"
 - Use `/api/v1/auth` as the BetterAuth base path.
 - The local Google redirect URI is `http://localhost:50081/api/v1/auth/callback/google`; update it if the approved base path or local auth URL changes.
 
+## Gmail and offline access
+
+- The Google provider requests `accessType: "offline"`, `prompt: "consent"`, and the `gmail.readonly` scope so support-mailbox refresh tokens are issued for future inbox ingestion.
+- `gmail.readonly` is a restricted Google scope. In Testing mode, accounts that must consent to it must be registered as test users in the consent screen; non-sensitive sign-in scopes do not hit that gate.
+- The `auth.account` scope column can lag behind the real granted scopes; treat actual token capability as truth and verify with Google's tokeninfo endpoint when debugging.
+
 ## Runtime and persistence
 
 - Use Bun for scripts and TypeScript execution.
