@@ -44,6 +44,14 @@ impl ObjectStore {
         Ok(Self { bucket })
     }
 
+    pub async fn get_object(&self, key: &str) -> Result<Vec<u8>, StorageError> {
+        let response = self.bucket.get_object(key).await.map_err(|error| {
+            tracing::warn!(%error, key, "object store download failed");
+            StorageError::Unavailable
+        })?;
+        Ok(response.to_vec())
+    }
+
     pub async fn put_object(
         &self,
         key: &str,

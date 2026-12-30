@@ -2,7 +2,7 @@ use chrono::{DateTime, Utc};
 use diesel::Connection;
 use uuid::Uuid;
 
-use crate::adapters::auth::tokens::TokenDoorClient;
+use crate::adapters::auth::tokens::{GoogleTokenProvider, TokenDoorClient};
 use crate::adapters::gmail::client::{GmailClient, GmailError};
 use crate::adapters::gmail::extract::{
     extract_attachments, extract_body_text, header, parse_from_header,
@@ -94,7 +94,11 @@ impl MailSyncService {
                 tracing::warn!(%error, "token door failed for mailbox");
                 SyncFailure
             })?;
-        let gmail = GmailClient::new(token.access_token);
+        let provider = GoogleTokenProvider::new(
+            self.token_door.clone(),
+            mailbox.auth_user_id.clone(),
+        );
+        let gmail = GmailClient::new(token.access_token, provider);
 
         match &mailbox.history_id {
             None => self.full_sync(&gmail, mailbox).await,
@@ -109,7 +113,7 @@ impl MailSyncService {
         }
     }
 
-    async fn full_sync(&self, gmail: &GmailClient, mailbox: &SyncableMailbox) -> Result<(), SyncFailure> {
+    async fn full_sync(&self, gmail: &GmailClient<GoogleTokenProvider>, mailbox: &SyncableMailbox) -> Result<(), SyncFailure> {
         let profile = gmail.get_profile().await.map_err(|error| {
             tracing::warn!(%error, "gmail profile fetch failed");
             SyncFailure
@@ -141,7 +145,7 @@ impl MailSyncService {
 
     async fn incremental_sync(
         &self,
-        gmail: &GmailClient,
+        gmail: &GmailClient<GoogleTokenProvider>,
         mailbox: &SyncableMailbox,
         start_history_id: &str,
     ) -> Result<(), SyncStep> {
@@ -189,7 +193,7 @@ impl MailSyncService {
 
     async fn sync_thread(
         &self,
-        gmail: &GmailClient,
+        gmail: &GmailClient<GoogleTokenProvider>,
         mailbox: &SyncableMailbox,
         thread_id: &str,
     ) -> Result<(), SyncFailure> {
@@ -280,7 +284,7 @@ impl MailSyncService {
 
     async fn upload_pending_attachments(
         &self,
-        gmail: &GmailClient,
+        gmail: &GmailClient<GoogleTokenProvider>,
         mailbox: &SyncableMailbox,
         pending: Vec<PendingUpload>,
     ) {

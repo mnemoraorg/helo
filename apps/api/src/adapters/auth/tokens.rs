@@ -88,3 +88,37 @@ impl TokenDoorClient {
         })
     }
 }
+
+/// Gmail `TokenProvider` implementation backed by the auth service's token
+/// door. The door refreshes Google-side when the stored token is expired, so
+/// re-knocking is always sufficient to obtain a usable token.
+#[derive(Debug, Clone)]
+pub struct GoogleTokenProvider {
+    door: TokenDoorClient,
+    auth_user_id: String,
+}
+
+impl GoogleTokenProvider {
+    pub fn new(door: TokenDoorClient, auth_user_id: String) -> Self {
+        Self { door, auth_user_id }
+    }
+}
+
+impl crate::adapters::gmail::client::TokenProvider for GoogleTokenProvider {
+    fn fresh_access_token(
+        &self,
+    ) -> impl std::future::Future<
+        Output = Result<String, crate::adapters::gmail::client::GmailError>,
+    > + Send {
+        async move {
+            self.door
+                .google_access_token(&self.auth_user_id)
+                .await
+                .map(|token| token.access_token)
+                .map_err(|error| {
+                    tracing::warn!(%error, "token door refresh failed");
+                    crate::adapters::gmail::client::GmailError::Unavailable
+                })
+        }
+    }
+}
