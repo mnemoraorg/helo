@@ -1,4 +1,3 @@
-pub mod auth_user;
 pub mod v1;
 
 use axum::Router;

@@ -26,7 +26,8 @@ apps/api/
 │   ├── db/                    # Shared PostgreSQL pool and blocking connection helper
 │   ├── adapters/<service>/    # Outbound integration clients (auth service, Gmail, ...)
 │   ├── domain/<feature>/      # Helo feature rules, repositories, and services
-│   └── routes/                # Thin Axum HTTP/JSON handlers and extractors
+│   ├── extractors/            # Axum request extractors (identity, tenant, pagination)
+│   └── routes/                # Thin Axum HTTP/JSON handlers
 │       └── v1/                # Versioned feature routers, DTOs, and handlers
 └── tests/
     ├── unit.rs                # Unit test module entrypoint
@@ -44,7 +45,8 @@ This tree documents placement, not a checklist. Add a directory with its first r
 - **`state.rs`:** Holds dependencies shared by handlers. Add state only when a real feature needs it.
 - **`domain/<feature>/`:** Owns helo feature rules, pure validation, repositories, and service operations. Keep pure domain code independent of Axum/HTTP types; services coordinate repositories and transactions.
 - **`db/`:** Owns shared PostgreSQL infrastructure. Add Diesel schema and persistence models only with the first real schema-backed feature.
-- **`routes/`:** Owns thin handlers, request/response DTOs, and axum extractors. Versioned feature code belongs under `routes/v1/<feature>/`. Keep raw SQL and business rules out of handlers.
+- **`routes/`:** Owns thin handlers and request/response DTOs. Versioned feature code belongs under `routes/v1/<feature>/`. Keep raw SQL and business rules out of handlers.
+- **`extractors/`:** Owns axum request extractors — inbound request-pipeline units that resolve identity, tenant context, pagination, and similar request-scoped inputs before handlers run. Extractors may call adapters but never contain business rules.
 - **`adapters/<service>/`:** Owns outbound integration clients — HTTP or protocol adapters for external services (`adapters/auth/` for the auth service, `adapters/gmail/` for the Gmail API). Adapters own the wire details: endpoints, payloads, retries, timeouts. They expose narrow typed interfaces that `domain/` consumes; domain code never builds HTTP requests itself. Group by external service, never by technical kind.
 - **`tests/`:** Keeps Rust tests under `apps/api/tests/`, mirroring feature and route ownership.
 
