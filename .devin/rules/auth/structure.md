@@ -29,6 +29,14 @@ globs: "apps/auth/**"
 - `gmail.readonly` is a restricted Google scope. In Testing mode, accounts that must consent to it must be registered as test users in the consent screen; non-sensitive sign-in scopes do not hit that gate.
 - The `auth.account` scope column can lag behind the real granted scopes; treat actual token capability as truth and verify with Google's tokeninfo endpoint when debugging.
 
+## Internal token door
+
+- `POST /api/v1/internal/tokens/google` is the service-to-service path for other helo backends to obtain a fresh Google access token for a linked account. It is not a browser endpoint and stays out of the public Postman contract.
+- Callers authenticate with `Authorization: Bearer` matching `INTERNAL_SERVICE_SECRET`; compare secrets in constant time. When the secret is not configured the route fails closed with `503`. Never log or commit the secret.
+- The service refreshes against Google only when the stored access token expires within a 60-second buffer, persists rotated refresh tokens when Google returns them, and never returns refresh tokens to callers — access tokens only.
+- Error semantics use the helo envelope: wrong or missing bearer is `401`, missing `authUserId` is `400`, no linked Google account is `404`, no offline access (no refresh token) is `409`, and a rejected Google refresh is `502` — a rejected refresh usually means the user revoked access and must re-consent.
+- Token ownership stays in this service: domain services must not read `auth.account` directly, copy OAuth client credentials, or implement their own refresh logic.
+
 ## Runtime and persistence
 
 - Use Bun for scripts and TypeScript execution.

@@ -2,6 +2,9 @@ import { buildConfig } from "@config/_index";
 import { createApp } from "@/app";
 import { createAuth } from "@/auth/better-auth";
 import { createPostgresDatabase } from "@/db/postgres/client";
+import { createGoogleAccountStore } from "@/tokens/google-account-store";
+import { createGoogleRefresher } from "@/tokens/google-refresher";
+import { createGoogleTokenService } from "@/tokens/google";
 
 export async function startServer() {
   const config = buildConfig();
@@ -24,6 +27,13 @@ export async function startServer() {
   const app = createApp({
     cors: config.cors,
     authHandler: (request) => auth.handler(request),
+    internal: {
+      serviceSecret: config.internal.serviceSecret,
+      googleTokens: createGoogleTokenService({
+        accountStore: createGoogleAccountStore(authDatabase),
+        refresher: createGoogleRefresher(config.google),
+      }),
+    },
   });
 
   const server = Bun.serve({
