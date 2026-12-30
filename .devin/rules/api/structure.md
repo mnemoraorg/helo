@@ -46,6 +46,17 @@ This tree documents placement, not a checklist. Add a directory with its first r
 - **`routes/`:** Owns thin handlers and request/response DTOs. Versioned feature code belongs under `routes/v1/<feature>/`. Keep raw SQL and business rules out of handlers.
 - **`tests/`:** Keeps Rust tests under `apps/api/tests/`, mirroring feature and route ownership.
 
+## Backbone files and areas
+
+- Loose files at the `src/` root are the crate backbone: `main.rs` is the entrypoint, `lib.rs` is composition, `state.rs` holds shared dependencies. Directories are areas containing multiple related files.
+- A single cohesive file stays flat; do not wrap it in a directory for symmetry. A file earns a directory when it mixes independent responsibilities or grows multiple files' worth of one responsibility.
+
+## Error ownership
+
+- `src/error/` owns the crate-level error contract. `mod.rs` is the taxonomy: the `AppError` variants describing what can go wrong. `response.rs` is the rendering: HTTP status mapping, the envelope shape, and error logging.
+- Adding an error variant is taxonomy work; changing the envelope, statuses, or error logging is rendering work. Keep them in their respective files.
+- Feature-specific error detail lives with its feature in `domain/<feature>/` and converts into `AppError` at the feature boundary. Do not leak Diesel, reqwest, or transport error types into feature logic, and do not invent parallel per-feature HTTP error types.
+
 ## Routing and ownership
 
 - Helo's HTTP contract is versioned from the start: every public endpoint lives under `/api/v1/`, including the health check.
