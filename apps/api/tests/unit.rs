@@ -3,6 +3,9 @@ mod unit {
         mod auth {
             mod client_test;
         }
+        mod gmail {
+            mod extract_test;
+        }
     }
     mod routes {
         mod errors_test;
