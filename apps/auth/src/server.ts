@@ -26,6 +26,7 @@ export async function startServer() {
 
   const app = createApp({
     cors: config.cors,
+    devTools: config.application.environment === "development",
     authHandler: (request) => auth.handler(request),
     internal: {
       serviceSecret: config.internal.serviceSecret,
