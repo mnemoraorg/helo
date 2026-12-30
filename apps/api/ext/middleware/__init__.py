@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 
-from .request_context import RequestContextMiddleware
-from .request_logging import RequestLoggingMiddleware
+from .request import RequestContextMiddleware, RequestLoggingMiddleware
 
 __all__ = ["RequestContextMiddleware", "RequestLoggingMiddleware", "register_middleware"]
 
