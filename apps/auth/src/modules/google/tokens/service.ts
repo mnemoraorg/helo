@@ -1,5 +1,5 @@
-import type { GoogleAccountStore } from "@/modules/tokens/google/account-store";
-import type { GoogleRefresher } from "@/modules/tokens/google/refresher";
+import type { GoogleAccountStore } from "@/modules/google/tokens/account-store";
+import type { GoogleRefresher } from "@/modules/google/tokens/refresher";
 
 export type GoogleTokenResult =
   | { ok: true; accessToken: string; expiresAt: Date | null }

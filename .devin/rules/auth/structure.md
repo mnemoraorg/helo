@@ -39,7 +39,7 @@ globs: "apps/auth/**"
 
 ## Module layout
 
-- `src/modules/` owns feature modules. Provider-specific token logic lives in `src/modules/tokens/<provider>/` — currently only `google/` with `service.ts` (freshness decisions), `account-store.ts` (persistence adapter), and `refresher.ts` (provider HTTP adapter). Add parallel provider directories when new sign-in or mailbox providers arrive; do not branch provider logic with conditionals inside an existing provider's files.
+- `src/modules/` owns feature modules organized provider-first. `src/modules/google/` owns the Google integration; its token logic lives in `tokens/` with `service.ts` (freshness decisions), `account-store.ts` (persistence adapter), and `refresher.ts` (provider HTTP adapter). Add further capabilities under the owning provider directory (`google/<capability>/`) and parallel providers as sibling directories (`microsoft/tokens/`); do not branch provider logic with conditionals inside another provider's files.
 - `src/models/` owns table and schema mapping definitions such as the BetterAuth user model.
 - `src/http/routes/` owns thin transport handlers; keep token-refresh decisions and provider HTTP details inside the owning module.
 - Row-shaped types belong to their persistence adapter, not the service logic that consumes them.
