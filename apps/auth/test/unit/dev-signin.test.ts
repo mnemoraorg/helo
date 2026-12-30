@@ -6,6 +6,8 @@ const cors = {
   allowedHeaders: ["Content-Type", "Authorization"],
   allowedMethods: ["GET", "POST", "OPTIONS"],
   allowedOrigins: ["http://localhost:3000"],
+  allowCredentials: true,
+  exposedHeaders: [],
 };
 
 const authHandler = () => new Response(null, { status: 404 });

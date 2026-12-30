@@ -36,11 +36,13 @@ const SIGN_IN_PAGE = `<!doctype html>
           status.textContent = "unexpected response:\\n" + JSON.stringify(data, null, 2);
         }
       });
-      const session = await fetch("/api/v1/auth/get-session", { credentials: "include" });
-      const body = await session.json();
-      if (body && body.user) {
-        status.textContent = "signed in as " + (body.user.email || body.user.id);
-      }
+      (async () => {
+        const session = await fetch("/api/v1/auth/get-session", { credentials: "include" });
+        const body = await session.json();
+        if (body && body.user) {
+          status.textContent = "signed in as " + (body.user.email || body.user.id);
+        }
+      })();
     </script>
   </body>
 </html>
