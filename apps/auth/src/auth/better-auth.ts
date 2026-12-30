@@ -70,7 +70,7 @@ export function createAuth(authDatabase: AuthDatabase, config: AuthAppConfig) {
         clientSecret: config.google.clientSecret,
         accessType: "offline",
         prompt: "consent",
-        scope: ["https://www.googleapis.com/auth/gmail.readonly"],
+        scope: ["https://www.googleapis.com/auth/gmail.modify"],
       },
     },
     emailAndPassword: {
