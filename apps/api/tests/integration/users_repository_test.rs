@@ -27,3 +27,27 @@ async fn find_or_create_isolates_distinct_auth_users() {
 
     assert_ne!(one.id, two.id);
 }
+
+#[tokio::test]
+async fn find_or_create_survives_concurrent_first_provisioning() {
+    let (_postgres, database_url) = boot_postgres().await;
+    migrate(&database_url);
+
+    let mut tasks = Vec::new();
+    for _ in 0..16 {
+        let url = database_url.clone();
+        tasks.push(tokio::task::spawn_blocking(move || {
+            let mut connection = PgConnection::establish(&url).expect("database connection");
+            find_or_create_by_auth_user_id(&mut connection, "auth_user_race")
+                .expect("find or create succeeds")
+                .id
+        }));
+    }
+
+    let mut ids = std::collections::HashSet::new();
+    for task in tasks {
+        ids.insert(task.await.unwrap());
+    }
+
+    assert_eq!(ids.len(), 1, "every caller must receive the same user id");
+}

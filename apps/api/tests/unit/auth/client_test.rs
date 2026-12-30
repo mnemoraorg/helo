@@ -136,3 +136,39 @@ async fn validate_session_forwards_the_request_id_to_the_auth_service() {
         .unwrap();
     assert!(session.is_none());
 }
+
+#[tokio::test]
+async fn validate_session_fails_closed_when_the_auth_service_returns_malformed_json() {
+    let url = spawn_mock(StatusCode::OK, "{not json").await;
+    let client = AuthClient::new(url);
+
+    let result = client
+        .validate_session("helo.session_token=token", None)
+        .await;
+
+    assert!(matches!(result, Err(AppError::ServiceUnavailable(_))));
+}
+
+#[tokio::test]
+async fn validate_session_fails_closed_when_the_session_shape_is_wrong() {
+    let url = spawn_mock(StatusCode::OK, r#"{"user":{}}"#).await;
+    let client = AuthClient::new(url);
+
+    let result = client
+        .validate_session("helo.session_token=token", None)
+        .await;
+
+    assert!(matches!(result, Err(AppError::ServiceUnavailable(_))));
+}
+
+#[tokio::test]
+async fn validate_session_fails_closed_when_the_body_is_an_unexpected_type() {
+    let url = spawn_mock(StatusCode::OK, r#"["user_123"]"#).await;
+    let client = AuthClient::new(url);
+
+    let result = client
+        .validate_session("helo.session_token=token", None)
+        .await;
+
+    assert!(matches!(result, Err(AppError::ServiceUnavailable(_))));
+}

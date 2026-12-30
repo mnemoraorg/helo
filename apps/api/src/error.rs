@@ -17,6 +17,12 @@ pub enum AppError {
     #[error("service unavailable: {0}")]
     ServiceUnavailable(String),
 
+    #[error("not found")]
+    NotFound,
+
+    #[error("method not allowed")]
+    MethodNotAllowed,
+
     #[error("internal server error")]
     Internal,
 }
@@ -52,6 +58,12 @@ impl IntoResponse for AppError {
                     "service unavailable",
                 )
             }
+            Self::NotFound => (StatusCode::NOT_FOUND, "not_found", "not found"),
+            Self::MethodNotAllowed => (
+                StatusCode::METHOD_NOT_ALLOWED,
+                "method_not_allowed",
+                "method not allowed",
+            ),
             Self::Internal => (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 "internal_server_error",
