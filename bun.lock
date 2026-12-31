@@ -25,6 +25,7 @@
       "dependencies": {
         "@repo/ui-w": "*",
         "@tabler/icons-react": "^3.46.0",
+        "@thesvg/react": "4.1.8",
         "@vinext/cloudflare": "^1.5.1",
         "better-auth": "1.7.16",
         "geist": "^1.9.0",
@@ -674,6 +675,8 @@
     "@tanstack/store": ["@tanstack/store@0.11.3", "", {}, "sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w=="],
 
     "@tanstack/table-core": ["@tanstack/table-core@9.3.8", "", { "dependencies": { "@tanstack/store": "^0.11.3" } }, "sha512-+6gvQJKRrKdoxXqwCxM1SLsLtH+BnwhcyqrPWlsIxnoqufhPPTgN2TwDm3acYBhZbSNv6zs8eM+5PfAXNVMplA=="],
+
+    "@thesvg/react": ["@thesvg/react@4.1.8", "", { "peerDependencies": { "react": ">=18" } }, "sha512-qCBjqrkbR1/x7uisOS5iqpcU861+f+b47Xu81x1hgLioT0aIlhLokLHRfb60ix2G3z9KhKes5nqa5ezSIz6Gxw=="],
 
     "@ts-morph/common": ["@ts-morph/common@0.29.1", "", { "dependencies": { "minimatch": "^11.0.1", "path-browserify": "^1.0.1", "tinyglobby": "^0.2.14" } }, "sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q=="],
 
