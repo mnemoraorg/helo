@@ -2,7 +2,6 @@
 
 import type * as React from "react";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useParams } from "next/navigation";
 
 import {
@@ -47,13 +46,6 @@ export function ConversationDetail(): React.ReactElement {
 
   return (
     <>
-      <Link
-        href="/"
-        className="text-sm text-muted-foreground underline underline-offset-4"
-      >
-        ← Back to inbox
-      </Link>
-
       {detail.status === "loading" && (
         <p className="mt-8 text-sm text-muted-foreground">Loading conversation…</p>
       )}
