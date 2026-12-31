@@ -1,11 +1,10 @@
 export const baseKeywords = [
-  "Collec",
-  "loyalty programs",
-  "digital loyalty",
-  "stamp cards",
-  "customer rewards",
-  "customer retention",
-  "small business",
-  "local business",
-  "merchants",
-]
+  "Helo",
+  "helpdesk",
+  "customer support",
+  "AI support",
+  "self-hosted",
+  "inbox",
+  "email support",
+  "solo founder",
+];

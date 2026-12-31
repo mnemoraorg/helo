@@ -4,7 +4,7 @@ import { baseKeywords } from "./keywords"
 export { baseKeywords } from "./keywords"
 
 const defaultDescription =
-  "Digital loyalty programs for businesses and their customers. Collec helps local businesses reward their regulars, run stamp-card style programs without paper, and turn occasional visitors into returning customers."
+  "Self-hostable AI-native helpdesk for solo founders. Helo reads your support inbox, drafts answers grounded in your own knowledge, and earns autonomy only as it proves itself."
 
 export interface MetadataConfig extends Omit<Metadata, "description" | "keywords"> {
   name: string
@@ -34,7 +34,7 @@ export function createMetadata(config: MetadataConfig): Metadata {
     keywords,
     authors: [
       {
-        name: "Collec",
+        name: "Helo",
         ...(url ? { url } : {}),
       },
     ],
