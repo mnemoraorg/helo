@@ -3,17 +3,17 @@
 import type * as React from "react"
 import { useState } from "react"
 
-import { Google, Microsoft, Slack } from "@thesvg/react"
+import { Google } from "@thesvg/react"
 
 import { signInWithGoogle } from "@/api/auth/google/sign-in-with-google"
 
 import { Button } from "@repo/ui-w/shared/button/button"
 
-export function SignInButtons(): React.ReactElement {
+export function ContinueWithGoogleButton(): React.ReactElement {
   const [isPending, setIsPending] = useState<boolean>(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  async function handleGoogleClick(): Promise<void> {
+  async function handleClick(): Promise<void> {
     setErrorMessage(null)
     setIsPending(true)
 
@@ -26,7 +26,7 @@ export function SignInButtons(): React.ReactElement {
   }
 
   return (
-    <div className="flex w-full flex-col gap-3">
+    <>
       {errorMessage && (
         <p className="text-destructive text-center text-sm" role="alert">
           {errorMessage}
@@ -41,7 +41,7 @@ export function SignInButtons(): React.ReactElement {
         aria-busy={isPending}
         className="w-full"
         loading={isPending}
-        onClick={handleGoogleClick}
+        onClick={handleClick}
         size="lg"
         type="button"
         variant="outline"
@@ -49,14 +49,6 @@ export function SignInButtons(): React.ReactElement {
         <Google />
         Continue with Google
       </Button>
-      <Button className="w-full" disabled size="lg" type="button" variant="outline">
-        <Microsoft />
-        Continue with Microsoft
-      </Button>
-      <Button className="w-full" disabled size="lg" type="button" variant="outline">
-        <Slack />
-        Continue with Slack
-      </Button>
-    </div>
+    </>
   )
 }

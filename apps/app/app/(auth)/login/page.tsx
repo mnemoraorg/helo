@@ -3,7 +3,9 @@ import type { JSX } from "react"
 
 import { NoiseField } from "@repo/ui-w/shared/background/background-noise-field"
 
-import { SignInButtons } from "@/components/pages/login/_button/sign-in-buttons"
+import { ContinueWithGoogleButton } from "@/components/pages/login/_button/continue-with-google-button"
+import { ContinueWithMicrosoftButton } from "@/components/pages/login/_button/continue-with-microsoft-button"
+import { ContinueWithSlackButton } from "@/components/pages/login/_button/continue-with-slack-button"
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -18,8 +20,10 @@ export default function LoginPage(): JSX.Element {
         <p className="text-muted-foreground mb-6 text-center text-sm text-balance">
           All your customer conversations, in one calm place.
         </p>
-        <div className="w-full">
-          <SignInButtons />
+        <div className="flex w-full flex-col gap-3">
+          <ContinueWithGoogleButton />
+          <ContinueWithMicrosoftButton />
+          <ContinueWithSlackButton />
         </div>
       </div>
     </div>
