@@ -1,8 +1,11 @@
 @theme {
   --color-white: #f6f6f6;
   --color-night: #0f0f0f;
-  --color-branding-primary: #141414;
+  --color-branding-primary: #5755fe;
   --color-branding-primary-foreground: #f6f6f6;
-  --color-branding-deep-primary: #3a3a3a;
+  --color-branding-deep-primary: #0f0cd8;
+  --color-branding-accent: #f875aa;
+  --color-branding-accent-foreground: #141414;
+  --color-branding-paper: #fff6f6;
   --color-black: #141414;
 }
