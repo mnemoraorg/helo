@@ -24,11 +24,13 @@ pub fn list_mailboxes(connection: &mut PgConnection) -> Result<Vec<SyncableMailb
 
     Ok(rows
         .into_iter()
-        .map(|(id, email_address, history_id, auth_user_id)| SyncableMailbox {
-            id,
-            email_address,
-            history_id,
-            auth_user_id,
-        })
+        .map(
+            |(id, email_address, history_id, auth_user_id)| SyncableMailbox {
+                id,
+                email_address,
+                history_id,
+                auth_user_id,
+            },
+        )
         .collect())
 }

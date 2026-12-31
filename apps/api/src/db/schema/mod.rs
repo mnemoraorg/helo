@@ -67,4 +67,10 @@ diesel::joinable!(email_threads -> email_mailboxes (mailbox_id));
 diesel::joinable!(email_messages -> email_threads (thread_id));
 diesel::joinable!(email_attachments -> email_messages (message_id));
 
-diesel::allow_tables_to_appear_in_same_query!(users, email_mailboxes, email_threads, email_messages, email_attachments);
+diesel::allow_tables_to_appear_in_same_query!(
+    users,
+    email_mailboxes,
+    email_threads,
+    email_messages,
+    email_attachments
+);

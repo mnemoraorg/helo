@@ -13,7 +13,10 @@ pub struct ThreadUpsert<'a> {
     pub last_message_at: Option<DateTime<Utc>>,
 }
 
-pub fn upsert_thread(connection: &mut PgConnection, values: ThreadUpsert<'_>) -> Result<Uuid, AppError> {
+pub fn upsert_thread(
+    connection: &mut PgConnection,
+    values: ThreadUpsert<'_>,
+) -> Result<Uuid, AppError> {
     let id = diesel::insert_into(email_threads::table)
         .values((
             email_threads::mailbox_id.eq(values.mailbox_id),

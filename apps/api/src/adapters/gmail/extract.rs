@@ -41,7 +41,10 @@ fn find_body(payload: &GmailPayload, mime_type: &str) -> Option<String> {
     {
         return Some(text);
     }
-    payload.parts.iter().find_map(|part| find_body(part, mime_type))
+    payload
+        .parts
+        .iter()
+        .find_map(|part| find_body(part, mime_type))
 }
 
 pub fn extract_attachments(payload: &GmailPayload) -> Vec<AttachmentRef> {
@@ -73,12 +76,13 @@ pub fn parse_from_header(value: &str) -> (String, Option<String>) {
     let trimmed = value.trim();
     if let Some(start) = trimmed.rfind('<')
         && let Some(end) = trimmed.rfind('>')
-            && end > start {
-                let address = trimmed[start + 1..end].trim().to_string();
-                let name = trimmed[..start].trim().trim_matches('"').trim().to_string();
-                let name = if name.is_empty() { None } else { Some(name) };
-                return (address, name);
-            }
+        && end > start
+    {
+        let address = trimmed[start + 1..end].trim().to_string();
+        let name = trimmed[..start].trim().trim_matches('"').trim().to_string();
+        let name = if name.is_empty() { None } else { Some(name) };
+        return (address, name);
+    }
     (trimmed.to_string(), None)
 }
 
