@@ -1,5 +1,3 @@
-import { env } from "@/lib/env"
-
 export interface Participant {
   address: string
   name: string | null
@@ -36,22 +34,4 @@ export interface ConversationDetail {
   id: string
   subject: string | null
   messages: Message[]
-}
-
-async function apiFetch<T>(path: string): Promise<T> {
-  const response = await fetch(`${env.apiUrl}${path}`, {
-    credentials: "include",
-  })
-  if (!response.ok) {
-    throw new Error(`API returned ${response.status}`)
-  }
-  return (await response.json()) as T
-}
-
-export function fetchConversations(): Promise<ConversationListResponse> {
-  return apiFetch("/api/v1/conversations")
-}
-
-export function fetchConversation(id: string): Promise<ConversationDetail> {
-  return apiFetch(`/api/v1/conversations/${id}`)
 }
