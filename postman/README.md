@@ -2,7 +2,7 @@
 
 The native Postman resources in [`collections/-v1/`](collections/-v1/) document helo's public, versioned API contract and runnable request examples. Keep this resource tree synchronized with implemented HTTP endpoints rather than generating a separate collection.
 
-Read the repository's [Postman authoring rules](../.devin/rules/api/postman.md) before adding or changing requests. The collection is automatically registered in Postman Local View by `.postman/resources.yaml`.
+Read the repository's [Postman authoring rules](../.devin/rules/apps/api/postman.md) before adding or changing requests. The collection is automatically registered in Postman Local View by `.postman/resources.yaml`.
 
 ## Local environment
 
