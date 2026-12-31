@@ -3,9 +3,7 @@
 import type * as React from "react"
 import { useParams } from "next/navigation"
 
-import { useQuery } from "@tanstack/react-query"
-
-import { fetchConversation } from "@/lib/api"
+import { useConversation } from "@/hooks/api/conversations/_index"
 import { fullTime } from "@/lib/time"
 
 function formatSize(bytes: number): string {
@@ -16,10 +14,7 @@ function formatSize(bytes: number): string {
 
 export function ConversationDetail(): React.ReactElement {
   const params = useParams<{ id: string }>()
-  const query = useQuery({
-    queryKey: ["conversations", params.id],
-    queryFn: () => fetchConversation(params.id),
-  })
+  const query = useConversation(params.id)
 
   return (
     <>
