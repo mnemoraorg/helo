@@ -12,7 +12,7 @@ pub fn router() -> Router<AppState> {
         .route("/me", get(me::get::me))
         .route(
             "/conversations",
-            get(conversations::list::list_conversations),
+            get(conversations::get_all::get_all_conversations),
         )
         .route(
             "/conversations/{conversation_id}",

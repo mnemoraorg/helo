@@ -8,6 +8,12 @@ globs: "apps/api/**"
 
 The API is a Rust/Axum service using PostgreSQL and Diesel. It owns helo's main business endpoints and domain data. AI-engineering concerns (classification, drafting, retrieval, evaluation, workers) belong to the Python service in `apps/ai`, not here.
 
+## Operation naming
+
+- Collection operations are `get_all_<things>` — in repository files (`get_all_threads_for_owner.rs`), functions, and route handlers (`get_all.rs` / `get_all_conversations`). Single-resource operations are `get_<thing>`.
+- Do not use `list_` in helo's own domain, repositories, or routes: a bare plural `get_<things>` differs from the single getter by one letter and misreads, so the collection always carries `all`.
+- Exception: outbound clients under `src/adapters/<service>/` keep the provider's own operation vocabulary (`list_threads` mirroring Gmail's `users.threads.list`) so adapter code stays traceable to provider documentation.
+
 ## Runtime and layout
 
 ```text

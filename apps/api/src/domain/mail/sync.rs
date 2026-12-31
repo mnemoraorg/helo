@@ -10,7 +10,7 @@ use crate::adapters::gmail::extract::{
 };
 use crate::adapters::gmail::types::GmailMessage;
 use crate::db::{DbPool, with_connection};
-use crate::domain::mail::repository::list_mailboxes::{SyncableMailbox, list_mailboxes};
+use crate::domain::mail::repository::get_all_mailboxes::{SyncableMailbox, get_all_mailboxes};
 use crate::domain::mail::repository::update_attachment_object_key::update_attachment_object_key;
 use crate::domain::mail::repository::update_mailbox_sync_state::update_mailbox_sync_state;
 use crate::domain::mail::repository::upsert_attachment::{AttachmentUpsert, upsert_attachment};
@@ -77,7 +77,7 @@ impl MailSyncService {
     }
 
     pub async fn sync_all_mailboxes(&self) {
-        let mailboxes = match with_connection(&self.db, list_mailboxes).await {
+        let mailboxes = match with_connection(&self.db, get_all_mailboxes).await {
             Ok(mailboxes) => mailboxes,
             Err(error) => {
                 tracing::warn!(%error, "mail sync could not list mailboxes");

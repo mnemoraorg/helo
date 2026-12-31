@@ -4,8 +4,8 @@ use serde::Deserialize;
 use crate::{
     db,
     domain::mail::repository::{
-        list_thread_participants::list_thread_participants,
-        list_threads_for_owner::list_threads_for_owner,
+        get_all_thread_participants::get_all_thread_participants,
+        get_all_threads_for_owner::get_all_threads_for_owner,
     },
     domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
     error::AppError,
@@ -23,7 +23,7 @@ pub struct ListParams {
     pub offset: Option<i64>,
 }
 
-pub async fn list_conversations(
+pub async fn get_all_conversations(
     user: AuthUser,
     State(state): State<AppState>,
     Query(params): Query<ListParams>,
@@ -39,9 +39,9 @@ pub async fn list_conversations(
     let auth_user_id = user.auth_user_id.clone();
     let conversations = db::with_connection(pool, move |connection| {
         let domain_user = find_or_create_by_auth_user_id(connection, &auth_user_id)?;
-        let threads = list_threads_for_owner(connection, domain_user.id, limit, offset)?;
+        let threads = get_all_threads_for_owner(connection, domain_user.id, limit, offset)?;
         let thread_ids: Vec<_> = threads.iter().map(|thread| thread.id).collect();
-        let mut participants = list_thread_participants(connection, &thread_ids)?;
+        let mut participants = get_all_thread_participants(connection, &thread_ids)?;
 
         Ok(threads
             .into_iter()
