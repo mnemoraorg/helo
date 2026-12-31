@@ -16,7 +16,7 @@ export default function LoginPage(): JSX.Element {
       <div className="flex w-full max-w-xs flex-col items-center gap-2">
         <h1 className="font-serif text-4xl tracking-tight">Say helo.</h1>
         <p className="text-muted-foreground mb-6 text-center text-sm text-balance">
-          All your customer mail, in one calm place.
+          World-class support from a company of one.
         </p>
         <div className="w-full">
           <SignInButtons />
