@@ -26,16 +26,16 @@ describe("access logging", () => {
 
       const entries = logSpy.mock.calls.map((call) => String(call[0]));
       const accessEntries = entries.filter((entry) =>
-        entry.includes("helo.auth.access"),
+        entry.includes("req=log-test-request-id"),
       );
       expect(accessEntries).toHaveLength(1);
 
       const entry = accessEntries[0]!;
-      expect(entry).toContain("request_id=log-test-request-id");
-      expect(entry).toContain("method=GET");
-      expect(entry).toContain("path=/api/v1/health");
-      expect(entry).toContain("status=200");
-      expect(entry).toContain("duration_ms=");
+      expect(entry).toContain("GET");
+      expect(entry).toContain("/api/v1/health");
+      expect(entry).toContain("200");
+      expect(entry).toMatch(/\d{2}:\d{2}:\d{2} \|/);
+      expect(entry).toMatch(/[\d.]+(µs|ms|s) \|/);
       expect(entry).not.toContain("token");
       expect(entry).not.toContain("secret-value");
     } finally {

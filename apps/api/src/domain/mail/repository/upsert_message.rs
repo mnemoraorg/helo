@@ -16,7 +16,10 @@ pub struct MessageUpsert<'a> {
     pub body_text: Option<&'a str>,
 }
 
-pub fn upsert_message(connection: &mut PgConnection, values: MessageUpsert<'_>) -> Result<Uuid, AppError> {
+pub fn upsert_message(
+    connection: &mut PgConnection,
+    values: MessageUpsert<'_>,
+) -> Result<Uuid, AppError> {
     let id = diesel::insert_into(email_messages::table)
         .values((
             email_messages::thread_id.eq(values.thread_id),

@@ -1,0 +1,19 @@
+{
+  "name": "@repo/metadata",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./config/metadata.ts"
+  },
+  "devDependencies": {
+    "@repo/eslint": "*",
+    "@repo/typescript": "*",
+    "@types/node": "26.4.1",
+    "eslint": "^9.39.5",
+    "next": "16.3.8",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "next": "^16.1.6"
+  }
+}

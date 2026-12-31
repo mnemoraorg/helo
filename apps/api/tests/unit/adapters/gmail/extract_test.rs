@@ -46,7 +46,10 @@ fn prefers_plain_text_over_html_in_multipart() {
             payload("text/html", Some(&base64url("<b>html version</b>")), vec![]),
         ],
     );
-    assert_eq!(extract_body_text(&multipart), Some("plain version".to_string()));
+    assert_eq!(
+        extract_body_text(&multipart),
+        Some("plain version".to_string())
+    );
 }
 
 #[test]
@@ -88,10 +91,7 @@ fn strips_html_tags_and_script_content() {
         strip_html_tags("<style>body { color: red }</style><p>visible</p>"),
         "visible"
     );
-    assert_eq!(
-        strip_html_tags("<script>alert(1)</script>real"),
-        "real"
-    );
+    assert_eq!(strip_html_tags("<script>alert(1)</script>real"), "real");
 }
 
 #[test]

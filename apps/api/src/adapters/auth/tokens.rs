@@ -58,7 +58,10 @@ impl TokenDoorClient {
         let response = self
             .http
             .post(&url)
-            .header(header::AUTHORIZATION, format!("Bearer {}", self.service_secret))
+            .header(
+                header::AUTHORIZATION,
+                format!("Bearer {}", self.service_secret),
+            )
             .json(&TokenRequest { auth_user_id })
             .send()
             .await
@@ -105,12 +108,10 @@ impl GoogleTokenProvider {
 }
 
 impl crate::adapters::gmail::client::TokenProvider for GoogleTokenProvider {
-    fn fresh_access_token(
+    async fn fresh_access_token(
         &self,
-    ) -> impl std::future::Future<
-        Output = Result<String, crate::adapters::gmail::client::GmailError>,
-    > + Send {
-        async move {
+    ) -> Result<String, crate::adapters::gmail::client::GmailError> {
+        {
             self.door
                 .google_access_token(&self.auth_user_id)
                 .await

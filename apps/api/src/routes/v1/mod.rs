@@ -1,3 +1,4 @@
+pub mod conversations;
 pub mod health;
 pub mod me;
 
@@ -9,4 +10,12 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .route("/health", get(health::health_check))
         .route("/me", get(me::get::me))
+        .route(
+            "/conversations",
+            get(conversations::list::list_conversations),
+        )
+        .route(
+            "/conversations/{conversation_id}",
+            get(conversations::get::get_conversation),
+        )
 }
