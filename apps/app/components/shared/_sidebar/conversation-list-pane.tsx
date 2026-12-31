@@ -4,12 +4,11 @@ import type * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { useQuery } from "@tanstack/react-query"
-
 import { Avatar } from "@repo/ui-w/shared/avatar/avatar"
 import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
 
-import { fetchConversations, type ConversationSummary } from "@/lib/api"
+import type { ConversationSummary } from "@/api/conversations/_index"
+import { useConversations } from "@/hooks/api/conversations/_index"
 import { relativeTime } from "@/lib/time"
 
 function correspondentOf(conversation: ConversationSummary): string {
@@ -26,10 +25,7 @@ function initialOf(conversation: ConversationSummary): string {
 
 export function ConversationListPane(): React.ReactElement {
   const pathname = usePathname()
-  const query = useQuery({
-    queryKey: ["conversations"],
-    queryFn: fetchConversations,
-  })
+  const query = useConversations()
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
