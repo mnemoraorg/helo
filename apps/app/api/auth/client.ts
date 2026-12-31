@@ -8,13 +8,6 @@ export const authClient = createAuthClient({
   fetchOptions: { credentials: "include" },
 })
 
-export async function signInWithGoogle(): Promise<void> {
-  await authClient.signIn.social({
-    provider: "google",
-    callbackURL: `${window.location.origin}/`,
-  })
-}
-
 export async function signOut(): Promise<void> {
   await authClient.signOut()
 }
