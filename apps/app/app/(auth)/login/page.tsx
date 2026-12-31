@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import type { JSX } from "react"
 
-import { NoiseField } from "@repo/ui-w/shared/background/noise-field"
+import { NoiseField } from "@repo/ui-w/shared/background/background-noise-field"
 
 import { SignInButtons } from "@/components/pages/login/_button/sign-in-buttons"
 
