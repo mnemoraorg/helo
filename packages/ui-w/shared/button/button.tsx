@@ -9,7 +9,7 @@ import { type VariantProps } from "class-variance-authority"
 import { cn } from "@repo/ui-w/lib/utils"
 import { buttonVariants } from "@repo/ui-w/shared/variants"
 
-import { SpinnerFlicker01 } from "@repo/ui-w/shared/spinner-variant/spinner-flicker-01"
+import { SpinnerFlicker18 } from "@repo/ui-w/shared/spinner-variant/spinner-flicker-18"
 
 export interface ButtonProps extends UseRenderComponentProps<"button"> {
   variant?: VariantProps<typeof buttonVariants>["variant"]
@@ -41,7 +41,7 @@ export function Button({
           {children}
         </span>
         {loading ? (
-          <SpinnerFlicker01
+          <SpinnerFlicker18
             className="pointer-events-none absolute"
             data-slot="button-loading-indicator"
           />
