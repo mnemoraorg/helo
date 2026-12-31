@@ -45,11 +45,11 @@ export function ConversationListPane(): React.ReactElement {
   }, [])
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="border-border flex h-12 shrink-0 items-center border-b px-4">
         <span className="text-sm font-medium">Inbox</span>
       </div>
-      <div className="flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto">
         {list.status === "loading" && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
 
         {list.status === "error" && (
