@@ -11,7 +11,7 @@ pub struct SyncableMailbox {
     pub auth_user_id: String,
 }
 
-pub fn list_mailboxes(connection: &mut PgConnection) -> Result<Vec<SyncableMailbox>, AppError> {
+pub fn get_all_mailboxes(connection: &mut PgConnection) -> Result<Vec<SyncableMailbox>, AppError> {
     let rows = email_mailboxes::table
         .inner_join(users::table.on(email_mailboxes::owner_user_id.eq(users::id)))
         .select((

@@ -7,7 +7,7 @@ use crate::db::models::attachment::AttachmentModel;
 use crate::db::schema::email_attachments;
 use crate::error::AppError;
 
-pub fn list_attachments_for_messages(
+pub fn get_all_attachments_for_messages(
     connection: &mut PgConnection,
     message_ids: &[Uuid],
 ) -> Result<HashMap<Uuid, Vec<AttachmentModel>>, AppError> {

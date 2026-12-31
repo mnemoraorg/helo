@@ -5,7 +5,7 @@ use crate::db::models::message::MessageModel;
 use crate::db::schema::email_messages;
 use crate::error::AppError;
 
-pub fn list_messages_for_thread(
+pub fn get_all_messages_for_thread(
     connection: &mut PgConnection,
     thread_id: Uuid,
 ) -> Result<Vec<MessageModel>, AppError> {

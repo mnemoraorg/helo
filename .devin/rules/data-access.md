@@ -15,11 +15,12 @@ apps/<frontend>/
 │   ├── auth/                  #   Identity operations (see the auth exception below)
 │   └── <domain>/              #   One directory per API resource domain
 │       ├── _types.ts          #   Response and input types for the domain
-│       ├── get-<thing>.ts     #   One file per operation, verb-named
+│       ├── get-all-<things>.ts #  One file per operation, verb-named
+│       ├── get-<thing>.ts     #   (collection vs single — see the naming rule below)
 │       ├── create-<thing>.ts
 │       └── _index.ts          #   Barrel re-exporting operations and types
 ├── hooks/api/<domain>/        # React binding. TanStack Query lives here and only here.
-│   ├── use-<things>.ts        #   Query hook + its exported query-key factory
+│   ├── use-all-<things>.ts    #   Query hook + its exported query-key factory
 │   ├── use-create-<thing>.ts  #   Mutation hook owning its invalidation
 │   └── _index.ts              #   Barrel re-exporting hooks and key factories
 └── components/                # Consume hooks only. Never import from api/ endpoints.
@@ -29,9 +30,9 @@ This tree documents placement, not a checklist. Add a directory with its first r
 
 ## Layer contracts
 
-**`api/` — endpoint mechanics.** Plain async functions that know URLs, methods, and payload shapes — nothing else. Shared transport concerns live in `api/client.ts`: a `requestJson` helper that sends credentials and JSON headers, and an `ApiError` class carrying the HTTP status so callers can distinguish 401 from 500. Operations are verb-named (`getConversations`, `createDraft`), one per file, grouped into domain directories (`api/conversations/`). Types live in the domain's `_types.ts`; the `_index.ts` barrel is the only import path consumers use.
+**`api/` — endpoint mechanics.** Plain async functions that know URLs, methods, and payload shapes — nothing else. Shared transport concerns live in `api/client.ts`: a `requestJson` helper that sends credentials and JSON headers, and an `ApiError` class carrying the HTTP status so callers can distinguish 401 from 500. Operations are verb-named, one per file, grouped into domain directories (`api/conversations/`). **Collection getters are `get-all-<things>`** (`getAllConversations`) — never `list-`, and never bare `get-<things>`, which differs from the single getter `get<Thing>` by one letter and misreads constantly. The distinction is the point: `getAllConversations` and `getConversation` can be told apart at a glance. Types live in the domain's `_types.ts`; the `_index.ts` barrel is the only import path consumers use.
 
-**`hooks/api/` — React binding.** Every server-state read is a `useQuery` hook; every write is a `useMutation` hook. Hooks are thin: they bind one endpoint operation to TanStack Query and own nothing else. Each query hook exports its query-key factory alongside itself:
+**`hooks/api/` — React binding.** Every server-state read is a `useQuery` hook; every write is a `useMutation` hook. Hooks are thin: they bind one endpoint operation to TanStack Query and own nothing else. Hook names mirror their endpoints exactly — `useAllConversations` binds `getAllConversations`, `useConversation` binds `getConversation` — and query-key factories follow suit: `allConversationsQueryKey` beside `conversationQueryKey`. Each query hook exports its query-key factory alongside itself:
 
 ```ts
 export const conversationQueryKey = (id: string) => ["conversations", id] as const
@@ -56,8 +57,8 @@ Key factories are exported because mutation hooks must invalidate them — keys 
 
 **Adding a read endpoint:**
 
-1. `api/<domain>/get-<thing>.ts` — the async function, types into `_types.ts`, export both via `_index.ts`.
-2. `hooks/api/<domain>/use-<thing>.ts` — query hook plus exported key factory, exported via `_index.ts`.
+1. `api/<domain>/get-all-<things>.ts` (collection) or `get-<thing>.ts` (single) — the async function, types into `_types.ts`, export both via `_index.ts`.
+2. `hooks/api/<domain>/use-all-<things>.ts` / `use-<thing>.ts` — query hook plus exported key factory, exported via `_index.ts`.
 3. Consume the hook in the component. Done — do not also export the raw endpoint "just in case".
 
 **Adding a write endpoint:**

@@ -5,7 +5,7 @@ use crate::db::models::thread::ThreadModel;
 use crate::db::schema::{email_mailboxes, email_threads};
 use crate::error::AppError;
 
-pub fn list_threads_for_owner(
+pub fn get_all_threads_for_owner(
     connection: &mut PgConnection,
     owner_user_id: Uuid,
     limit: i64,

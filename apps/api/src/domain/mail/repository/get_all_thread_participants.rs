@@ -14,7 +14,7 @@ pub struct ThreadParticipant {
 
 /// Distinct senders per thread, ordered by first appearance in the thread's
 /// history. Threads with no messages simply have no participants.
-pub fn list_thread_participants(
+pub fn get_all_thread_participants(
     connection: &mut PgConnection,
     thread_ids: &[Uuid],
 ) -> Result<HashMap<Uuid, Vec<ThreadParticipant>>, AppError> {
