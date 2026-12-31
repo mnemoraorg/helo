@@ -1,20 +1,16 @@
 "use client"
 
 import type * as React from "react"
-import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+
+import { useQuery } from "@tanstack/react-query"
 
 import { Avatar } from "@repo/ui-w/shared/avatar/avatar"
 import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
 
 import { fetchConversations, type ConversationSummary } from "@/lib/api"
 import { relativeTime } from "@/lib/time"
-
-type ListState =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ok"; conversations: ConversationSummary[] }
 
 function correspondentOf(conversation: ConversationSummary): string {
   const first = conversation.participants[0]
@@ -30,28 +26,10 @@ function initialOf(conversation: ConversationSummary): string {
 
 export function ConversationListPane(): React.ReactElement {
   const pathname = usePathname()
-  const [list, setList] = useState<ListState>({ status: "loading" })
-
-  useEffect(() => {
-    let cancelled = false
-    fetchConversations()
-      .then((body) => {
-        if (!cancelled) {
-          setList({ status: "ok", conversations: body.conversations })
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setList({
-            status: "error",
-            message: error instanceof Error ? error.message : "Failed to load",
-          })
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const query = useQuery({
+    queryKey: ["conversations"],
+    queryFn: fetchConversations,
+  })
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -59,22 +37,22 @@ export function ConversationListPane(): React.ReactElement {
         <span className="text-sm font-medium">Inbox</span>
       </div>
       <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-        {list.status === "loading" && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
+        {query.isPending && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
 
-        {list.status === "error" && (
+        {query.isError && (
           <p className="text-destructive p-4 text-sm">
-            Could not load conversations: {list.message}
+            Could not load conversations: {query.error.message}
           </p>
         )}
 
-        {list.status === "ok" && list.conversations.length === 0 && (
+        {query.isSuccess && query.data.conversations.length === 0 && (
           <p className="text-muted-foreground p-4 text-sm">
             No conversations yet. Once mail syncs in, it will appear here.
           </p>
         )}
 
-        {list.status === "ok" &&
-          list.conversations.map((conversation) => {
+        {query.isSuccess &&
+          query.data.conversations.map((conversation) => {
             const href = `/conversations/${conversation.id}`
             const active = pathname === href
             return (

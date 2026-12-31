@@ -1,16 +1,12 @@
 "use client"
 
 import type * as React from "react"
-import { useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 
-import { fetchConversation, type ConversationDetail as ConversationDetailData } from "@/lib/api"
-import { fullTime } from "@/lib/time"
+import { useQuery } from "@tanstack/react-query"
 
-type DetailState =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ok"; conversation: ConversationDetailData }
+import { fetchConversation } from "@/lib/api"
+import { fullTime } from "@/lib/time"
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -20,46 +16,30 @@ function formatSize(bytes: number): string {
 
 export function ConversationDetail(): React.ReactElement {
   const params = useParams<{ id: string }>()
-  const [detail, setDetail] = useState<DetailState>({ status: "loading" })
-
-  useEffect(() => {
-    let cancelled = false
-    fetchConversation(params.id)
-      .then((conversation) => {
-        if (!cancelled) setDetail({ status: "ok", conversation })
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setDetail({
-            status: "error",
-            message: error instanceof Error ? error.message : "Failed to load",
-          })
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [params.id])
+  const query = useQuery({
+    queryKey: ["conversations", params.id],
+    queryFn: () => fetchConversation(params.id),
+  })
 
   return (
     <>
-      {detail.status === "loading" && (
+      {query.isPending && (
         <p className="text-muted-foreground mt-8 text-sm">Loading conversation…</p>
       )}
 
-      {detail.status === "error" && (
+      {query.isError && (
         <p className="text-destructive mt-8 text-sm">
-          Could not load conversation: {detail.message}
+          Could not load conversation: {query.error.message}
         </p>
       )}
 
-      {detail.status === "ok" && (
+      {query.isSuccess && (
         <>
           <h1 className="mt-4 text-xl font-medium tracking-tight">
-            {detail.conversation.subject ?? "(no subject)"}
+            {query.data.subject ?? "(no subject)"}
           </h1>
           <ul className="mt-6 space-y-4">
-            {detail.conversation.messages.map((message) => (
+            {query.data.messages.map((message) => (
               <li key={message.id} className="border-border bg-card rounded-lg border p-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-sm font-medium">
