@@ -48,3 +48,4 @@ htmlcov/
 
 # Postman
 postman/environments/*.environment.yaml
+*.tsbuildinfo
