@@ -1,6 +1,6 @@
-import type { JSX } from "react";
+import type { JSX } from "react"
 
-import { ConversationDetail } from "@/components/pages/conversation/_detail/conversation-detail";
+import { ConversationDetail } from "@/components/pages/conversation/_detail/conversation-detail"
 
 export default function ConversationPage(): JSX.Element {
   return (
@@ -9,5 +9,5 @@ export default function ConversationPage(): JSX.Element {
         <ConversationDetail />
       </div>
     </main>
-  );
+  )
 }

@@ -4,4 +4,4 @@ export const userModel = {
     emailVerified: "email_verified",
     updatedAt: "updated_at",
   },
-};
+}

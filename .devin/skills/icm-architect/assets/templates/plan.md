@@ -1,7 +1,7 @@
 ---
 type: plan
-description: {Who it is for and what it leaves them able to do.}
-status: plan   # plan · drafted · built
+description: { Who it is for and what it leaves them able to do. }
+status: plan # plan · drafted · built
 ---
 
 # {The artifact: a lecture, a script, a doc set}
