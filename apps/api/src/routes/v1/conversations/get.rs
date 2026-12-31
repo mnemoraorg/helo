@@ -5,8 +5,8 @@ use crate::{
     db,
     domain::mail::repository::{
         get_thread_for_owner::get_thread_for_owner,
-        list_attachments_for_messages::list_attachments_for_messages,
-        list_messages_for_thread::list_messages_for_thread,
+        get_all_attachments_for_messages::get_all_attachments_for_messages,
+        get_all_messages_for_thread::get_all_messages_for_thread,
     },
     domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
     error::AppError,
@@ -31,9 +31,9 @@ pub async fn get_conversation(
         let thread = get_thread_for_owner(connection, domain_user.id, conversation_id)?
             .ok_or(AppError::NotFound)?;
 
-        let messages = list_messages_for_thread(connection, thread.id)?;
+        let messages = get_all_messages_for_thread(connection, thread.id)?;
         let message_ids: Vec<_> = messages.iter().map(|message| message.id).collect();
-        let mut attachments = list_attachments_for_messages(connection, &message_ids)?;
+        let mut attachments = get_all_attachments_for_messages(connection, &message_ids)?;
 
         let messages_with_attachments = messages
             .into_iter()

@@ -1,4 +1,4 @@
-export { getConversations } from "./get-conversations"
+export { getAllConversations } from "./get-all-conversations"
 export { getConversation } from "./get-conversation"
 export type {
   AttachmentMeta,

@@ -6,6 +6,11 @@ globs: "apps/ai/**"
 
 # AI service structure rules
 
+## Operation naming
+
+- Follow the same vocabulary as the rest of the workspace: collection operations are `get_all_<things>`, single-resource operations are `get_<thing>`, and `list_` is not used for helo's own endpoints or domain functions.
+- Exception: outbound integration clients keep the provider's own operation names so they trace to provider documentation.
+
 ## Runtime and layout
 
 - `apps/ai/` is a uv-managed Python application named `helo-ai`.
