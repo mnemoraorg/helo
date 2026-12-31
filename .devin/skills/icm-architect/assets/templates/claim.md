@@ -1,6 +1,11 @@
 ---
 type: claim
-description: {Numbers and general claims the concepts lean on, how each was checked, and the safe version of each line.}
+description:
+  {
+    Numbers and general claims the concepts lean on,
+    how each was checked,
+    and the safe version of each line.,
+  }
 ---
 
 # {Claims to check before they are said}

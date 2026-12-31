@@ -56,13 +56,13 @@ Their pauses become stage boundaries. Their "I always check X before Y" become c
 
 **2. Pick the form.** Read [references/forms.md](references/forms.md) and choose:
 
-| Form | Built from | Reach for it when |
-|---|---|---|
-| **Pipeline** | a sequence | the same steps run again, a deliverable each run |
-| **Record library** | a shelf of records with a status line each | the unit is a record that accumulates (person, client, session) |
-| **Knowledge bundle** | shelves of linked notes, often filled by a sequence from sources | the product is the knowledge: how someone thinks, or the ideas an artifact will be built from |
-| **Context map** | shelves of teams, processes and data, linked by `consumes:` / `produces:` | the subject is an organization |
-| **System map** | shelves of nouns and verbs plus an impact index, filled by a gated sequence | a tree later agents will edit |
+| Form                 | Built from                                                                  | Reach for it when                                                                             |
+| -------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Pipeline**         | a sequence                                                                  | the same steps run again, a deliverable each run                                              |
+| **Record library**   | a shelf of records with a status line each                                  | the unit is a record that accumulates (person, client, session)                               |
+| **Knowledge bundle** | shelves of linked notes, often filled by a sequence from sources            | the product is the knowledge: how someone thinks, or the ideas an artifact will be built from |
+| **Context map**      | shelves of teams, processes and data, linked by `consumes:` / `produces:`   | the subject is an organization                                                                |
+| **System map**       | shelves of nouns and verbs plus an impact index, filled by a gated sequence | a tree later agents will edit                                                                 |
 
 **3. Scaffold the smallest structure that carries the work.** Copy starters from [assets/templates/](assets/templates/) and the scripts you need from [scripts/](scripts/) into `_tools/`. Do not create folders for stages that don't exist yet, empty "misc" buckets, or speculative depth. Three real stages beat seven imagined ones. If the whole job fits in one saved prompt, say so and don't build a workspace at all.
 
@@ -77,6 +77,7 @@ Their pauses become stage boundaries. Their "I always check X before Y" become c
 **2. Find the hidden form.** Ask the owner (or infer and confirm): what is the repeating unit here? Where does work enter and leave? The mess usually contains a real pipeline, library, or map that grew without a skeleton: extract it, don't replace it.
 
 **3. Classify every file** into one of five roles:
+
 - **Catalog**: identity and routing (becomes or feeds `AGENTS.md` and index files; an existing `CLAUDE.md`, `GEMINI.md` or similar becomes a one-line pointer once its content has a home in `AGENTS.md` or a shelf, at step 6)
 - **Contract**: how a step works (becomes a `CONTEXT.md`)
 - **Factory**: stable reference (goes to `_shared/`)
@@ -95,7 +96,7 @@ Their pauses become stage boundaries. Their "I always check X before Y" become c
 
 Walk it cold, as an agent with no memory:
 
-- Open the root. Can you answer *where am I* and *where do I go for the current task* within the entry file plus at most two more reads?
+- Open the root. Can you answer _where am I_ and _where do I go for the current task_ within the entry file plus at most two more reads?
 - Pick any working folder. Does its contract name exact input paths, the job, the output, and the check?
 - Can you state status purely from what exists on disk, including any `check.md` verdicts?
 - Is any routing file carrying content? Move it to a shelf; leave a pointer.

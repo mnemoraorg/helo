@@ -4,14 +4,14 @@ The closed set of note types, the labels they carry, and the naming they follow.
 
 ## Node types
 
-| `type:` | Lives at | Carries |
-|---|---|---|
-| team | `teams/<slug>/{Team Name}.md` | In / Movement / Out / Edges |
-| process | `teams/<slug>/processes/<slug>.md` | full scoring frontmatter (see `context-map-node.md`) |
-| job | `teams/<slug>/jobs/<slug>.md` | the outcome, who owns it |
-| data-asset | `teams/<slug>/data/data-<thing>.md` | source of truth, shape, sensitivity |
-| governance | `teams/<slug>/governance.md` | what may not be automated, and why |
-| pattern | `patterns/<slug>.md` | only after 3+ independent occurrences |
+| `type:`    | Lives at                            | Carries                                              |
+| ---------- | ----------------------------------- | ---------------------------------------------------- |
+| team       | `teams/<slug>/{Team Name}.md`       | In / Movement / Out / Edges                          |
+| process    | `teams/<slug>/processes/<slug>.md`  | full scoring frontmatter (see `context-map-node.md`) |
+| job        | `teams/<slug>/jobs/<slug>.md`       | the outcome, who owns it                             |
+| data-asset | `teams/<slug>/data/data-<thing>.md` | source of truth, shape, sensitivity                  |
+| governance | `teams/<slug>/governance.md`        | what may not be automated, and why                   |
+| pattern    | `patterns/<slug>.md`                | only after 3+ independent occurrences                |
 
 ## Labels that make it queryable
 

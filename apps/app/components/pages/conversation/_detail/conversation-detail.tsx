@@ -1,57 +1,54 @@
-"use client";
+"use client"
 
-import type * as React from "react";
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import type * as React from "react"
+import { useEffect, useState } from "react"
+import { useParams } from "next/navigation"
 
-import {
-  fetchConversation,
-  type ConversationDetail as ConversationDetailData,
-} from "@/lib/api";
-import { fullTime } from "@/lib/time";
+import { fetchConversation, type ConversationDetail as ConversationDetailData } from "@/lib/api"
+import { fullTime } from "@/lib/time"
 
 type DetailState =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "ok"; conversation: ConversationDetailData };
+  | { status: "ok"; conversation: ConversationDetailData }
 
 function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
 export function ConversationDetail(): React.ReactElement {
-  const params = useParams<{ id: string }>();
-  const [detail, setDetail] = useState<DetailState>({ status: "loading" });
+  const params = useParams<{ id: string }>()
+  const [detail, setDetail] = useState<DetailState>({ status: "loading" })
 
   useEffect(() => {
-    let cancelled = false;
+    let cancelled = false
     fetchConversation(params.id)
       .then((conversation) => {
-        if (!cancelled) setDetail({ status: "ok", conversation });
+        if (!cancelled) setDetail({ status: "ok", conversation })
       })
       .catch((error: unknown) => {
         if (!cancelled) {
           setDetail({
             status: "error",
             message: error instanceof Error ? error.message : "Failed to load",
-          });
+          })
         }
-      });
+      })
     return () => {
-      cancelled = true;
-    };
-  }, [params.id]);
+      cancelled = true
+    }
+  }, [params.id])
 
   return (
     <>
       {detail.status === "loading" && (
-        <p className="mt-8 text-sm text-muted-foreground">Loading conversation…</p>
+        <p className="text-muted-foreground mt-8 text-sm">Loading conversation…</p>
       )}
 
       {detail.status === "error" && (
-        <p className="mt-8 text-sm text-destructive">
+        <p className="text-destructive mt-8 text-sm">
           Could not load conversation: {detail.message}
         </p>
       )}
@@ -63,24 +60,21 @@ export function ConversationDetail(): React.ReactElement {
           </h1>
           <ul className="mt-6 space-y-4">
             {detail.conversation.messages.map((message) => (
-              <li
-                key={message.id}
-                className="rounded-lg border border-border bg-card p-4"
-              >
+              <li key={message.id} className="border-border bg-card rounded-lg border p-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-sm font-medium">
                     {message.from_name ?? message.from_address}
                     {message.from_name && (
-                      <span className="ml-2 text-xs font-normal text-muted-foreground">
+                      <span className="text-muted-foreground ml-2 text-xs font-normal">
                         {message.from_address}
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 text-xs text-muted-foreground">
+                  <span className="text-muted-foreground shrink-0 text-xs">
                     {fullTime(message.sent_at)}
                   </span>
                 </div>
-                <p className="mt-3 whitespace-pre-wrap text-sm">
+                <p className="mt-3 text-sm whitespace-pre-wrap">
                   {message.body_text ?? "(no plain-text body)"}
                 </p>
                 {message.attachments.length > 0 && (
@@ -88,7 +82,7 @@ export function ConversationDetail(): React.ReactElement {
                     {message.attachments.map((attachment) => (
                       <li
                         key={`${message.id}-${attachment.filename}`}
-                        className="rounded border border-border bg-muted px-2 py-1 text-xs text-muted-foreground"
+                        className="border-border bg-muted text-muted-foreground rounded border px-2 py-1 text-xs"
                       >
                         {attachment.filename} · {formatSize(attachment.size_bytes)}
                       </li>
@@ -101,5 +95,5 @@ export function ConversationDetail(): React.ReactElement {
         </>
       )}
     </>
-  );
+  )
 }

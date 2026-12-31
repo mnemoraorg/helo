@@ -1,30 +1,28 @@
-import { sql } from "kysely";
+import { sql } from "kysely"
 
-import type { createPostgresDatabase } from "@/db/postgres/client";
+import type { createPostgresDatabase } from "@/db/postgres/client"
 
-type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"];
+type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"]
 
 export type GoogleAccountRow = {
-  id: string;
-  access_token: string | null;
-  access_token_expires_at: Date | null;
-  refresh_token: string | null;
-};
+  id: string
+  access_token: string | null
+  access_token_expires_at: Date | null
+  refresh_token: string | null
+}
 
 export type GoogleAccountStore = {
-  findAccount(authUserId: string): Promise<GoogleAccountRow | null>;
+  findAccount(authUserId: string): Promise<GoogleAccountRow | null>
   updateTokens(input: {
-    accountId: string;
-    accessToken: string;
-    accessTokenExpiresAt: Date;
-    refreshToken: string | null;
-    updatedAt: Date;
-  }): Promise<void>;
-};
+    accountId: string
+    accessToken: string
+    accessTokenExpiresAt: Date
+    refreshToken: string | null
+    updatedAt: Date
+  }): Promise<void>
+}
 
-export function createGoogleAccountStore(
-  database: AuthDatabase,
-): GoogleAccountStore {
+export function createGoogleAccountStore(database: AuthDatabase): GoogleAccountStore {
   return {
     async findAccount(authUserId) {
       const result = await sql<GoogleAccountRow>`
@@ -32,18 +30,12 @@ export function createGoogleAccountStore(
         from auth.account
         where user_id = ${authUserId} and provider_id = 'google'
         limit 1
-      `.execute(database);
+      `.execute(database)
 
-      return result.rows[0] ?? null;
+      return result.rows[0] ?? null
     },
 
-    async updateTokens({
-      accountId,
-      accessToken,
-      accessTokenExpiresAt,
-      refreshToken,
-      updatedAt,
-    }) {
+    async updateTokens({ accountId, accessToken, accessTokenExpiresAt, refreshToken, updatedAt }) {
       await sql`
         update auth.account
         set access_token = ${accessToken},
@@ -51,7 +43,7 @@ export function createGoogleAccountStore(
             refresh_token = ${refreshToken},
             updated_at = ${updatedAt}
         where id = ${accountId}
-      `.execute(database);
+      `.execute(database)
     },
-  };
+  }
 }
