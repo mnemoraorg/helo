@@ -1,21 +1,39 @@
-import "./globals.css";
+import "@repo/ui-w/styles/globals.css";
 
 import type { Metadata } from "next";
+import type { JSX } from "react";
 
-export const metadata: Metadata = {
-  title: "Helo",
-  description: "Self-hostable AI-native helpdesk",
-};
+import { createMetadata } from "@repo/metadata";
+import { ThemeProvider } from "@repo/ui-w/providers/theme-provider";
+import { ToastProvider } from "@repo/ui-w/providers/toast-provider";
+import { TooltipProvider } from "@repo/ui-w/providers/tooltip-provider";
+
+export const metadata: Metadata = createMetadata({
+  name: "Helo",
+});
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>): JSX.Element {
   return (
-    <html lang="en">
-      <body className="min-h-svh bg-neutral-50 font-sans text-neutral-900 antialiased">
-        {children}
+    <html lang="en" suppressHydrationWarning>
+      <body className="overflow-x-hidden font-sans tracking-tight antialiased">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ToastProvider position="bottom-left">
+            <TooltipProvider delay={0}>
+              <div className="relative min-h-svh w-full overflow-x-hidden">
+                {children}
+              </div>
+            </TooltipProvider>
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
