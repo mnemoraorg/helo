@@ -3,7 +3,7 @@ use serde::Serialize;
 use crate::db::models::attachment::AttachmentModel;
 use crate::db::models::message::MessageModel;
 use crate::db::models::thread::ThreadModel;
-use crate::domain::mail::repository::list_thread_participants::ThreadParticipant;
+use crate::domain::mail::repository::get_all_thread_participants::ThreadParticipant;
 
 #[derive(Debug, Serialize)]
 pub struct ParticipantResponse {

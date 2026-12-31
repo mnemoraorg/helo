@@ -214,7 +214,7 @@ async fn json_body(response: axum::response::Response) -> Value {
 }
 
 #[tokio::test]
-async fn list_requires_authentication() {
+async fn get_all_requires_authentication() {
     let (_postgres, database_url) = boot_postgres().await;
     migrate(&database_url);
     let app = conversation_app(&database_url).await;
@@ -229,7 +229,7 @@ async fn list_requires_authentication() {
 }
 
 #[tokio::test]
-async fn list_returns_only_the_callers_threads_recency_ordered_with_participants() {
+async fn get_all_returns_only_the_callers_threads_recency_ordered_with_participants() {
     let (_postgres, database_url) = boot_postgres().await;
     migrate(&database_url);
     let mut connection = PgConnection::establish(&database_url).unwrap();
@@ -263,7 +263,7 @@ async fn list_returns_only_the_callers_threads_recency_ordered_with_participants
 }
 
 #[tokio::test]
-async fn list_never_leaks_another_users_threads() {
+async fn get_all_never_leaks_another_users_threads() {
     let (_postgres, database_url) = boot_postgres().await;
     migrate(&database_url);
     let mut connection = PgConnection::establish(&database_url).unwrap();

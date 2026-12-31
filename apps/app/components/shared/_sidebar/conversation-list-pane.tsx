@@ -8,7 +8,7 @@ import { Avatar } from "@repo/ui-w/shared/avatar/avatar"
 import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
 
 import type { ConversationSummary } from "@/api/conversations/_index"
-import { useConversations } from "@/hooks/api/conversations/_index"
+import { useAllConversations } from "@/hooks/api/conversations/_index"
 import { relativeTime } from "@/lib/time"
 
 function correspondentOf(conversation: ConversationSummary): string {
@@ -25,7 +25,7 @@ function initialOf(conversation: ConversationSummary): string {
 
 export function ConversationListPane(): React.ReactElement {
   const pathname = usePathname()
-  const query = useConversations()
+  const query = useAllConversations()
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
