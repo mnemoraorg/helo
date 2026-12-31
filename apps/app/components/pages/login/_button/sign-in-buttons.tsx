@@ -5,7 +5,7 @@ import { useState } from "react"
 
 import { Google, Microsoft, Slack } from "@thesvg/react"
 
-import { signInWithGoogle } from "@/api/auth/client"
+import { signInWithGoogle } from "@/api/auth/google/sign-in-with-google"
 
 import { Button } from "@repo/ui-w/shared/button/button"
 
