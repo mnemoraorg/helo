@@ -7,12 +7,12 @@ These instructions apply across the repository. More specific rules in `.devin/r
 - Follow [`.devin/rules/workflow/baseline.md`](.devin/rules/workflow/baseline.md) for baseline implementation and verification behavior; specialized workflow rules in `.devin/rules/workflow/` activate for branching, delivery, promotion, and service-lifecycle tasks.
 - Follow the Plane rules in [`.devin/rules/plane-so/`](.devin/rules/plane-so/) when planning, shaping, creating, auditing, or implementing work tracked in the Helo Plane project (`HLO`).
 - Follow [`.devin/rules/turborepo.md`](.devin/rules/turborepo.md) for Bun, package, script, and Turborepo configuration work.
-- Follow [`.devin/rules/api/structure.md`](.devin/rules/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/api/` activate for persistence, authentication integration, testing, and Postman contract tasks.
-- Follow [`.devin/rules/ai/structure.md`](.devin/rules/ai/structure.md) when working in `apps/ai/`; specialized AI service rules in `.devin/rules/ai/` activate for FastAPI, persistence, integrations, testing, and worker tasks.
+- Follow [`.devin/rules/apps/api/structure.md`](.devin/rules/apps/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/apps/api/` activate for persistence, authentication integration, testing, and Postman contract tasks.
+- Follow [`.devin/rules/apps/ai/structure.md`](.devin/rules/apps/ai/structure.md) when working in `apps/ai/`; specialized AI service rules in `.devin/rules/apps/ai/` activate for FastAPI, persistence, integrations, testing, and worker tasks.
 - Follow [`.devin/rules/database.md`](.devin/rules/database.md) when designing or changing any database schema, migration, table, column, constraint, index, or framework field mapping.
-- Follow [`.devin/rules/auth/structure.md`](.devin/rules/auth/structure.md) when working in `apps/auth/`.
-- Follow [`.devin/rules/frontend/data-access.md`](.devin/rules/frontend/data-access.md) when working in any client-facing application (`apps/app/` today, and any future frontend); it governs the `api/` and `hooks/` data-access layers shared by all of them.
-- Follow [`.devin/rules/web.md`](.devin/rules/web.md) when working in `apps/web/`.
+- Follow [`.devin/rules/apps/auth/structure.md`](.devin/rules/apps/auth/structure.md) when working in `apps/auth/`.
+- Follow [`.devin/rules/data-access.md`](.devin/rules/data-access.md) when working in any client-facing application (`apps/app/` today, and any future frontend); it governs the `api/` and `hooks/` data-access layers shared by all of them.
+- Follow [`.devin/rules/apps/web/structure.md`](.devin/rules/apps/web/structure.md) when working in `apps/web/`.
 - Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
 - Read [`.docs/port.md`](.docs/port.md) before adding, moving, or removing local application or service listeners.
 - `.devin/skills/icm-architect/` is available for designing or restructuring agent-readable process and knowledge workspaces. Use it only when the user asks for that kind of workspace or the task clearly matches it.
