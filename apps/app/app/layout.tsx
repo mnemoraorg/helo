@@ -8,7 +8,7 @@ import { ThemeProvider } from "@repo/ui-w/providers/theme-provider"
 import { ToastProvider } from "@repo/ui-w/providers/toast-provider"
 import { TooltipProvider } from "@repo/ui-w/providers/tooltip-provider"
 
-import { QueryProvider } from "@/components/providers/query-provider"
+import { QueryProvider } from "@/providers/query-provider"
 
 export const metadata: Metadata = createMetadata({
   name: "Helo",
