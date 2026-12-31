@@ -1,4 +1,4 @@
-import type { Hono } from "hono";
+import type { Hono } from "hono"
 
 const SIGN_IN_PAGE = `<!doctype html>
 <html lang="en">
@@ -46,8 +46,8 @@ const SIGN_IN_PAGE = `<!doctype html>
     </script>
   </body>
 </html>
-`;
+`
 
 export function registerDevRoutes(app: Hono): void {
-  app.get("/dev/sign-in", (context) => context.html(SIGN_IN_PAGE));
+  app.get("/dev/sign-in", (context) => context.html(SIGN_IN_PAGE))
 }

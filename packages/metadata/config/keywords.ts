@@ -7,4 +7,4 @@ export const baseKeywords = [
   "inbox",
   "email support",
   "solo founder",
-];
+]

@@ -7,7 +7,10 @@ import { cn } from "@repo/ui-w/lib/utils"
 
 import { Button } from "@repo/ui-w/shared/button/button"
 
-interface DataTableColumnHeaderProps<TData extends RowData, TValue> extends React.HTMLAttributes<HTMLDivElement> {
+interface DataTableColumnHeaderProps<
+  TData extends RowData,
+  TValue,
+> extends React.HTMLAttributes<HTMLDivElement> {
   column: Column<TData, TValue>
   title: string
 }

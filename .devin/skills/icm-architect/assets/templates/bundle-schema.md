@@ -8,12 +8,12 @@ Add `ask`, `story` or `reading` to this list only when someone will query them.
 
 ## Note types
 
-| `type:` | Lives at | Carries |
-|---|---|---|
-| source | `sources/<slug>.md` | how to cite, errors and fixes, gaps, what stays out |
-| concept | `concepts/<slug>.md` | one idea, the speaker's words, where it stops |
-| plan | `plans/<slug>.md` | one artifact's route through the concepts |
-| claim | `claims/<slug>.md` | claims to verify, lines to rework |
+| `type:` | Lives at             | Carries                                             |
+| ------- | -------------------- | --------------------------------------------------- |
+| source  | `sources/<slug>.md`  | how to cite, errors and fixes, gaps, what stays out |
+| concept | `concepts/<slug>.md` | one idea, the speaker's words, where it stops       |
+| plan    | `plans/<slug>.md`    | one artifact's route through the concepts           |
+| claim   | `claims/<slug>.md`   | claims to verify, lines to rework                   |
 
 Every note's first heading is its title. A planned note that is not written yet is a stub: its frontmatter (`status: stub`, a one-line description) and its title. Links to it resolve from the first batch, and `_index.md` shows it as a stub until it is filled.
 

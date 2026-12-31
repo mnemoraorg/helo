@@ -1,3 +1,3 @@
-import type { Environment } from "@config/_types";
+import type { Environment } from "@config/_types"
 
-export const environment: Environment = process.env;
+export const environment: Environment = process.env

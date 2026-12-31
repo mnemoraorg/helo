@@ -6,13 +6,13 @@ Contents: Five-layer hierarchy · Contract format · Naming · Library rules · 
 
 ## The five-layer context hierarchy
 
-| Layer | Typical file | Question it answers | Role | Size |
-|---|---|---|---|---|
-| L0 | `AGENTS.md` | Where am I? | routing | 300–800 tokens |
-| L1 | root `CONTEXT.md` | Where do I go? | routing | 200–500 tokens |
-| L2 | stage `CONTEXT.md` | What do I do? | **the control point** | 200–500 tokens |
-| L3 | `references/`, `_shared/` | What rules apply? | factory (stable) | 500–2k tokens |
-| L4 | `output/`, run artifacts | What am I working with? | product (per-run) | varies |
+| Layer | Typical file              | Question it answers     | Role                  | Size           |
+| ----- | ------------------------- | ----------------------- | --------------------- | -------------- |
+| L0    | `AGENTS.md`               | Where am I?             | routing               | 300–800 tokens |
+| L1    | root `CONTEXT.md`         | Where do I go?          | routing               | 200–500 tokens |
+| L2    | stage `CONTEXT.md`        | What do I do?           | **the control point** | 200–500 tokens |
+| L3    | `references/`, `_shared/` | What rules apply?       | factory (stable)      | 500–2k tokens  |
+| L4    | `output/`, run artifacts  | What am I working with? | product (per-run)     | varies         |
 
 - L0–L2 are the catalog: small, stable, no content payload.
 - L2 is the control surface of the whole system. Its Inputs section is what makes context selection explicit, editable, and auditable instead of left to agent judgment.
@@ -29,6 +29,7 @@ Every working folder carries a `CONTEXT.md` shaped like this (copy from `assets/
 One job: write the script from the research output.
 
 ## Inputs
+
 - Working (this run): `../01_research/output/research.md`
 - Reference (every run): `../../_shared/voice.md`
 - Reference (every run): `references/structure.md`
@@ -36,14 +37,17 @@ One job: write the script from the research output.
 Do NOT load: other stages' references, earlier runs, the whole `_shared/` folder.
 
 ## Process
+
 1. If an input is missing or empty, stop and say which.
 2. Draft to the structure in structure.md, in the tone of voice.md.
 3. Keep it under 90 seconds spoken.
 
 ## Outputs
+
 - `script_draft.md` -> `output/`
 
 ## Check
+
 A person reads the draft aloud and confirms the argument order survived from research. Edit in place; the next stage reads whatever is here.
 ```
 

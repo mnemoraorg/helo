@@ -1,7 +1,7 @@
 ---
 type: source
-description: {What it is, how long, when, and how it was captured.}
-status: {transcript model, scan, export, verbatim, or not stated}
+description: { What it is, how long, when, and how it was captured. }
+status: { transcript model, scan, export, verbatim, or not stated }
 ---
 
 # {Name of the source}
@@ -13,14 +13,14 @@ status: {transcript model, scan, export, verbatim, or not stated}
 
 {Write this table in slice 2, once the concept stubs exist, so its links resolve.}
 
-| Position | What it covers | Concept |
-|---|---|---|
-| {position} | {topic} | [{concept}](../concepts/{slug}.md) |
+| Position   | What it covers | Concept                            |
+| ---------- | -------------- | ---------------------------------- |
+| {position} | {topic}        | [{concept}](../concepts/{slug}.md) |
 
 ## Words to fix on the way out
 
-| Heard | Write |
-|---|---|
+| Heard            | Write      |
+| ---------------- | ---------- |
 | {as transcribed} | {as meant} |
 
 ## Gaps

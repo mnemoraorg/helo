@@ -1,10 +1,10 @@
-import { betterAuth } from "better-auth";
+import { betterAuth } from "better-auth"
 
-import type { AuthAppConfig } from "@config/_index";
-import type { createPostgresDatabase } from "@/db/postgres/client";
-import { userModel } from "@/models/user";
+import type { AuthAppConfig } from "@config/_index"
+import type { createPostgresDatabase } from "@/db/postgres/client"
+import { userModel } from "@/models/user"
 
-type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"];
+type AuthDatabase = ReturnType<typeof createPostgresDatabase>["authDatabase"]
 
 export function createAuth(authDatabase: AuthDatabase, config: AuthAppConfig) {
   return betterAuth({
@@ -84,5 +84,5 @@ export function createAuth(authDatabase: AuthDatabase, config: AuthAppConfig) {
         lastRequest: "last_request",
       },
     },
-  });
+  })
 }
