@@ -11,6 +11,7 @@ These instructions apply across the repository. More specific rules in `.devin/r
 - Follow [`.devin/rules/ai/structure.md`](.devin/rules/ai/structure.md) when working in `apps/ai/`; specialized AI service rules in `.devin/rules/ai/` activate for FastAPI, persistence, integrations, testing, and worker tasks.
 - Follow [`.devin/rules/database.md`](.devin/rules/database.md) when designing or changing any database schema, migration, table, column, constraint, index, or framework field mapping.
 - Follow [`.devin/rules/auth/structure.md`](.devin/rules/auth/structure.md) when working in `apps/auth/`.
+- Follow [`.devin/rules/frontend/data-access.md`](.devin/rules/frontend/data-access.md) when working in any client-facing application (`apps/app/` today, and any future frontend); it governs the `api/` and `hooks/` data-access layers shared by all of them.
 - Follow [`.devin/rules/web.md`](.devin/rules/web.md) when working in `apps/web/`.
 - Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
 - Read [`.docs/port.md`](.docs/port.md) before adding, moving, or removing local application or service listeners.
@@ -22,6 +23,7 @@ Helo is intended to be an open-source, self-hostable customer-support platform t
 
 ## Repository map
 
+- `apps/app/` — Next.js customer-facing application; the product's primary UI, using the shared `api/` + `hooks/` data-access architecture.
 - `apps/api/` — Rust/Axum application for `helo-api`, the main business API using PostgreSQL and Diesel, exposed to Turborepo through a thin `package.json` adapter.
 - `apps/ai/` — uv-managed FastAPI application for `helo-ai`, the AI-engineering service, exposed to Turborepo through a thin `package.json` adapter.
 - `apps/auth/` — standalone Bun/Hono BetterAuth authentication service for `helo-auth`.
