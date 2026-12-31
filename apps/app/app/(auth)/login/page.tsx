@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function LoginPage(): JSX.Element {
   return (
     <div className="relative isolate flex min-h-svh flex-col items-center justify-center px-6 py-16">
-      <NoiseField mask="center" className="absolute inset-0 -z-10" />
+      <NoiseField className="absolute inset-0 -z-10 opacity-10" />
       <div className="flex w-full max-w-xs flex-col items-center gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Helo</h1>
+        <h1 className="font-serif text-4xl tracking-tight">Say helo.</h1>
         <p className="text-muted-foreground mb-6 text-center text-sm text-balance">
-          Self-hostable AI-native helpdesk for solo founders.
+          All your customer mail, in one calm place.
         </p>
         <div className="w-full">
           <SignInButtons />
