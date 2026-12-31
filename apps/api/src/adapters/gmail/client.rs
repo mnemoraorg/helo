@@ -3,9 +3,7 @@ use std::time::Duration;
 use reqwest::header;
 use tokio::sync::RwLock;
 
-use crate::adapters::gmail::types::{
-    GmailProfile, GmailThread, HistoryPage, ThreadListPage,
-};
+use crate::adapters::gmail::types::{GmailProfile, GmailThread, HistoryPage, ThreadListPage};
 
 #[derive(Debug, thiserror::Error)]
 pub enum GmailError {
@@ -18,10 +16,9 @@ pub enum GmailError {
 
 /// Port the client uses to refresh an expired access token mid-sync.
 /// Implemented by the auth adapter's token-door integration.
+#[allow(async_fn_in_trait)]
 pub trait TokenProvider: Send + Sync {
-    fn fresh_access_token(
-        &self,
-    ) -> impl std::future::Future<Output = Result<String, GmailError>> + Send;
+    async fn fresh_access_token(&self) -> Result<String, GmailError>;
 }
 
 const BASE_URL: &str = "https://gmail.googleapis.com/gmail/v1/users/me";
@@ -82,9 +79,13 @@ impl<P: TokenProvider> GmailClient<P> {
 
             if status == reqwest::StatusCode::UNAUTHORIZED && !refreshed {
                 refreshed = true;
-                let fresh = self.provider.fresh_access_token().await.inspect_err(|error| {
-                    tracing::warn!(%error, "gmail token refresh failed");
-                })?;
+                let fresh = self
+                    .provider
+                    .fresh_access_token()
+                    .await
+                    .inspect_err(|error| {
+                        tracing::warn!(%error, "gmail token refresh failed");
+                    })?;
                 tracing::info!("gmail access token refreshed after 401");
                 *self.token.write().await = fresh;
                 continue;
@@ -126,10 +127,15 @@ impl<P: TokenProvider> GmailClient<P> {
         self.parse_json_response(response).await
     }
 
-    pub async fn list_threads(&self, page_token: Option<&str>) -> Result<ThreadListPage, GmailError> {
+    pub async fn list_threads(
+        &self,
+        page_token: Option<&str>,
+    ) -> Result<ThreadListPage, GmailError> {
         let response = self
             .execute(|token| {
-                let mut request = self.authed("/threads", token).query(&[("maxResults", "100")]);
+                let mut request = self
+                    .authed("/threads", token)
+                    .query(&[("maxResults", "100")]);
                 if let Some(page) = page_token {
                     request = request.query(&[("pageToken", page)]);
                 }

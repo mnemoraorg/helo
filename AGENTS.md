@@ -5,6 +5,7 @@
 These instructions apply across the repository. More specific rules in `.devin/rules/` take precedence when their activation conditions match.
 
 - Follow [`.devin/rules/workflow/baseline.md`](.devin/rules/workflow/baseline.md) for baseline implementation and verification behavior; specialized workflow rules in `.devin/rules/workflow/` activate for branching, delivery, promotion, and service-lifecycle tasks.
+- Follow the Plane rules in [`.devin/rules/plane-so/`](.devin/rules/plane-so/) when planning, shaping, creating, auditing, or implementing work tracked in the Helo Plane project (`HLO`).
 - Follow [`.devin/rules/turborepo.md`](.devin/rules/turborepo.md) for Bun, package, script, and Turborepo configuration work.
 - Follow [`.devin/rules/api/structure.md`](.devin/rules/api/structure.md) when working in `apps/api/`; specialized API rules in `.devin/rules/api/` activate for persistence, authentication integration, testing, and Postman contract tasks.
 - Follow [`.devin/rules/ai/structure.md`](.devin/rules/ai/structure.md) when working in `apps/ai/`; specialized AI service rules in `.devin/rules/ai/` activate for FastAPI, persistence, integrations, testing, and worker tasks.

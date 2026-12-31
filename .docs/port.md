@@ -4,6 +4,7 @@ These ports are assigned for helo local development. A port is not expected to b
 
 | Service |    Port | Local address            | Configuration            |
 | ------- | ------: | ------------------------ | ------------------------ |
+| App     | `50000` | <http://localhost:50000> | `apps/app/package.json`  |
 | API     | `50080` | <http://localhost:50080> | `apps/api/package.json`  |
 | Auth    | `50081` | <http://localhost:50081> | `apps/auth/package.json` |
 | AI      | `50082` | <http://localhost:50082> | `apps/ai/package.json`   |
@@ -13,7 +14,7 @@ These ports are assigned for helo local development. A port is not expected to b
 - `5000X` (`50000` - `50009`) is for client-facing applications and frontends.
 - `5008X` (`50080` - `50089`) is for backend and internal HTTP services.
 
-No client-facing application exists yet. When one is added, allocate its development port from `5000X`; `50000` is the natural first allocation unless explicitly changed.
+`apps/app` holds the first client-facing allocation, `50000`.
 
 ## Allocation rules
 
