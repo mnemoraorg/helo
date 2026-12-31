@@ -16,7 +16,7 @@ const upcomingItems = [
 
 export function MailSidebar(): React.ReactElement {
   return (
-    <div className="border-border bg-sidebar text-sidebar-foreground flex h-svh shrink-0 border-r">
+    <div className="border-border bg-sidebar text-sidebar-foreground flex h-full shrink-0 border-r">
       <div className="border-border flex w-12 flex-col items-center border-r py-2">
         <Link href="/" aria-label="Helo inbox" className="mb-2">
           <AppLogo />
