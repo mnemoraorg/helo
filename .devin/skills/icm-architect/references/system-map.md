@@ -16,11 +16,11 @@ If the tree is small enough that one `CONTEXT.md` plus an index answers "what is
 
 A **record library of nouns** plus a short shelf of **verbs**, plus a **change-impact index**. The subject tree stays the source of truth. The map cites it. The map never becomes a second spec.
 
-| Universe | Meaning |
-|---|---|
-| **live** | In force. Implement and cite against these. |
-| **leftover** | Still present, no longer the main path. Touch only if that path is in scope. |
-| **ghost** | Named or filed, not wired (stubs, dead types, docs of functions that do not exist). Do not implement against these. |
+| Universe     | Meaning                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| **live**     | In force. Implement and cite against these.                                                                         |
+| **leftover** | Still present, no longer the main path. Touch only if that path is in scope.                                        |
+| **ghost**    | Named or filed, not wired (stubs, dead types, docs of functions that do not exist). Do not implement against these. |
 
 Product language and file/type names often disagree. State both once in the catalog ("Chat = `Incubator`").
 
@@ -71,7 +71,7 @@ One card per type, copied from `_templates/object.md`. Cluster by how an editor 
 
 `status: verified` only with a date, a branch or commit (or vault revision), and citations. `stale` is allowed. A confident wrong date is not. Regenerate the cluster's `_index.md` after a batch.
 
-Fill **If you change this** as **Hits** / **Does not hit**. First-order only. "Does not hit" names the obvious next noun that is the *wrong* one.
+Fill **If you change this** as **Hits** / **Does not hit**. First-order only. "Does not hit" names the obvious next noun that is the _wrong_ one.
 
 Re-verify load-bearing claims against source before calling the slice done. Do not paste an audit report into a card.
 

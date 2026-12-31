@@ -2,8 +2,8 @@
 
 The flow in one line: {plan it, make it, check it, ship it, in your workspace's words}.
 
-| Stage | Job |
-|---|---|
+| Stage       | Job          |
+| ----------- | ------------ |
 | `01_{name}` | {five words} |
 | `02_{name}` | {five words} |
 | `03_{name}` | {five words} |

@@ -24,15 +24,15 @@ The workspaces it builds are plain folders and markdown with `AGENTS.md` as the 
 
 Keep the folder named `icm-architect`: a skill's name must match its folder.
 
-| Agent | Put the `icm-architect/` folder in |
-|---|---|
-| Codex | `~/.agents/skills/` (all projects) or `.agents/skills/` in a repo |
-| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/`, or install it with `gemini skills install` and this repo's Git URL |
-| Hermes Agent | `~/.hermes/skills/`, or list `~/.agents/skills` under `skills.external_dirs` in its config |
-| Claude Code | `~/.claude/skills/` or `.claude/skills/` in a project |
-| Claude apps | zip the folder (the folder itself is the zip root) and upload it under Customize → Skills |
-| Cursor, GitHub Copilot and other Agent Skills clients | that client's skills folder |
-| Any other agent or model | give it the folder and say "use this skill", or paste `SKILL.md` and then each file it points you to |
+| Agent                                                 | Put the `icm-architect/` folder in                                                                             |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Codex                                                 | `~/.agents/skills/` (all projects) or `.agents/skills/` in a repo                                              |
+| Gemini CLI                                            | `~/.gemini/skills/` or `~/.agents/skills/`, or install it with `gemini skills install` and this repo's Git URL |
+| Hermes Agent                                          | `~/.hermes/skills/`, or list `~/.agents/skills` under `skills.external_dirs` in its config                     |
+| Claude Code                                           | `~/.claude/skills/` or `.claude/skills/` in a project                                                          |
+| Claude apps                                           | zip the folder (the folder itself is the zip root) and upload it under Customize → Skills                      |
+| Cursor, GitHub Copilot and other Agent Skills clients | that client's skills folder                                                                                    |
+| Any other agent or model                              | give it the folder and say "use this skill", or paste `SKILL.md` and then each file it points you to           |
 
 One copy in `~/.agents/skills/` serves Codex and Gemini CLI, and Hermes can be pointed at it.
 

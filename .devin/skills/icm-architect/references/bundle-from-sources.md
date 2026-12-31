@@ -6,11 +6,11 @@ Two roles. The **speaker** is whoever's words are in the sources. The **author**
 
 ## Size it to the corpus
 
-| Corpus | Build |
-|---|---|
-| one short source, one artifact | an outline; stop |
+| Corpus                                                                             | Build                                                                                                                                                       |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| one short source, one artifact                                                     | an outline; stop                                                                                                                                            |
 | a short corpus feeding several artifacts, or whose wording must stay the speaker's | a light bundle: `sources/`, `concepts/`, `plans/`; `claims/` only when a claim leans on an outside fact. One root `CONTEXT.md` can hold the shelf contracts |
-| long sources (tens of thousands of words), or several artifacts sharing ideas | the full tree below |
+| long sources (tens of thousands of words), or several artifacts sharing ideas      | the full tree below                                                                                                                                         |
 
 ## Target tree
 

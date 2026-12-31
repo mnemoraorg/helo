@@ -1,6 +1,6 @@
-import { cors } from "hono/cors";
+import { cors } from "hono/cors"
 
-import type { CorsConfig } from "@config/_types";
+import type { CorsConfig } from "@config/_types"
 
 export function createCorsMiddleware(config: CorsConfig) {
   return cors({
@@ -9,7 +9,6 @@ export function createCorsMiddleware(config: CorsConfig) {
     credentials: config.allowCredentials,
     exposeHeaders: config.exposedHeaders,
     maxAge: 600,
-    origin: (origin) =>
-      config.allowedOrigins.includes(origin) ? origin : null,
-  });
+    origin: (origin) => (config.allowedOrigins.includes(origin) ? origin : null),
+  })
 }

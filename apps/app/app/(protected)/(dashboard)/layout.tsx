@@ -1,6 +1,6 @@
-import type { JSX, ReactNode } from "react";
+import type { JSX, ReactNode } from "react"
 
-import { MailSidebar } from "@/components/shared/_sidebar/mail-sidebar";
+import { MailSidebar } from "@/components/shared/_sidebar/mail-sidebar"
 
 export default function DashboardLayout({
   children,
@@ -10,5 +10,5 @@ export default function DashboardLayout({
       <MailSidebar />
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
-  );
+  )
 }
