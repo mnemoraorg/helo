@@ -3,12 +3,12 @@ use diesel::Connection;
 use uuid::Uuid;
 
 use crate::adapters::auth::tokens::{GoogleTokenProvider, TokenDoorClient};
+use crate::adapters::cloudflare::r2::client::ObjectStore;
 use crate::adapters::gmail::client::{GmailClient, GmailError};
 use crate::adapters::gmail::extract::{
     extract_attachments, extract_body_text, header, parse_from_header,
 };
 use crate::adapters::gmail::types::GmailMessage;
-use crate::adapters::cloudflare::r2::client::ObjectStore;
 use crate::db::{DbPool, with_connection};
 use crate::domain::mail::repository::list_mailboxes::{SyncableMailbox, list_mailboxes};
 use crate::domain::mail::repository::update_attachment_object_key::update_attachment_object_key;
@@ -101,10 +101,8 @@ impl MailSyncService {
                 tracing::warn!(%error, "token door failed for mailbox");
                 SyncFailure
             })?;
-        let provider = GoogleTokenProvider::new(
-            self.token_door.clone(),
-            mailbox.auth_user_id.clone(),
-        );
+        let provider =
+            GoogleTokenProvider::new(self.token_door.clone(), mailbox.auth_user_id.clone());
         let gmail = GmailClient::new(token.access_token, provider);
 
         match &mailbox.history_id {
@@ -120,7 +118,11 @@ impl MailSyncService {
         }
     }
 
-    async fn full_sync(&self, gmail: &GmailClient<GoogleTokenProvider>, mailbox: &SyncableMailbox) -> Result<(), SyncFailure> {
+    async fn full_sync(
+        &self,
+        gmail: &GmailClient<GoogleTokenProvider>,
+        mailbox: &SyncableMailbox,
+    ) -> Result<(), SyncFailure> {
         let profile = gmail.get_profile().await.map_err(|error| {
             tracing::warn!(%error, "gmail profile fetch failed");
             SyncFailure
@@ -131,10 +133,13 @@ impl MailSyncService {
         let mut failed_count = 0usize;
         let mut pages = 0usize;
         loop {
-            let page = gmail.list_threads(page_token.as_deref()).await.map_err(|error| {
-                tracing::warn!(%error, "gmail thread listing failed");
-                SyncFailure
-            })?;
+            let page = gmail
+                .list_threads(page_token.as_deref())
+                .await
+                .map_err(|error| {
+                    tracing::warn!(%error, "gmail thread listing failed");
+                    SyncFailure
+                })?;
             pages += 1;
             for thread_ref in &page.threads {
                 if let Err(error) = self.sync_thread(gmail, mailbox, &thread_ref.id).await {
@@ -142,7 +147,7 @@ impl MailSyncService {
                     tracing::warn!(%error, thread_id = %thread_ref.id, "thread sync failed; continuing");
                 }
                 thread_count += 1;
-                if thread_count % 25 == 0 {
+                if thread_count.is_multiple_of(25) {
                     tracing::info!(mailbox_id = %mailbox.id, threads = thread_count, "full sync progress");
                 }
                 tokio::time::sleep(std::time::Duration::from_millis(THREAD_FETCH_DELAY_MS)).await;
@@ -235,7 +240,8 @@ impl MailSyncService {
                 .map(|date| date.timestamp())
                 .unwrap_or(0)
         });
-        let last_message_at = last_message.and_then(|message| parse_internal_date(&message.internal_date));
+        let last_message_at =
+            last_message.and_then(|message| parse_internal_date(&message.internal_date));
         let snippet = last_message.and_then(|message| message.snippet.clone());
         let prepared: Vec<PreparedMessage> = thread.messages.iter().map(prepare_message).collect();
 
@@ -301,7 +307,8 @@ impl MailSyncService {
             SyncFailure
         })?;
 
-        self.upload_pending_attachments(gmail, mailbox, pending).await;
+        self.upload_pending_attachments(gmail, mailbox, pending)
+            .await;
         Ok(())
     }
 
@@ -331,7 +338,10 @@ impl MailSyncService {
                 "mailboxes/{}/messages/{}/attachments/{}",
                 mailbox.id, upload.gmail_message_id, upload.gmail_attachment_id
             );
-            if let Err(error) = store.put_object(&object_key, &bytes, &upload.mime_type).await {
+            if let Err(error) = store
+                .put_object(&object_key, &bytes, &upload.mime_type)
+                .await
+            {
                 tracing::warn!(%error, "attachment upload failed; will retry next sync");
                 continue;
             }
@@ -357,7 +367,12 @@ impl MailSyncService {
         let history_id = history_id.to_string();
         let email_address = email_address.map(|value| value.to_string());
         with_connection(&db, move |connection| {
-            update_mailbox_sync_state(connection, mailbox_id, &history_id, email_address.as_deref())
+            update_mailbox_sync_state(
+                connection,
+                mailbox_id,
+                &history_id,
+                email_address.as_deref(),
+            )
         })
         .await
         .map_err(|error| {

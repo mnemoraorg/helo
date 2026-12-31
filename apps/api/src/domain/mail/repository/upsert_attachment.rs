@@ -13,7 +13,10 @@ pub struct AttachmentUpsert<'a> {
     pub size_bytes: i64,
 }
 
-pub fn upsert_attachment(connection: &mut PgConnection, values: AttachmentUpsert<'_>) -> Result<(Uuid, Option<String>), AppError> {
+pub fn upsert_attachment(
+    connection: &mut PgConnection,
+    values: AttachmentUpsert<'_>,
+) -> Result<(Uuid, Option<String>), AppError> {
     let row = diesel::insert_into(email_attachments::table)
         .values((
             email_attachments::message_id.eq(values.message_id),
@@ -22,7 +25,10 @@ pub fn upsert_attachment(connection: &mut PgConnection, values: AttachmentUpsert
             email_attachments::mime_type.eq(values.mime_type),
             email_attachments::size_bytes.eq(values.size_bytes),
         ))
-        .on_conflict((email_attachments::message_id, email_attachments::gmail_attachment_id))
+        .on_conflict((
+            email_attachments::message_id,
+            email_attachments::gmail_attachment_id,
+        ))
         .do_update()
         .set((
             email_attachments::filename.eq(values.filename),

@@ -55,7 +55,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     None
                 }
             });
-        let sync = MailSyncService::new(pool, TokenDoorClient::new(service_url, secret), object_store);
+        let sync = MailSyncService::new(
+            pool,
+            TokenDoorClient::new(service_url, secret),
+            object_store,
+        );
         let interval = std::time::Duration::from_secs(config.sync.interval_seconds);
         tokio::spawn(async move {
             loop {
@@ -63,9 +67,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 tokio::time::sleep(interval).await;
             }
         });
-        tracing::info!(interval_seconds = interval.as_secs(), "mail sync task started");
+        tracing::info!(
+            interval_seconds = interval.as_secs(),
+            "mail sync task started"
+        );
     } else {
-        tracing::warn!("mail sync disabled; needs DATABASE_URL, AUTH_SERVICE_URL and INTERNAL_SERVICE_SECRET");
+        tracing::warn!(
+            "mail sync disabled; needs DATABASE_URL, AUTH_SERVICE_URL and INTERNAL_SERVICE_SECRET"
+        );
     }
 
     let bind_addr = config.bind_addr();

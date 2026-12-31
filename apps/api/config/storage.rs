@@ -28,7 +28,9 @@ impl ObjectStoreConfig {
             }
             (None, None, None, None) => None,
             _ => {
-                tracing::warn!("object store configuration incomplete; attachment storage disabled");
+                tracing::warn!(
+                    "object store configuration incomplete; attachment storage disabled"
+                );
                 None
             }
         }

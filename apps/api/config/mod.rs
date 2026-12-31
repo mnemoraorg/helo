@@ -6,8 +6,8 @@ pub mod storage;
 pub mod sync;
 
 use self::{
-    app::AppConfig, auth::AuthConfig, cors::CorsConfig, db::DbConfig,
-    storage::ObjectStoreConfig, sync::SyncConfig,
+    app::AppConfig, auth::AuthConfig, cors::CorsConfig, db::DbConfig, storage::ObjectStoreConfig,
+    sync::SyncConfig,
 };
 
 #[derive(Debug, Clone, Default)]
