@@ -1,20 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { authClient, signOut } from "@/lib/auth-client";
-import { env } from "@/lib/env";
+import { fetchConversations, type ConversationSummary } from "@/lib/api";
+import { relativeTime } from "@/lib/time";
 
-type MeState =
+type ListState =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "ok"; body: unknown };
+  | { status: "ok"; conversations: ConversationSummary[] };
+
+function participantLabel(conversation: ConversationSummary): string {
+  const names = conversation.participants.map(
+    (participant) => participant.name ?? participant.address,
+  );
+  return names.join(", ");
+}
 
 export default function Home() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
-  const [me, setMe] = useState<MeState>({ status: "loading" });
+  const [list, setList] = useState<ListState>({ status: "loading" });
 
   useEffect(() => {
     if (!isPending && !session) {
@@ -25,22 +34,18 @@ export default function Home() {
   useEffect(() => {
     if (!session) return;
     let cancelled = false;
-    void (async () => {
-      try {
-        const response = await fetch(`${env.apiUrl}/api/v1/me`, {
-          credentials: "include",
-        });
+    fetchConversations()
+      .then((body) => {
+        if (!cancelled) setList({ status: "ok", conversations: body.conversations });
+      })
+      .catch((error: unknown) => {
         if (!cancelled) {
-          if (response.ok) {
-            setMe({ status: "ok", body: await response.json() });
-          } else {
-            setMe({ status: "error", message: `API returned ${response.status}` });
-          }
+          setList({
+            status: "error",
+            message: error instanceof Error ? error.message : "Failed to load",
+          });
         }
-      } catch {
-        if (!cancelled) setMe({ status: "error", message: "API unreachable" });
-      }
-    })();
+      });
     return () => {
       cancelled = true;
     };
@@ -57,7 +62,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-3xl p-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Helo inbox</h1>
+        <h1 className="text-xl font-semibold">Inbox</h1>
         <button
           type="button"
           onClick={() => void signOut().then(() => router.replace("/sign-in"))}
@@ -66,23 +71,52 @@ export default function Home() {
           Sign out
         </button>
       </div>
-      <p className="mt-2 text-sm text-neutral-500">
-        Signed in as {session.user.email}
-      </p>
-      <div className="mt-6 rounded-md border border-neutral-200 bg-white p-4">
-        <h2 className="text-sm font-medium">Auth chain proof — /api/v1/me</h2>
-        {me.status === "loading" && (
-          <p className="mt-2 text-sm text-neutral-500">Checking API session…</p>
-        )}
-        {me.status === "error" && (
-          <p className="mt-2 text-sm text-red-600">{me.message}</p>
-        )}
-        {me.status === "ok" && (
-          <pre className="mt-2 overflow-x-auto text-xs text-neutral-700">
-            {JSON.stringify(me.body, null, 2)}
-          </pre>
-        )}
-      </div>
+
+      {list.status === "loading" && (
+        <p className="mt-8 text-sm text-neutral-500">Loading conversations…</p>
+      )}
+
+      {list.status === "error" && (
+        <p className="mt-8 text-sm text-red-600">
+          Could not load conversations: {list.message}
+        </p>
+      )}
+
+      {list.status === "ok" && list.conversations.length === 0 && (
+        <p className="mt-8 text-sm text-neutral-500">
+          No conversations yet. Once mail syncs in, it will appear here.
+        </p>
+      )}
+
+      {list.status === "ok" && list.conversations.length > 0 && (
+        <ul className="mt-6 divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white">
+          {list.conversations.map((conversation) => (
+            <li key={conversation.id}>
+              <Link
+                href={`/conversations/${conversation.id}`}
+                className="block px-4 py-3 hover:bg-neutral-50"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="truncate text-sm font-medium">
+                    {conversation.subject ?? "(no subject)"}
+                  </span>
+                  <span className="shrink-0 text-xs text-neutral-400">
+                    {relativeTime(conversation.last_message_at)}
+                  </span>
+                </div>
+                <div className="mt-0.5 truncate text-xs text-neutral-500">
+                  {participantLabel(conversation)}
+                </div>
+                {conversation.snippet && (
+                  <div className="mt-0.5 truncate text-xs text-neutral-400">
+                    {conversation.snippet}
+                  </div>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
