@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { ThreadCard } from "@/components/pages/threads/_card/thread-card"
 import { RefreshThreadsButton } from "@/components/pages/threads/_sidebar/_button/refresh-threads-button"
-import { SyncProgressFooter } from "@/components/pages/threads/_sidebar/_footer/sync-progress-footer"
+import { SyncProgressFooter } from "@/components/pages/threads/_sidebar/(footer)/sync-progress-footer"
 import { useGetSyncStatus, useSyncNow } from "@/hooks/api/sync/_index"
 import { useGetAllThreads } from "@/hooks/api/threads/_index"
 
