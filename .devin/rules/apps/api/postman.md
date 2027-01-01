@@ -37,12 +37,17 @@ For each public, versioned endpoint being introduced or changed, add or update i
 - Include the exact HTTP method and full URL, `Accept` and `Content-Type` headers when applicable, and any query or path parameters.
 - Include a body for operations that accept one. Use Postman variables for local credentials or private input; explain required and optional fields and relevant constraints in the description.
 - Set authentication deliberately. Do not save real cookies, bearer tokens, provider keys, service tokens, or credentials in collection resources.
-- Add saved response examples for successful responses and each important documented error status. Match the implemented HTTP status, JSON shape, stable error shape, and response body exactly. Helo has a global error envelope shaped as `{ "error": { "code", "message", "details?" } }`, but successful responses are not globally wrapped; do not invent a success envelope.
+- Add saved response examples for successful responses and each important documented error status. Match the implemented HTTP status, JSON shape, stable error shape, and response body exactly. Every API resource answers the uniform envelope `{ data, errors, pagination? }`: `data` is the payload (the object for single-resource endpoints, the array for collections), `errors` is always present and empty on success, and `pagination` appears only on endpoints that paginate. Error responses carry `data: null` with `errors` holding machine-readable `{code, message}` entries.
 - Use synthetic example data only. Prefer `example.test` addresses, synthetic identifiers, and redacted placeholders. Never save real customer messages, support history, personal data, provider responses containing customer data, passwords, session tokens, cookies, or provider keys.
 
 ## Current endpoint notes
 
-- `GET {{host-api}}/v1/health`: unauthenticated health check; no request body. It confirms that the API process can serve requests and returns `{"status":"ok","service":"helo-api"}`. It is process liveness only and does not verify PostgreSQL, the auth service, or any other dependency.
+- `GET {{host-api}}/v1/health`: unauthenticated health check; no request body. It confirms that the API process can serve requests and returns `{"status":"ok","service":"helo-api"}`. It is process liveness only and does not verify PostgreSQL, the auth service, or any other dependency. As infrastructure rather than an API resource, it is the one endpoint that does not answer in the envelope.
+- `GET {{host-api}}/v1/me`: provisions and returns the caller's domain user.
+- `GET {{host-api}}/v1/threads`: keyset-paginated infinite-scroll stream; `limit` (1-100, default 25) and opaque `cursor` query parameters; malformed cursors return 400 `bad_request`.
+- `GET {{host-api}}/v1/threads/:thread_id`: one thread with chronological messages and attachment metadata; another user's thread returns 404 rather than revealing existence.
+- `GET {{host-api}}/v1/sync`: sync state — `never_synced`, `syncing` with live counts, or `idle`.
+- `POST {{host-api}}/v1/sync`: kicks a background discovery+sync pass for the caller; always 202, repeats collapse into the in-flight pass.
 
 ## Editing and verification
 

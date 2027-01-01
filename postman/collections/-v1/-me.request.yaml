@@ -1,0 +1,12 @@
+$kind: http-request
+name: GET /me
+description: Returns the caller's domain user record, provisioning it on first use. Requires a valid BetterAuth session cookie; the session is never passed explicitly — the browser sends it. First call creates the domain user row linked to the auth identity; subsequent calls return the same row. The response is enveloped as { data, errors }.
+url: "{{host-api}}/v1/me"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: noauth
+examples: ./.resources/-me.resources/examples
+order: 1100

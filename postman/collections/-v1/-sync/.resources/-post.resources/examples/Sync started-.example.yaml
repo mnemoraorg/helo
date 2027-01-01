@@ -1,0 +1,21 @@
+$kind: http-example
+name: Sync started
+request:
+  url: "{{host-api}}/v1/sync"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 202
+  statusText: Accepted
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "errors": []
+      }
+order: 1000
