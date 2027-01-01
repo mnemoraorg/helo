@@ -23,6 +23,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .init();
 
     let config = Config::from_env();
+    let mut sync_service = None;
     let db = match config.db.database_url.clone() {
         Some(database_url) => {
             let pool = tokio::task::spawn_blocking(move || {
@@ -60,6 +61,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             TokenDoorClient::new(service_url, secret),
             object_store,
         );
+        sync_service = Some(sync.clone());
         let interval = std::time::Duration::from_secs(config.sync.interval_seconds);
         tokio::spawn(async move {
             loop {
@@ -78,7 +80,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let bind_addr = config.bind_addr();
-    let app = build_router(AppState::new(config, db));
+    let app = build_router(AppState::new(config, db, sync_service));
 
     let listener = TcpListener::bind(&bind_addr).await?;
     tracing::info!(%bind_addr, "helo-api listening");
