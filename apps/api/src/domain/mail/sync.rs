@@ -56,9 +56,6 @@ struct PendingUpload {
 
 const THREAD_FETCH_DELAY_MS: u64 = 100;
 
-/// Live progress of a running backfill, shared with the HTTP layer so the
-/// sidebar can render an honest progress bar instead of a spinner.
-/// `threads_total` is Gmail's own `threadsTotal` from the profile.
 #[derive(Debug, Clone, Copy)]
 pub struct SyncProgress {
     pub threads_synced: usize,
@@ -89,14 +86,10 @@ impl MailSyncService {
         }
     }
 
-    /// Live backfill progress for a mailbox, while one is running.
     pub async fn progress_for(&self, mailbox_id: uuid::Uuid) -> Option<SyncProgress> {
         self.tracker.read().await.get(&mailbox_id).copied()
     }
 
-    /// Starts a discovery+sync pass for one user in the background.
-    /// The per-user in-flight guard inside `sync_user` makes repeated
-    /// kicks harmless, so callers never need to dedupe themselves.
     pub fn kick_for_user(&self, user: SyncableUser) {
         let service = self.clone();
         tokio::spawn(async move {
@@ -118,10 +111,6 @@ impl MailSyncService {
         }
     }
 
-    /// Syncs one user end to end: discovers their mailbox through their
-    /// Google grant when none is registered yet, then syncs it. The
-    /// in-flight guard serializes the timer loop and manual kicks for
-    /// the same user — overlapping passes would double-fetch every thread.
     async fn sync_user(&self, user: &SyncableUser) {
         if !self.inflight.lock().await.insert(user.id) {
             tracing::debug!(user_id = %user.id, "sync already in flight for user; skipping");
@@ -153,16 +142,9 @@ impl MailSyncService {
         if let Err(error) = self.sync_mailbox(&mailbox).await {
             tracing::warn!(%error, mailbox_id = %mailbox.id, "mailbox sync failed; will retry next interval");
         }
-        // A finished pass is never progress, success or failure — the
-        // tracker only represents work in flight, so clear it here where
-        // every exit path converges.
         self.tracker.write().await.remove(&mailbox.id);
     }
 
-    /// Discovers a user's mailbox through their own Google grant: the
-    /// access token is proof of ownership, and Gmail's profile answers
-    /// which address it belongs to. Returns None quietly when the user
-    /// has no Google account connected — that is a state, not an error.
     async fn discover_mailbox(&self, user: &SyncableUser) -> Option<SyncableMailbox> {
         let token = match self
             .token_door

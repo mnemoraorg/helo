@@ -29,7 +29,6 @@ export class ApiError extends Error {
     this.errors = errors
   }
 
-  /** The machine-readable code of the first error, when the server sent one. */
   get code(): string | undefined {
     return this.errors[0]?.code
   }
@@ -39,13 +38,6 @@ export function getApiBaseUrl(): string {
   return env.apiUrl.replace(/\/$/, "")
 }
 
-/**
- * Speaks the uniform envelope: every API resource answers
- * `{ data, errors, pagination? }`. Transport errors throw ApiError
- * carrying the server's machine-readable error codes; the payload
- * unwrap is each endpoint's own decision, since collection endpoints
- * need the pagination metadata while single-resource ones do not.
- */
 export async function requestJson<T>(path: string, init: RequestInit = {}): Promise<Envelope<T>> {
   const url = `${getApiBaseUrl()}${path.startsWith("/") ? path : `/${path}`}`
   const response = await fetch(url, {
