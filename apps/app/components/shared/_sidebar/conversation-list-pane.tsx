@@ -4,11 +4,15 @@ import type * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import { useQueryClient } from "@tanstack/react-query"
+import { IconRefresh } from "@tabler/icons-react"
+
 import { Avatar } from "@repo/ui-w/shared/avatar/avatar"
 import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
+import { Button } from "@repo/ui-w/shared/button/button"
 
 import type { ConversationSummary } from "@/api/conversations/_index"
-import { useAllConversations } from "@/hooks/api/conversations/_index"
+import { allConversationsQueryKey, useAllConversations } from "@/hooks/api/conversations/_index"
 import { relativeTime } from "@/lib/time"
 
 function correspondentOf(conversation: ConversationSummary): string {
@@ -25,12 +29,23 @@ function initialOf(conversation: ConversationSummary): string {
 
 export function ConversationListPane(): React.ReactElement {
   const pathname = usePathname()
+  const queryClient = useQueryClient()
   const query = useAllConversations()
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="border-border flex h-12 shrink-0 items-center border-b px-4">
         <span className="text-sm font-medium">Inbox</span>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Refresh inbox"
+          loading={query.isRefetching}
+          className="ml-auto"
+          onClick={() => queryClient.invalidateQueries({ queryKey: allConversationsQueryKey })}
+        >
+          <IconRefresh aria-hidden />
+        </Button>
       </div>
       <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {query.isPending && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
