@@ -11,8 +11,8 @@ Use this loop only when remote delivery is explicitly requested:
 2. Implement and verify the requested change; commit only intended files.
 3. Push the feature branch and open a PR targeting the integration branch. Never push directly to `development`, `staging`, or `main`.
 4. Wait for required CI and any repository-required approvals; do not merge with failing checks. In a solo-maintainer repository with no independent reviewer, the PR author may merge after required checks pass if repository rules allow it. GitHub does not accept self-approval.
-5. Merge only after required checks pass and any required approvals are satisfied, preserving individual commits with a merge commit.
-   - Always provide the merge commit subject and body explicitly, for example with `gh pr merge --merge --subject "<type>(<scope>): <summary>" --body "<summary>"`.
+5. Merge only after required checks pass and any required approvals are satisfied. The merge shape depends on the branch lifetimes — see the merge-shape law in `promotions.md`: promotions between long-lived branches always use merge commits, while disposable feature branches into `development` may squash.
+   - For merge commits, always provide the subject and body explicitly, for example with `gh pr merge --merge --subject "<type>(<scope>): <summary>" --body "<summary>"`.
    - Never use GitHub's generated `Merge pull request #...` subject.
 6. Delete the remote and local feature branch, fetch/prune, and fast-forward local branches where possible. Leave the working tree on the integration branch.
 
