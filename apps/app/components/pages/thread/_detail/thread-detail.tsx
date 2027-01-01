@@ -20,13 +20,11 @@ export function ThreadDetail(): React.ReactElement {
 
   return (
     <>
-      {query.isPending && (
-        <p className="text-muted-foreground mt-8 text-sm">Loading conversation…</p>
-      )}
+      {query.isPending && <p className="text-muted-foreground mt-8 text-sm">Loading thread…</p>}
 
       {query.isError && (
         <p className="text-destructive mt-8 text-sm">
-          Could not load conversation: {query.error.message}
+          Could not load thread: {query.error.message}
         </p>
       )}
 
