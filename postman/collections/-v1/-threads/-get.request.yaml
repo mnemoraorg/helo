@@ -1,0 +1,15 @@
+$kind: http-request
+name: GET /threads
+description: "Lists the caller's synced mail threads, most recently active first, as a keyset-paginated stream for infinite scroll. Optional query parameters: limit (1-100, default 25) and cursor, the opaque continuation token from the previous page's pagination.next_cursor. Ordering is stable under constant reordering because the keyset compares (last_message_at, id) rather than numbered offsets; do not construct cursors manually. When pagination.has_next is false the stream is complete. Requires a valid BetterAuth session. A malformed cursor returns 400 bad_request."
+url: "{{host-api}}/v1/threads?limit=25"
+method: GET
+queryParams:
+  - key: limit
+    value: "25"
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: noauth
+examples: ./.resources/-get.resources/examples
+order: 1210

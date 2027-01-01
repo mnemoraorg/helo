@@ -1,0 +1,26 @@
+$kind: http-example
+name: Session required
+request:
+  url: "{{host-api}}/v1/threads"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "errors": [
+          {
+            "code": "unauthorized",
+            "message": "unauthorized"
+          }
+        ]
+      }
+order: 1020
