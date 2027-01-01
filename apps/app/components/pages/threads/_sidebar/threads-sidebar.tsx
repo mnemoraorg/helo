@@ -3,7 +3,7 @@
 import type * as React from "react"
 
 import { ThreadCard } from "@/components/pages/threads/_card/thread-card"
-import { RefreshThreadsButton } from "@/components/pages/threads/_button/refresh-threads-button"
+import { RefreshThreadsButton } from "@/components/pages/threads/_sidebar/_button/refresh-threads-button"
 import { useGetAllThreads } from "@/hooks/api/threads/_index"
 
 export function ThreadsSidebar(): React.ReactElement {
