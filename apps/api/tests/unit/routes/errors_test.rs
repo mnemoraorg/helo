@@ -10,7 +10,7 @@ use api::{build_router, config::Config, state::AppState};
 
 #[tokio::test]
 async fn unknown_routes_return_the_error_envelope() {
-    let app = build_router(AppState::new(Config::default(), None));
+    let app = build_router(AppState::new(Config::default(), None, None));
 
     let response = app
         .oneshot(
@@ -31,7 +31,7 @@ async fn unknown_routes_return_the_error_envelope() {
 
 #[tokio::test]
 async fn wrong_methods_return_the_error_envelope() {
-    let app = build_router(AppState::new(Config::default(), None));
+    let app = build_router(AppState::new(Config::default(), None, None));
 
     let response = app
         .oneshot(

@@ -3,7 +3,10 @@ use axum::{
     http::{Request, StatusCode, header},
 };
 use chrono::{Duration, Utc};
-use diesel::{Connection, PgConnection, r2d2::{ConnectionManager, Pool}};
+use diesel::{
+    Connection, PgConnection,
+    r2d2::{ConnectionManager, Pool},
+};
 use http_body_util::BodyExt;
 use serde_json::Value;
 use tokio::net::TcpListener;
@@ -197,7 +200,7 @@ async fn thread_app(database_url: &str) -> axum::Router {
     let auth_url = spawn_mock_auth().await;
     let mut config = Config::default();
     config.auth.service_url = Some(auth_url);
-    build_router(AppState::new(config, Some(build_pool(database_url))))
+    build_router(AppState::new(config, Some(build_pool(database_url)), None))
 }
 
 fn authed_get(uri: &str, token: &str) -> Request<Body> {
@@ -323,12 +326,20 @@ async fn detail_returns_not_found_for_another_users_thread() {
 
     // User B asking for A's thread must get 404 — not 403, so existence never leaks.
     let uri = format!("/api/v1/threads/{}", seeded.user_a_mailbox_thread_two);
-    let response = app.clone().oneshot(authed_get(&uri, "token_b")).await.unwrap();
+    let response = app
+        .clone()
+        .oneshot(authed_get(&uri, "token_b"))
+        .await
+        .unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 
     // A nonexistent id behaves identically.
     let uri = format!("/api/v1/threads/{}", Uuid::new_v4());
-    let response = app.clone().oneshot(authed_get(&uri, "token_a")).await.unwrap();
+    let response = app
+        .clone()
+        .oneshot(authed_get(&uri, "token_a"))
+        .await
+        .unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 
     // Sanity: B's own thread IS reachable for B.

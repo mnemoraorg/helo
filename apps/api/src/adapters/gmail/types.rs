@@ -6,6 +6,8 @@ pub struct GmailProfile {
     pub email_address: String,
     #[serde(rename = "historyId")]
     pub history_id: String,
+    #[serde(rename = "threadsTotal", default)]
+    pub threads_total: i64,
 }
 
 #[derive(Debug, Clone, Deserialize)]

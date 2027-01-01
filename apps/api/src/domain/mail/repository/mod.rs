@@ -1,11 +1,13 @@
-pub mod get_thread_for_owner;
 pub mod get_all_attachments_for_messages;
 pub mod get_all_mailboxes;
 pub mod get_all_messages_for_thread;
 pub mod get_all_thread_participants;
 pub mod get_all_threads_for_owner;
+pub mod get_mailbox_for_owner;
+pub mod get_thread_for_owner;
 pub mod update_attachment_object_key;
 pub mod update_mailbox_sync_state;
 pub mod upsert_attachment;
+pub mod upsert_mailbox;
 pub mod upsert_message;
 pub mod upsert_thread;
