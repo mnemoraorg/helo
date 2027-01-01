@@ -10,7 +10,7 @@ use api::{build_router, config::Config, state::AppState};
 fn app_with_auth_url(url: Option<String>) -> axum::Router {
     let mut config = Config::default();
     config.auth.service_url = url;
-    build_router(AppState::new(config, None))
+    build_router(AppState::new(config, None, None))
 }
 
 async fn spawn_mock(body: &'static str) -> String {

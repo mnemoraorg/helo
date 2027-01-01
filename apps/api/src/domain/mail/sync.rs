@@ -10,18 +10,23 @@ use crate::adapters::gmail::extract::{
 };
 use crate::adapters::gmail::types::GmailMessage;
 use crate::db::{DbPool, with_connection};
-use crate::domain::mail::repository::get_all_mailboxes::{SyncableMailbox, get_all_mailboxes};
+use crate::domain::mail::repository::get_all_mailboxes::SyncableMailbox;
+use crate::domain::mail::repository::get_mailbox_for_owner::get_mailbox_for_owner;
 use crate::domain::mail::repository::update_attachment_object_key::update_attachment_object_key;
 use crate::domain::mail::repository::update_mailbox_sync_state::update_mailbox_sync_state;
 use crate::domain::mail::repository::upsert_attachment::{AttachmentUpsert, upsert_attachment};
+use crate::domain::mail::repository::upsert_mailbox::upsert_mailbox;
 use crate::domain::mail::repository::upsert_message::{MessageUpsert, upsert_message};
 use crate::domain::mail::repository::upsert_thread::{ThreadUpsert, upsert_thread};
+use crate::domain::user::repository::get_all_users::{SyncableUser, get_all_users};
 
 #[derive(Debug, Clone)]
 pub struct MailSyncService {
     db: DbPool,
     token_door: TokenDoorClient,
     object_store: Option<ObjectStore>,
+    tracker: SyncTracker,
+    inflight: SyncInflight,
 }
 
 struct PreparedMessage {
@@ -51,12 +56,18 @@ struct PendingUpload {
 
 const THREAD_FETCH_DELAY_MS: u64 = 100;
 
-/// Bounds the initial backfill to the most recently active threads.
-/// Deeper history is not required for correctness: the baseline historyId
-/// marks present state, incremental sync captures everything going forward,
-/// and any ancient thread that reactivates is re-fetched wholesale at that
-/// moment. Gmail remains the store of record for deep history.
-const INITIAL_SYNC_MAX_PAGES: usize = 3;
+/// Live progress of a running backfill, shared with the HTTP layer so the
+/// sidebar can render an honest progress bar instead of a spinner.
+/// `threads_total` is Gmail's own `threadsTotal` from the profile.
+#[derive(Debug, Clone, Copy)]
+pub struct SyncProgress {
+    pub threads_synced: usize,
+    pub threads_total: i64,
+}
+
+pub type SyncTracker =
+    std::sync::Arc<tokio::sync::RwLock<std::collections::HashMap<uuid::Uuid, SyncProgress>>>;
+pub type SyncInflight = std::sync::Arc<tokio::sync::Mutex<std::collections::HashSet<uuid::Uuid>>>;
 
 #[derive(Debug, thiserror::Error)]
 #[error("mailbox sync failed")]
@@ -73,23 +84,129 @@ impl MailSyncService {
             db,
             token_door,
             object_store,
+            tracker: SyncTracker::default(),
+            inflight: SyncInflight::default(),
         }
     }
 
+    /// Live backfill progress for a mailbox, while one is running.
+    pub async fn progress_for(&self, mailbox_id: uuid::Uuid) -> Option<SyncProgress> {
+        self.tracker.read().await.get(&mailbox_id).copied()
+    }
+
+    /// Starts a discovery+sync pass for one user in the background.
+    /// The per-user in-flight guard inside `sync_user` makes repeated
+    /// kicks harmless, so callers never need to dedupe themselves.
+    pub fn kick_for_user(&self, user: SyncableUser) {
+        let service = self.clone();
+        tokio::spawn(async move {
+            service.sync_user(&user).await;
+        });
+    }
+
     pub async fn sync_all_mailboxes(&self) {
-        let mailboxes = match with_connection(&self.db, get_all_mailboxes).await {
-            Ok(mailboxes) => mailboxes,
+        let users = match with_connection(&self.db, get_all_users).await {
+            Ok(users) => users,
             Err(error) => {
-                tracing::warn!(%error, "mail sync could not list mailboxes");
+                tracing::warn!(%error, "mail sync could not list users");
                 return;
             }
         };
 
-        for mailbox in mailboxes {
-            if let Err(error) = self.sync_mailbox(&mailbox).await {
-                tracing::warn!(%error, mailbox_id = %mailbox.id, "mailbox sync failed; will retry next interval");
-            }
+        for user in users {
+            self.sync_user(&user).await;
         }
+    }
+
+    /// Syncs one user end to end: discovers their mailbox through their
+    /// Google grant when none is registered yet, then syncs it. The
+    /// in-flight guard serializes the timer loop and manual kicks for
+    /// the same user — overlapping passes would double-fetch every thread.
+    async fn sync_user(&self, user: &SyncableUser) {
+        if !self.inflight.lock().await.insert(user.id) {
+            tracing::debug!(user_id = %user.id, "sync already in flight for user; skipping");
+            return;
+        }
+        self.sync_user_inner(user).await;
+        self.inflight.lock().await.remove(&user.id);
+    }
+
+    async fn sync_user_inner(&self, user: &SyncableUser) {
+        let db = self.db.clone();
+        let user_id = user.id;
+        let existing = with_connection(&db, move |connection| {
+            get_mailbox_for_owner(connection, user_id)
+        })
+        .await;
+
+        let mailbox = match existing {
+            Ok(Some(mailbox)) => Some(mailbox),
+            Ok(None) => self.discover_mailbox(user).await,
+            Err(error) => {
+                tracing::warn!(%error, user_id = %user.id, "mailbox lookup failed");
+                None
+            }
+        };
+
+        let Some(mailbox) = mailbox else { return };
+
+        if let Err(error) = self.sync_mailbox(&mailbox).await {
+            tracing::warn!(%error, mailbox_id = %mailbox.id, "mailbox sync failed; will retry next interval");
+        }
+        // A finished pass is never progress, success or failure — the
+        // tracker only represents work in flight, so clear it here where
+        // every exit path converges.
+        self.tracker.write().await.remove(&mailbox.id);
+    }
+
+    /// Discovers a user's mailbox through their own Google grant: the
+    /// access token is proof of ownership, and Gmail's profile answers
+    /// which address it belongs to. Returns None quietly when the user
+    /// has no Google account connected — that is a state, not an error.
+    async fn discover_mailbox(&self, user: &SyncableUser) -> Option<SyncableMailbox> {
+        let token = match self
+            .token_door
+            .google_access_token(&user.auth_user_id)
+            .await
+        {
+            Ok(token) => token,
+            Err(_) => {
+                tracing::debug!(user_id = %user.id, "no google grant for user; nothing to discover");
+                return None;
+            }
+        };
+        let provider = GoogleTokenProvider::new(self.token_door.clone(), user.auth_user_id.clone());
+        let gmail = GmailClient::new(token.access_token, provider);
+        let profile = match gmail.get_profile().await {
+            Ok(profile) => profile,
+            Err(error) => {
+                tracing::warn!(%error, user_id = %user.id, "gmail profile fetch failed during discovery");
+                return None;
+            }
+        };
+
+        let db = self.db.clone();
+        let owner_user_id = user.id;
+        let email_address = profile.email_address.clone();
+        let mailbox_id = match with_connection(&db, move |connection| {
+            upsert_mailbox(connection, owner_user_id, &email_address)
+        })
+        .await
+        {
+            Ok(id) => id,
+            Err(error) => {
+                tracing::warn!(%error, user_id = %user.id, "mailbox upsert failed");
+                return None;
+            }
+        };
+
+        tracing::info!(user_id = %user.id, email = %profile.email_address, "mailbox discovered");
+        Some(SyncableMailbox {
+            id: mailbox_id,
+            email_address: profile.email_address,
+            history_id: None,
+            auth_user_id: user.auth_user_id.clone(),
+        })
     }
 
     async fn sync_mailbox(&self, mailbox: &SyncableMailbox) -> Result<(), SyncFailure> {
@@ -127,11 +244,17 @@ impl MailSyncService {
             tracing::warn!(%error, "gmail profile fetch failed");
             SyncFailure
         })?;
+        self.tracker.write().await.insert(
+            mailbox.id,
+            SyncProgress {
+                threads_synced: 0,
+                threads_total: profile.threads_total,
+            },
+        );
 
         let mut page_token: Option<String> = None;
         let mut thread_count = 0usize;
         let mut failed_count = 0usize;
-        let mut pages = 0usize;
         loop {
             let page = gmail
                 .list_threads(page_token.as_deref())
@@ -140,21 +263,21 @@ impl MailSyncService {
                     tracing::warn!(%error, "gmail thread listing failed");
                     SyncFailure
                 })?;
-            pages += 1;
             for thread_ref in &page.threads {
                 if let Err(error) = self.sync_thread(gmail, mailbox, &thread_ref.id).await {
                     failed_count += 1;
                     tracing::warn!(%error, thread_id = %thread_ref.id, "thread sync failed; continuing");
                 }
                 thread_count += 1;
+                self.tracker
+                    .write()
+                    .await
+                    .entry(mailbox.id)
+                    .and_modify(|progress| progress.threads_synced = thread_count);
                 if thread_count.is_multiple_of(25) {
                     tracing::info!(mailbox_id = %mailbox.id, threads = thread_count, "full sync progress");
                 }
                 tokio::time::sleep(std::time::Duration::from_millis(THREAD_FETCH_DELAY_MS)).await;
-            }
-            if pages >= INITIAL_SYNC_MAX_PAGES {
-                tracing::info!(mailbox_id = %mailbox.id, pages, "initial backfill capped; deeper history stays lazy");
-                break;
             }
             match page.next_page_token {
                 Some(token) => page_token = Some(token),

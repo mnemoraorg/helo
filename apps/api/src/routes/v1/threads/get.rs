@@ -4,9 +4,9 @@ use uuid::Uuid;
 use crate::{
     db,
     domain::mail::repository::{
-        get_thread_for_owner::get_thread_for_owner,
         get_all_attachments_for_messages::get_all_attachments_for_messages,
         get_all_messages_for_thread::get_all_messages_for_thread,
+        get_thread_for_owner::get_thread_for_owner,
     },
     domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
     error::AppError,
