@@ -12,7 +12,10 @@ import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
 import { Button } from "@repo/ui-w/shared/button/button"
 
 import type { ConversationSummary } from "@/api/conversations/_index"
-import { allConversationsQueryKey, useAllConversations } from "@/hooks/api/conversations/_index"
+import {
+  getAllConversationsQueryKey,
+  useGetAllConversations,
+} from "@/hooks/api/conversations/_index"
 import { relativeTime } from "@/lib/time"
 
 function correspondentOf(conversation: ConversationSummary): string {
@@ -38,7 +41,7 @@ function formatSnippet(snippet: string): string {
 export function ConversationListPane(): React.ReactElement {
   const pathname = usePathname()
   const queryClient = useQueryClient()
-  const query = useAllConversations()
+  const query = useGetAllConversations()
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -48,11 +51,10 @@ export function ConversationListPane(): React.ReactElement {
           variant="ghost"
           size="icon-sm"
           aria-label="Refresh inbox"
-          loading={query.isRefetching}
           className="ml-auto"
-          onClick={() => queryClient.invalidateQueries({ queryKey: allConversationsQueryKey })}
+          onClick={() => queryClient.invalidateQueries({ queryKey: getAllConversationsQueryKey })}
         >
-          <IconRefresh aria-hidden />
+          <IconRefresh aria-hidden className={query.isRefetching ? "animate-spin" : undefined} />
         </Button>
       </div>
       <div className="min-h-0 flex-1 overflow-x-clip overflow-y-auto">
