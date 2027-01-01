@@ -3,6 +3,8 @@
 import type * as React from "react"
 import { useParams } from "next/navigation"
 
+import { Card } from "@repo/ui-w/shared/card/card"
+
 import { useConversation } from "@/hooks/api/conversations/_index"
 import { fullTime } from "@/lib/time"
 
@@ -35,7 +37,7 @@ export function ConversationDetail(): React.ReactElement {
           </h1>
           <ul className="mt-6 space-y-4">
             {query.data.messages.map((message) => (
-              <li key={message.id} className="border-border bg-card rounded-lg border p-4">
+              <Card key={message.id} render={<li />} className="rounded-lg p-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-sm font-medium">
                     {message.from_name ?? message.from_address}
@@ -64,7 +66,7 @@ export function ConversationDetail(): React.ReactElement {
                     ))}
                   </ul>
                 )}
-              </li>
+              </Card>
             ))}
           </ul>
         </>
