@@ -1,0 +1,12 @@
+$kind: http-request
+name: GET /sync
+description: "Reports the caller's mailbox sync state: never_synced when no backfill has completed or started, syncing while a backfill is in flight with live per-thread counts against Gmail's threadsTotal, or idle once the mailbox is current. The optional count fields appear only while syncing. The frontend polls this endpoint briskly only in the syncing state. Requires a valid BetterAuth session."
+url: "{{host-api}}/v1/sync"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: noauth
+examples: ./.resources/-get.resources/examples
+order: 1310

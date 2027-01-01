@@ -1,0 +1,26 @@
+$kind: http-example
+name: Domain user returned
+request:
+  url: "{{host-api}}/v1/me"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": "018f47b8-8cb2-7d15-b28e-4a26843d81c2",
+          "auth_user_id": "auth_user_example",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:00:00Z"
+        },
+        "errors": []
+      }
+order: 1000

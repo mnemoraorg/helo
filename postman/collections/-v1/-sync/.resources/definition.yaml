@@ -1,0 +1,4 @@
+$kind: collection
+name: /sync
+description: Observes and triggers mailbox synchronization for the calling user. Sync is automatic — the timer loop discovers mailboxes through each user's Google grant — and these endpoints exist so the first-run experience does not wait for the timer. Both require a valid BetterAuth session.
+order: 1300

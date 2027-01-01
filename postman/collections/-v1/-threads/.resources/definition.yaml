@@ -1,0 +1,4 @@
+$kind: collection
+name: /threads
+description: Lists the caller's synced mail threads as an infinite-scroll keyset stream and retrieves individual threads with their messages and attachment metadata. All endpoints require a valid BetterAuth session; threads only ever contain the caller's own synced mail.
+order: 1200

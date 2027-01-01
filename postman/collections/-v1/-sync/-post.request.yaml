@@ -1,0 +1,12 @@
+$kind: http-request
+name: POST /sync
+description: Starts a discovery and sync pass for the caller immediately in the background rather than at the next timer tick, returning 202 at once. Repeated calls are harmless — they collapse into the pass already in flight for the user — and progress is observable through GET /sync. The frontend fires this automatically when an empty inbox meets a never-synced account; it is not a user-facing button. Requires a valid BetterAuth session. No request body.
+url: "{{host-api}}/v1/sync"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: noauth
+examples: ./.resources/-post.resources/examples
+order: 1320

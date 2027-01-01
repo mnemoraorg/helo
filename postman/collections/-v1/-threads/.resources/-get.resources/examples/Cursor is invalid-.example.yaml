@@ -1,0 +1,26 @@
+$kind: http-example
+name: Cursor is invalid
+request:
+  url: "{{host-api}}/v1/threads?cursor=not-a-real-cursor"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "errors": [
+          {
+            "code": "bad_request",
+            "message": "bad request"
+          }
+        ]
+      }
+order: 1010

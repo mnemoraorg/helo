@@ -1,0 +1,12 @@
+$kind: http-request
+name: GET /threads/:thread_id
+description: Returns one of the caller's synced threads with its messages in chronological order and each message's attachment metadata. Replace the example UUID with the target thread ID from the list endpoint. Messages carry their plain-text body when one was synced; HTML-only messages report (no plain-text body) on the client rather than in the payload. Requires a valid BetterAuth session; another user's thread returns 404 rather than revealing that it exists.
+url: "{{host-api}}/v1/threads/018f47b8-8cb2-7d15-b28e-4a26843d81c3"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+auth:
+  type: noauth
+examples: ./.resources/-get-by-id.resources/examples
+order: 1220
