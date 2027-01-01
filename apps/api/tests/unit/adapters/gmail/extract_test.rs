@@ -53,6 +53,32 @@ fn prefers_plain_text_over_html_in_multipart() {
 }
 
 #[test]
+fn decodes_html_entities_in_html_derived_body_text() {
+    let multipart = payload(
+        "multipart/alternative",
+        None,
+        vec![payload(
+            "text/html",
+            Some(&base64url("<p>we&#39;re <b>here</b> &amp; ready</p>")),
+            vec![],
+        )],
+    );
+    assert_eq!(
+        extract_body_text(&multipart),
+        Some("we're here & ready".to_string())
+    );
+}
+
+#[test]
+fn leaves_entity_like_sequences_in_plain_text_untouched() {
+    let body = payload("text/plain", Some(&base64url("literal &#39; stays")), vec![]);
+    assert_eq!(
+        extract_body_text(&body),
+        Some("literal &#39; stays".to_string())
+    );
+}
+
+#[test]
 fn falls_back_to_stripped_html_when_no_plain_part() {
     let multipart = payload(
         "multipart/alternative",

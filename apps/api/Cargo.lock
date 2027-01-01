@@ -54,6 +54,7 @@ dependencies = [
  "diesel",
  "diesel_migrations",
  "dotenvy",
+ "html-escape",
  "http-body-util",
  "postgresql_embedded",
  "pq-sys",
@@ -1000,6 +1001,12 @@ checksum = "cc627f471c528ff0c4a49e1d5e60450c8f6461dd6d10ba9dcd3a61d3dff7728d"
 dependencies = [
  "windows-sys 0.61.2",
 ]
+
+[[package]]
+name = "html-escape"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d45ed4d99334da2a2f221504e8ffc8ad09baf2a452b154465a976bfde697b004"
 
 [[package]]
 name = "http"
