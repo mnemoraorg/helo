@@ -51,11 +51,10 @@ export function ConversationListPane(): React.ReactElement {
           variant="ghost"
           size="icon-sm"
           aria-label="Refresh inbox"
-          loading={query.isRefetching}
           className="ml-auto"
           onClick={() => queryClient.invalidateQueries({ queryKey: getAllConversationsQueryKey })}
         >
-          <IconRefresh aria-hidden />
+          <IconRefresh aria-hidden className={query.isRefetching ? "animate-spin" : undefined} />
         </Button>
       </div>
       <div className="min-h-0 flex-1 overflow-x-clip overflow-y-auto">
