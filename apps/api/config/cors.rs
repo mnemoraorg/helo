@@ -70,6 +70,10 @@ impl CorsConfig {
             .allow_origin(AllowOrigin::list(origins))
             .allow_methods(methods)
             .allow_headers(headers)
+            // x-request-id is the support-correlation contract: the
+            // middleware stamps it on every response, and clients must
+            // be able to read it cross-origin to quote it back.
+            .expose_headers([axum::http::HeaderName::from_static("x-request-id")])
             .allow_credentials(self.allow_credentials)
     }
 }

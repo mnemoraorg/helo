@@ -54,14 +54,14 @@ async fn me_provisions_and_reuses_the_domain_user_end_to_end() {
     assert_eq!(first.status(), StatusCode::OK);
     let first_body = first.into_body().collect().await.unwrap().to_bytes();
     let first_json: Value = serde_json::from_slice(&first_body).unwrap();
-    assert_eq!(first_json["auth_user_id"], "auth_user_e2e");
-    assert!(first_json["id"].is_string());
-    assert!(first_json["created_at"].is_string());
+    assert_eq!(first_json["data"]["auth_user_id"], "auth_user_e2e");
+    assert!(first_json["data"]["id"].is_string());
+    assert!(first_json["data"]["created_at"].is_string());
 
     let second = app.oneshot(request()).await.unwrap();
     assert_eq!(second.status(), StatusCode::OK);
     let second_body = second.into_body().collect().await.unwrap().to_bytes();
     let second_json: Value = serde_json::from_slice(&second_body).unwrap();
 
-    assert_eq!(first_json["id"], second_json["id"]);
+    assert_eq!(first_json["data"]["id"], second_json["data"]["id"]);
 }

@@ -246,13 +246,19 @@ async fn get_all_returns_only_the_callers_threads_recency_ordered_with_participa
     assert_eq!(response.status(), StatusCode::OK);
     let body = json_body(response).await;
 
-    let threads = body["threads"].as_array().unwrap();
+    let threads = body["data"].as_array().unwrap();
     assert_eq!(threads.len(), 2, "user A has exactly two threads");
 
     // Recency: the refund thread (1h ago) sorts before the export thread (5h ago).
     assert_eq!(threads[0]["subject"], "Refund request");
     assert_eq!(threads[1]["subject"], "How do I export my data?");
     assert!(threads[0]["last_message_at"].is_string());
+
+    // The envelope contract: errors always present, pagination carries
+    // the keyset metadata rather than page arithmetic.
+    assert_eq!(body["errors"].as_array().unwrap().len(), 0);
+    assert_eq!(body["pagination"]["items"], 2);
+    assert_eq!(body["pagination"]["has_next"], false);
 
     // Participants are distinct senders, not raw per-message rows.
     let export_participants = threads[1]["participants"].as_array().unwrap();
@@ -279,7 +285,7 @@ async fn get_all_never_leaks_another_users_threads() {
         .unwrap();
     let body = json_body(response).await;
 
-    let threads = body["threads"].as_array().unwrap();
+    let threads = body["data"].as_array().unwrap();
     assert_eq!(threads.len(), 1);
     assert_eq!(threads[0]["subject"], "Someone else's mail");
 }
@@ -297,8 +303,8 @@ async fn detail_returns_messages_in_order_with_bodies_and_attachment_metadata() 
     assert_eq!(response.status(), StatusCode::OK);
     let body = json_body(response).await;
 
-    assert_eq!(body["subject"], "How do I export my data?");
-    let messages = body["messages"].as_array().unwrap();
+    assert_eq!(body["data"]["subject"], "How do I export my data?");
+    let messages = body["data"]["messages"].as_array().unwrap();
     assert_eq!(messages.len(), 2);
 
     // Chronological order: customer question first, founder reply second.
