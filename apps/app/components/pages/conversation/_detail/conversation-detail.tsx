@@ -5,7 +5,7 @@ import { useParams } from "next/navigation"
 
 import { Card } from "@repo/ui-w/shared/card/card"
 
-import { useConversation } from "@/hooks/api/conversations/_index"
+import { useGetConversation } from "@/hooks/api/conversations/_index"
 import { fullTime } from "@/lib/time"
 
 function formatSize(bytes: number): string {
@@ -16,7 +16,7 @@ function formatSize(bytes: number): string {
 
 export function ConversationDetail(): React.ReactElement {
   const params = useParams<{ id: string }>()
-  const query = useConversation(params.id)
+  const query = useGetConversation(params.id)
 
   return (
     <>

@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 
 import { getAllConversations } from "@/api/conversations/_index"
 
-export const allConversationsQueryKey = ["conversations"] as const
+export const getAllConversationsQueryKey = ["conversations"] as const
 
-export function useAllConversations() {
+export function useGetAllConversations() {
   return useQuery({
-    queryKey: allConversationsQueryKey,
+    queryKey: getAllConversationsQueryKey,
     queryFn: getAllConversations,
   })
 }

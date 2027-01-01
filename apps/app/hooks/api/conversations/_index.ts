@@ -1,2 +1,2 @@
-export { allConversationsQueryKey, useAllConversations } from "./use-all-conversations"
-export { conversationQueryKey, useConversation } from "./use-conversation"
+export { getAllConversationsQueryKey, useGetAllConversations } from "./use-get-all-conversations"
+export { getConversationQueryKey, useGetConversation } from "./use-get-conversation"
