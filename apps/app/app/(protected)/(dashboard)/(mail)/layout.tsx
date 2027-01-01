@@ -1,6 +1,6 @@
 import type { JSX, ReactNode } from "react"
 
-import { ConversationListPane } from "@/components/shared/_sidebar/conversation-list-pane"
+import { ConversationListPane } from "@/components/pages/conversation/_sidebar/conversation-list-pane"
 
 export default function MailLayout({ children }: Readonly<{ children: ReactNode }>): JSX.Element {
   return (
