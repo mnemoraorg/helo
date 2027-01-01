@@ -27,6 +27,15 @@ function initialOf(conversation: ConversationSummary): string {
   return basis.trim().charAt(0).toUpperCase() || "?"
 }
 
+function formatSnippet(snippet: string): string {
+  // Gmail snippets carry trailing whitespace and newlines that force
+  // line-clamp to trigger on invisible content (a phantom ellipsis),
+  // plus Google's own trailing ellipsis — the clamp already supplies
+  // the truncation signal, so the data's copy is redundant either way.
+  const collapsed = snippet.replace(/\s+/g, " ").trim()
+  return collapsed.replace(/(\s*(\.\.\.|…))\s*$/, "").trimEnd()
+}
+
 export function ConversationListPane(): React.ReactElement {
   const pathname = usePathname()
   const queryClient = useQueryClient()
@@ -91,8 +100,8 @@ export function ConversationListPane(): React.ReactElement {
                     {conversation.subject ?? "(no subject)"}
                   </span>
                   {conversation.snippet && (
-                    <span className="text-muted-foreground line-clamp-2 w-full text-xs whitespace-break-spaces">
-                      {conversation.snippet}
+                    <span className="text-muted-foreground line-clamp-2 w-full text-xs">
+                      {formatSnippet(conversation.snippet)}
                     </span>
                   )}
                 </div>
