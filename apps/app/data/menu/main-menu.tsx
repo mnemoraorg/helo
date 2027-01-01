@@ -6,7 +6,6 @@ export type MainMenuItem = {
   icon: TablerIcon
   exact?: boolean
   disabled?: boolean
-  /** Extra path prefixes that also count as this item being active. */
   activeFor?: string[]
 }
 
