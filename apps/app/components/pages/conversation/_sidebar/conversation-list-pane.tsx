@@ -56,7 +56,9 @@ export function ConversationListPane(): React.ReactElement {
         >
           <IconRefresh
             aria-hidden
-            className={query.isRefetching ? "animate-spin [animation-direction:reverse]" : undefined}
+            className={
+              query.isRefetching ? "animate-spin [animation-direction:reverse]" : undefined
+            }
           />
         </Button>
       </div>
