@@ -43,11 +43,11 @@ export function ThreadListPane(): React.ReactElement {
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="border-border flex h-12 shrink-0 items-center border-b px-4">
-        <span className="text-sm font-medium">Inbox</span>
+        <span className="text-sm font-medium">Threads</span>
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label="Refresh inbox"
+          aria-label="Refresh threads"
           className="ml-auto"
           onClick={() => queryClient.invalidateQueries({ queryKey: getAllThreadsQueryKey })}
         >
@@ -64,13 +64,13 @@ export function ThreadListPane(): React.ReactElement {
 
         {query.isError && (
           <p className="text-destructive p-4 text-sm">
-            Could not load conversations: {query.error.message}
+            Could not load threads: {query.error.message}
           </p>
         )}
 
         {query.isSuccess && query.data.threads.length === 0 && (
           <p className="text-muted-foreground p-4 text-sm">
-            No conversations yet. Once mail syncs in, it will appear here.
+            No threads yet. Once mail syncs in, it will appear here.
           </p>
         )}
 

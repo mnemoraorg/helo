@@ -2,7 +2,9 @@ import type { JSX, ReactNode } from "react"
 
 import { ThreadListPane } from "@/components/pages/thread/_sidebar/thread-list-pane"
 
-export default function MailLayout({ children }: Readonly<{ children: ReactNode }>): JSX.Element {
+export default function ThreadsLayout({
+  children,
+}: Readonly<{ children: ReactNode }>): JSX.Element {
   return (
     <>
       <div className="border-border bg-sidebar text-sidebar-foreground flex w-80 shrink-0 flex-col border-r">

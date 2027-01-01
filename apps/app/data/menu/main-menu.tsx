@@ -1,4 +1,10 @@
-import { IconInbox, IconPencil, IconSend, IconTarget, type TablerIcon } from "@tabler/icons-react"
+import {
+  IconMessages,
+  IconPencil,
+  IconSend,
+  IconTarget,
+  type TablerIcon,
+} from "@tabler/icons-react"
 
 export type MainMenuItem = {
   title: string
@@ -11,7 +17,7 @@ export type MainMenuItem = {
 
 export const mainMenuItems: MainMenuItem[] = [
   { title: "Overview", path: "/", icon: IconTarget, exact: true },
-  { title: "Inbox", path: "/inbox", icon: IconInbox, activeFor: ["/threads"] },
+  { title: "Threads", path: "/threads", icon: IconMessages },
   { title: "Drafts", path: "/drafts", icon: IconPencil, disabled: true },
   { title: "Sent", path: "/sent", icon: IconSend, disabled: true },
 ]
