@@ -1,6 +1,6 @@
 import type { JSX, ReactNode } from "react"
 
-import { ThreadListPane } from "@/components/pages/thread/_sidebar/thread-list-pane"
+import { ThreadListPane } from "@/components/pages/threads/_sidebar/thread-list-pane"
 
 export default function ThreadsLayout({
   children,
