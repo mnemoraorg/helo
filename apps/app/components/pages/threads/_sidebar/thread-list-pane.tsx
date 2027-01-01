@@ -4,15 +4,12 @@ import type * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { useQueryClient } from "@tanstack/react-query"
-import { IconRefresh } from "@tabler/icons-react"
-
 import { Avatar } from "@repo/ui-w/shared/avatar/avatar"
 import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
-import { Button } from "@repo/ui-w/shared/button/button"
 
 import type { ThreadSummary } from "@/api/threads/_index"
-import { getAllThreadsQueryKey, useGetAllThreads } from "@/hooks/api/threads/_index"
+import { RefreshThreadsButton } from "@/components/pages/threads/_button/refresh-threads-button"
+import { useGetAllThreads } from "@/hooks/api/threads/_index"
 import { relativeTime } from "@/lib/time"
 
 function correspondentOf(thread: ThreadSummary): string {
@@ -28,36 +25,18 @@ function initialOf(thread: ThreadSummary): string {
 }
 
 function formatSnippet(snippet: string): string {
-  // Gmail snippets carry trailing whitespace and newlines that render
-  // as invisible content; collapsing keeps the visible text honest.
-  // Google's own trailing ellipsis stays — it is the natural
-  // truncation signal, and no CSS-generated one may join it.
   return snippet.replace(/\s+/g, " ").trim()
 }
 
 export function ThreadListPane(): React.ReactElement {
   const pathname = usePathname()
-  const queryClient = useQueryClient()
   const query = useGetAllThreads()
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <div className="border-border flex h-12 shrink-0 items-center border-b px-4">
+      <div className="border-border flex h-12 shrink-0 items-center justify-between border-b px-4">
         <span className="text-sm font-medium">Threads</span>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Refresh threads"
-          className="ml-auto"
-          onClick={() => queryClient.invalidateQueries({ queryKey: getAllThreadsQueryKey })}
-        >
-          <IconRefresh
-            aria-hidden
-            className={
-              query.isRefetching ? "animate-spin [animation-direction:reverse]" : undefined
-            }
-          />
-        </Button>
+        <RefreshThreadsButton />
       </div>
       <div className="min-h-0 flex-1 overflow-x-clip overflow-y-auto">
         {query.isPending && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
