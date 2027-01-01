@@ -3,7 +3,7 @@
 import type { JSX } from "react"
 import { useParams } from "next/navigation"
 
-import { MessageCard } from "@/components/pages/threads/_card/message-card"
+import { MessageCard } from "@/components/pages/threads/(id)/_card/message-card"
 import { useGetThread } from "@/hooks/api/threads/_index"
 
 export default function ThreadPage(): JSX.Element {
