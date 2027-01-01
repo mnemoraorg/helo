@@ -16,16 +16,20 @@ export function ThreadsSidebar(): React.ReactElement {
         <RefreshThreadsButton />
       </div>
       <div className="min-h-0 flex-1 overflow-x-clip overflow-y-auto">
-        {query.isPending && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
+        {query.isPending && (
+          <p className="text-muted-foreground flex h-full items-center justify-center p-4 text-center text-sm">
+            Loading…
+          </p>
+        )}
 
         {query.isError && (
-          <p className="text-destructive p-4 text-sm">
+          <p className="text-destructive flex h-full items-center justify-center p-4 text-center text-sm">
             Could not load threads: {query.error.message}
           </p>
         )}
 
         {query.isSuccess && query.data.threads.length === 0 && (
-          <p className="text-muted-foreground p-4 text-sm">
+          <p className="text-muted-foreground flex h-full items-center justify-center p-4 text-center text-sm">
             No threads yet. Once mail syncs in, it will appear here.
           </p>
         )}
