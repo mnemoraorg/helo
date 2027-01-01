@@ -16,6 +16,9 @@ pub enum AppError {
     #[error("not found")]
     NotFound,
 
+    #[error("bad request")]
+    BadRequest,
+
     #[error("method not allowed")]
     MethodNotAllowed,
 

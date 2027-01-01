@@ -9,6 +9,7 @@ use crate::{
         get_thread_for_owner::get_thread_for_owner,
     },
     domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
+    envelope::Envelope,
     error::AppError,
     extractors::auth_user::AuthUser,
     routes::v1::threads::dto::{ThreadDetailResponse, detail},
@@ -19,7 +20,7 @@ pub async fn get_thread(
     user: AuthUser,
     State(state): State<AppState>,
     Path(thread_id): Path<Uuid>,
-) -> Result<Json<ThreadDetailResponse>, AppError> {
+) -> Result<Json<Envelope<ThreadDetailResponse>>, AppError> {
     let pool = state.db.as_ref().ok_or_else(|| {
         tracing::error!("DATABASE_URL is not configured");
         AppError::ServiceUnavailable("database unavailable".to_string())
@@ -47,5 +48,5 @@ pub async fn get_thread(
     })
     .await?;
 
-    Ok(Json(response))
+    Ok(Json(Envelope::success(response)))
 }
