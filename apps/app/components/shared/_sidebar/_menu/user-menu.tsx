@@ -32,7 +32,7 @@ export function UserMenu(): React.ReactElement {
     <Menu>
       <MenuTrigger
         aria-label="Account menu"
-        className="hover:bg-sidebar-accent flex aspect-square size-8 items-center justify-center rounded-lg transition-colors"
+        className="hover:bg-sidebar-accent flex aspect-square size-9 items-center justify-center rounded-lg transition-colors"
       >
         <Avatar aria-hidden="true" className="size-8">
           {user?.image ? <AvatarImage alt="" src={user.image} /> : null}
