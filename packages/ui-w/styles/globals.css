@@ -240,7 +240,7 @@
   --secondary-foreground: var(--color-black);
   --muted: --alpha(var(--color-black) / 4%);
   --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
-  --accent: --alpha(var(--color-branding-accent) / 10%);
+  --accent: --alpha(var(--color-branding-primary) / 10%);
   --accent-foreground: var(--color-black);
   --destructive-text: var(--color-black);
   --destructive: var(--color-black);
@@ -261,7 +261,7 @@
   --sidebar-foreground: color-mix(in srgb, var(--color-black) 64%, var(--sidebar));
   --sidebar-primary: var(--color-branding-primary);
   --sidebar-primary-foreground: var(--color-branding-primary-foreground);
-  --sidebar-accent: --alpha(var(--color-branding-accent) / 10%);
+  --sidebar-accent: --alpha(var(--color-branding-primary) / 10%);
   --sidebar-accent-foreground: var(--color-black);
   --sidebar-border: --alpha(var(--color-black) / 6%);
   --sidebar-ring: var(--color-neutral-400);
@@ -291,7 +291,7 @@
   --secondary-foreground: var(--color-white);
   --muted: --alpha(var(--color-white) / 4%);
   --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white));
-  --accent: --alpha(var(--color-branding-accent) / 16%);
+  --accent: --alpha(var(--color-branding-primary) / 16%);
   --accent-foreground: var(--color-white);
   --destructive-text: var(--color-white);
   --destructive: var(--color-white);
@@ -312,7 +312,7 @@
   --sidebar-foreground: color-mix(in srgb, var(--color-white) 64%, var(--sidebar));
   --sidebar-primary: var(--color-branding-primary);
   --sidebar-primary-foreground: var(--color-branding-primary-foreground);
-  --sidebar-accent: --alpha(var(--color-branding-accent) / 16%);
+  --sidebar-accent: --alpha(var(--color-branding-primary) / 16%);
   --sidebar-accent-foreground: var(--color-white);
   --sidebar-border: --alpha(var(--color-white) / 5%);
   --sidebar-ring: var(--color-neutral-400);
