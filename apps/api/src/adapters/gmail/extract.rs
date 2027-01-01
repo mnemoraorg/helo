@@ -1,4 +1,5 @@
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+use html_escape::decode_html_entities as decode_entities;
 
 use crate::adapters::gmail::types::GmailPayload;
 
@@ -30,7 +31,7 @@ pub fn extract_body_text(payload: &GmailPayload) -> Option<String> {
     if let Some(text) = find_body(payload, "text/plain") {
         return Some(text);
     }
-    find_body(payload, "text/html").map(|html| strip_html_tags(&html))
+    find_body(payload, "text/html").map(|html| decode_html_entities(&strip_html_tags(&html)))
 }
 
 fn find_body(payload: &GmailPayload, mime_type: &str) -> Option<String> {
@@ -84,6 +85,13 @@ pub fn parse_from_header(value: &str) -> (String, Option<String>) {
         return (address, name);
     }
     (trimmed.to_string(), None)
+}
+
+/// Decode HTML entities (`&#39;`, `&amp;`, ...) in text derived from HTML
+/// bodies. Plain-text bodies must never pass through here: an entity-looking
+/// sequence in a plain-text body is literal text the sender wrote on purpose.
+pub fn decode_html_entities(text: &str) -> String {
+    decode_entities(text).into_owned()
 }
 
 pub fn strip_html_tags(html: &str) -> String {
