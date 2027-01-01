@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 
 import { getConversation } from "@/api/conversations/_index"
 
-export const conversationQueryKey = (id: string) => ["conversations", id] as const
+export const getConversationQueryKey = (id: string) => ["conversations", id] as const
 
-export function useConversation(id: string) {
+export function useGetConversation(id: string) {
   return useQuery({
-    queryKey: conversationQueryKey(id),
+    queryKey: getConversationQueryKey(id),
     queryFn: () => getConversation(id),
   })
 }
