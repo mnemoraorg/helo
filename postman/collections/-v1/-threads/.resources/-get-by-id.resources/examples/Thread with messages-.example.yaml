@@ -1,0 +1,48 @@
+$kind: http-example
+name: Thread with messages
+request:
+  url: "{{host-api}}/v1/threads/018f47b8-8cb2-7d15-b28e-4a26843d81c3"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": "018f47b8-8cb2-7d15-b28e-4a26843d81c3",
+          "subject": "How do I export my data?",
+          "messages": [
+            {
+              "id": "018f47b8-8cb2-7d15-b28e-4a26843d8201",
+              "from_address": "customer@example.test",
+              "from_name": "Example Customer",
+              "sent_at": "2025-12-31T19:00:00+00:00",
+              "body_text": "I looked in settings but cannot find the export option.",
+              "attachments": []
+            },
+            {
+              "id": "018f47b8-8cb2-7d15-b28e-4a26843d8202",
+              "from_address": "founder@example.test",
+              "from_name": null,
+              "sent_at": "2025-12-31T20:00:00+00:00",
+              "body_text": "Settings, then Privacy — the export button is at the bottom. Guide attached.",
+              "attachments": [
+                {
+                  "filename": "export-guide.pdf",
+                  "mime_type": "application/pdf",
+                  "size_bytes": 102400
+                }
+              ]
+            }
+          ]
+        },
+        "errors": []
+      }
+order: 1000

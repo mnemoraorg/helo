@@ -1,0 +1,56 @@
+$kind: http-example
+name: First page with continuation
+request:
+  url: "{{host-api}}/v1/threads?limit=2"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "018f47b8-8cb2-7d15-b28e-4a26843d81c2",
+            "subject": "Refund request",
+            "snippet": "Hi, I would like a refund for order 1234…",
+            "last_message_at": "2026-01-01T00:00:00+00:00",
+            "participants": [
+              {
+                "address": "customer@example.test",
+                "name": "Example Customer"
+              }
+            ]
+          },
+          {
+            "id": "018f47b8-8cb2-7d15-b28e-4a26843d81c3",
+            "subject": "How do I export my data?",
+            "snippet": "I looked in settings but cannot find the export option.",
+            "last_message_at": "2025-12-31T20:00:00+00:00",
+            "participants": [
+              {
+                "address": "customer@example.test",
+                "name": "Example Customer"
+              },
+              {
+                "address": "founder@example.test",
+                "name": null
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "pagination": {
+          "items": 2,
+          "limit": 2,
+          "has_next": true,
+          "next_cursor": "1767226800000_018f47b8-8cb2-7d15-b28e-4a26843d81c3"
+        }
+      }
+order: 1000
