@@ -54,7 +54,10 @@ export function ConversationListPane(): React.ReactElement {
           className="ml-auto"
           onClick={() => queryClient.invalidateQueries({ queryKey: getAllConversationsQueryKey })}
         >
-          <IconRefresh aria-hidden className={query.isRefetching ? "animate-spin" : undefined} />
+          <IconRefresh
+            aria-hidden
+            className={query.isRefetching ? "animate-spin [animation-direction:reverse]" : undefined}
+          />
         </Button>
       </div>
       <div className="min-h-0 flex-1 overflow-x-clip overflow-y-auto">
