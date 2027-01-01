@@ -3,6 +3,7 @@ use std::time::Duration;
 use reqwest::header;
 use tokio::sync::RwLock;
 
+use crate::adapters::gmail::extract::decode_html_entities;
 use crate::adapters::gmail::types::{GmailProfile, GmailThread, HistoryPage, ThreadListPage};
 
 #[derive(Debug, thiserror::Error)]
@@ -152,7 +153,15 @@ impl<P: TokenProvider> GmailClient<P> {
                     .query(&[("format", "full")])
             })
             .await?;
-        self.parse_json_response(response).await
+        let mut thread: GmailThread = self.parse_json_response(response).await?;
+        // Gmail entity-encodes snippets (`we&#39;re`); every message in the
+        // system arrives through this hydration point, so decode once here.
+        for message in &mut thread.messages {
+            if let Some(snippet) = &mut message.snippet {
+                *snippet = decode_html_entities(snippet);
+            }
+        }
+        Ok(thread)
     }
 
     pub async fn list_history(
