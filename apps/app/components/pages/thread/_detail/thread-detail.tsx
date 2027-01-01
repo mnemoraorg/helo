@@ -5,7 +5,7 @@ import { useParams } from "next/navigation"
 
 import { Card } from "@repo/ui-w/shared/card/card"
 
-import { useGetConversation } from "@/hooks/api/conversations/_index"
+import { useGetThread } from "@/hooks/api/threads/_index"
 import { fullTime } from "@/lib/time"
 
 function formatSize(bytes: number): string {
@@ -14,9 +14,9 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-export function ConversationDetail(): React.ReactElement {
+export function ThreadDetail(): React.ReactElement {
   const params = useParams<{ id: string }>()
-  const query = useGetConversation(params.id)
+  const query = useGetThread(params.id)
 
   return (
     <>

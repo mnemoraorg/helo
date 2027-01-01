@@ -27,5 +27,5 @@ Authentication is provided by the standalone `apps/auth` BetterAuth service. The
 ## Ownership boundaries
 
 - BetterAuth owns identity, provider linkage, verification records, sessions, OAuth tokens, and opaque auth user IDs.
-- The Rust API owns helo domain identity linkage and business data such as conversations, messages, and workspace configuration.
+- The Rust API owns helo domain identity linkage and business data such as threads, messages, and workspace configuration.
 - Mailbox-connection and Gmail ingestion token access are deliberately designed around the auth service as token owner; do not read `auth.account` directly or copy OAuth client credentials into this service.

@@ -30,17 +30,17 @@ This tree documents placement, not a checklist. Add a directory with its first r
 
 ## Layer contracts
 
-**`api/` — endpoint mechanics.** Plain async functions that know URLs, methods, and payload shapes — nothing else. Shared transport concerns live in `api/client.ts`: a `requestJson` helper that sends credentials and JSON headers, and an `ApiError` class carrying the HTTP status so callers can distinguish 401 from 500. Operations are verb-named, one per file, grouped into domain directories (`api/conversations/`). **Collection getters are `get-all-<things>`** (`getAllConversations`) — never `list-`, and never bare `get-<things>`, which differs from the single getter `get<Thing>` by one letter and misreads constantly. The distinction is the point: `getAllConversations` and `getConversation` can be told apart at a glance. Types live in the domain's `_types.ts`; the `_index.ts` barrel is the only import path consumers use.
+**`api/` — endpoint mechanics.** Plain async functions that know URLs, methods, and payload shapes — nothing else. Shared transport concerns live in `api/client.ts`: a `requestJson` helper that sends credentials and JSON headers, and an `ApiError` class carrying the HTTP status so callers can distinguish 401 from 500. Operations are verb-named, one per file, grouped into domain directories (`api/threads/`). **Collection getters are `get-all-<things>`** (`getAllThreads`) — never `list-`, and never bare `get-<things>`, which differs from the single getter `get<Thing>` by one letter and misreads constantly. The distinction is the point: `getAllThreads` and `getThread` can be told apart at a glance. Types live in the domain's `_types.ts`; the `_index.ts` barrel is the only import path consumers use.
 
-**`hooks/api/` — React binding.** Every server-state read is a `useQuery` hook; every write is a `useMutation` hook. Hooks are thin: they bind one endpoint operation to TanStack Query and own nothing else. **Hook names mirror their endpoint operations exactly, including the verb** — `useGetAllConversations` binds `getAllConversations`, `useGetConversation` binds `getConversation`, `useCreateConversation` binds `createConversation`. The `get` is never dropped: exact mirroring means the whole chain — operation, hook, key — is derivable mechanically with zero judgment, which is worth more than the brevity of omitting it. Query-key factories follow suit: `getAllConversationsQueryKey` beside `getConversationQueryKey`. Each query hook exports its query-key factory alongside itself:
+**`hooks/api/` — React binding.** Every server-state read is a `useQuery` hook; every write is a `useMutation` hook. Hooks are thin: they bind one endpoint operation to TanStack Query and own nothing else. **Hook names mirror their endpoint operations exactly, including the verb** — `useGetAllThreads` binds `getAllThreads`, `useGetThread` binds `getThread`, `useCreateThread` binds `createThread`. The `get` is never dropped: exact mirroring means the whole chain — operation, hook, key — is derivable mechanically with zero judgment, which is worth more than the brevity of omitting it. Query-key factories follow suit: `getAllThreadsQueryKey` beside `getThreadQueryKey`. Each query hook exports its query-key factory alongside itself:
 
 ```ts
-export const getConversationQueryKey = (id: string) => ["conversations", id] as const
+export const getThreadQueryKey = (id: string) => ["threads", id] as const
 
-export function useGetConversation(id: string) {
+export function useGetThread(id: string) {
   return useQuery({
-    queryKey: getConversationQueryKey(id),
-    queryFn: () => getConversation(id),
+    queryKey: getThreadQueryKey(id),
+    queryFn: () => getThread(id),
   })
 }
 ```

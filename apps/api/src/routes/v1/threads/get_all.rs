@@ -10,7 +10,7 @@ use crate::{
     domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
     error::AppError,
     extractors::auth_user::AuthUser,
-    routes::v1::conversations::dto::{ConversationListResponse, summarize},
+    routes::v1::threads::dto::{ThreadListResponse, summarize},
     state::AppState,
 };
 
@@ -23,11 +23,11 @@ pub struct ListParams {
     pub offset: Option<i64>,
 }
 
-pub async fn get_all_conversations(
+pub async fn get_all_threads(
     user: AuthUser,
     State(state): State<AppState>,
     Query(params): Query<ListParams>,
-) -> Result<Json<ConversationListResponse>, AppError> {
+) -> Result<Json<ThreadListResponse>, AppError> {
     let pool = state.db.as_ref().ok_or_else(|| {
         tracing::error!("DATABASE_URL is not configured");
         AppError::ServiceUnavailable("database unavailable".to_string())
@@ -37,7 +37,7 @@ pub async fn get_all_conversations(
     let offset = params.offset.unwrap_or(0).max(0);
 
     let auth_user_id = user.auth_user_id.clone();
-    let conversations = db::with_connection(pool, move |connection| {
+    let threads = db::with_connection(pool, move |connection| {
         let domain_user = find_or_create_by_auth_user_id(connection, &auth_user_id)?;
         let threads = get_all_threads_for_owner(connection, domain_user.id, limit, offset)?;
         let thread_ids: Vec<_> = threads.iter().map(|thread| thread.id).collect();
@@ -53,5 +53,5 @@ pub async fn get_all_conversations(
     })
     .await?;
 
-    Ok(Json(ConversationListResponse { conversations }))
+    Ok(Json(ThreadListResponse { threads }))
 }
