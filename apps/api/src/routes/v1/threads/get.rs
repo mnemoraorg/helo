@@ -11,15 +11,15 @@ use crate::{
     domain::user::repository::find_or_create_by_auth_user_id::find_or_create_by_auth_user_id,
     error::AppError,
     extractors::auth_user::AuthUser,
-    routes::v1::conversations::dto::{ConversationDetailResponse, detail},
+    routes::v1::threads::dto::{ThreadDetailResponse, detail},
     state::AppState,
 };
 
-pub async fn get_conversation(
+pub async fn get_thread(
     user: AuthUser,
     State(state): State<AppState>,
-    Path(conversation_id): Path<Uuid>,
-) -> Result<Json<ConversationDetailResponse>, AppError> {
+    Path(thread_id): Path<Uuid>,
+) -> Result<Json<ThreadDetailResponse>, AppError> {
     let pool = state.db.as_ref().ok_or_else(|| {
         tracing::error!("DATABASE_URL is not configured");
         AppError::ServiceUnavailable("database unavailable".to_string())
@@ -28,7 +28,7 @@ pub async fn get_conversation(
     let auth_user_id = user.auth_user_id.clone();
     let response = db::with_connection(pool, move |connection| {
         let domain_user = find_or_create_by_auth_user_id(connection, &auth_user_id)?;
-        let thread = get_thread_for_owner(connection, domain_user.id, conversation_id)?
+        let thread = get_thread_for_owner(connection, domain_user.id, thread_id)?
             .ok_or(AppError::NotFound)?;
 
         let messages = get_all_messages_for_thread(connection, thread.id)?;

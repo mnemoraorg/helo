@@ -11,21 +11,18 @@ import { Avatar } from "@repo/ui-w/shared/avatar/avatar"
 import { AvatarFallback } from "@repo/ui-w/shared/avatar/avatar-fallback"
 import { Button } from "@repo/ui-w/shared/button/button"
 
-import type { ConversationSummary } from "@/api/conversations/_index"
-import {
-  getAllConversationsQueryKey,
-  useGetAllConversations,
-} from "@/hooks/api/conversations/_index"
+import type { ThreadSummary } from "@/api/threads/_index"
+import { getAllThreadsQueryKey, useGetAllThreads } from "@/hooks/api/threads/_index"
 import { relativeTime } from "@/lib/time"
 
-function correspondentOf(conversation: ConversationSummary): string {
-  const first = conversation.participants[0]
+function correspondentOf(thread: ThreadSummary): string {
+  const first = thread.participants[0]
   if (!first) return "Unknown sender"
   return first.name ?? first.address
 }
 
-function initialOf(conversation: ConversationSummary): string {
-  const first = conversation.participants[0]
+function initialOf(thread: ThreadSummary): string {
+  const first = thread.participants[0]
   const basis = first?.name ?? first?.address ?? "?"
   return basis.trim().charAt(0).toUpperCase() || "?"
 }
@@ -38,10 +35,10 @@ function formatSnippet(snippet: string): string {
   return snippet.replace(/\s+/g, " ").trim()
 }
 
-export function ConversationListPane(): React.ReactElement {
+export function ThreadListPane(): React.ReactElement {
   const pathname = usePathname()
   const queryClient = useQueryClient()
-  const query = useGetAllConversations()
+  const query = useGetAllThreads()
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -52,7 +49,7 @@ export function ConversationListPane(): React.ReactElement {
           size="icon-sm"
           aria-label="Refresh inbox"
           className="ml-auto"
-          onClick={() => queryClient.invalidateQueries({ queryKey: getAllConversationsQueryKey })}
+          onClick={() => queryClient.invalidateQueries({ queryKey: getAllThreadsQueryKey })}
         >
           <IconRefresh
             aria-hidden
@@ -71,20 +68,20 @@ export function ConversationListPane(): React.ReactElement {
           </p>
         )}
 
-        {query.isSuccess && query.data.conversations.length === 0 && (
+        {query.isSuccess && query.data.threads.length === 0 && (
           <p className="text-muted-foreground p-4 text-sm">
             No conversations yet. Once mail syncs in, it will appear here.
           </p>
         )}
 
         {query.isSuccess &&
-          query.data.conversations.map((conversation) => {
-            const href = `/conversations/${conversation.id}`
+          query.data.threads.map((thread) => {
+            const href = `/threads/${thread.id}`
             const active = pathname === href
             return (
               <Link
                 href={href}
-                key={conversation.id}
+                key={thread.id}
                 aria-current={active ? "page" : undefined}
                 className={`border-border flex items-start gap-3 border-b p-4 text-sm leading-tight transition-colors last:border-b-0 ${
                   active
@@ -93,21 +90,21 @@ export function ConversationListPane(): React.ReactElement {
                 }`}
               >
                 <Avatar className="size-8 shrink-0">
-                  <AvatarFallback className="text-xs">{initialOf(conversation)}</AvatarFallback>
+                  <AvatarFallback className="text-xs">{initialOf(thread)}</AvatarFallback>
                 </Avatar>
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
                   <div className="flex w-full items-center gap-2">
-                    <span className="truncate">{correspondentOf(conversation)}</span>
+                    <span className="truncate">{correspondentOf(thread)}</span>
                     <span className="text-muted-foreground ml-auto shrink-0 text-xs">
-                      {relativeTime(conversation.last_message_at)}
+                      {relativeTime(thread.last_message_at)}
                     </span>
                   </div>
                   <span className="w-full truncate font-medium">
-                    {conversation.subject ?? "(no subject)"}
+                    {thread.subject ?? "(no subject)"}
                   </span>
-                  {conversation.snippet && (
+                  {thread.snippet && (
                     <span className="text-muted-foreground max-h-8 w-full overflow-hidden text-xs leading-4">
-                      {formatSnippet(conversation.snippet)}
+                      {formatSnippet(thread.snippet)}
                     </span>
                   )}
                 </div>
