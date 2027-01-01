@@ -1,3 +1,5 @@
+import type { PaginationMeta } from "@/api/client"
+
 export interface Participant {
   address: string
   name: string | null
@@ -13,6 +15,7 @@ export interface ThreadSummary {
 
 export interface ThreadListResponse {
   threads: ThreadSummary[]
+  pagination: PaginationMeta
 }
 
 export interface AttachmentMeta {

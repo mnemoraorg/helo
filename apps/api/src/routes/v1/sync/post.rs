@@ -34,5 +34,8 @@ pub async fn sync_now(
         auth_user_id: domain_user.auth_user_id,
     });
 
-    Ok((StatusCode::ACCEPTED, Json(serde_json::json!({}))))
+    Ok((
+        StatusCode::ACCEPTED,
+        Json(serde_json::json!({"data": null, "errors": []})),
+    ))
 }

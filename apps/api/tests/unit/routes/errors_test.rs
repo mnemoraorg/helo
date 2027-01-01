@@ -25,8 +25,8 @@ async fn unknown_routes_return_the_error_envelope() {
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
     let body = response.into_body().collect().await.unwrap().to_bytes();
     let json: Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(json["error"]["code"], "not_found");
-    assert!(json["error"]["message"].is_string());
+    assert_eq!(json["errors"][0]["code"], "not_found");
+    assert!(json["errors"][0]["message"].is_string());
 }
 
 #[tokio::test]
@@ -47,5 +47,5 @@ async fn wrong_methods_return_the_error_envelope() {
     assert_eq!(response.status(), StatusCode::METHOD_NOT_ALLOWED);
     let body = response.into_body().collect().await.unwrap().to_bytes();
     let json: Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(json["error"]["code"], "method_not_allowed");
+    assert_eq!(json["errors"][0]["code"], "method_not_allowed");
 }

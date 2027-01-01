@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { Spinner } from "@repo/ui-w/shared/spinner/spinner"
+
 import { ThreadCard } from "@/components/pages/threads/_card/thread-card"
 import { RefreshThreadsButton } from "@/components/pages/threads/_sidebar/_button/refresh-threads-button"
 import { SyncProgress } from "@/components/pages/threads/_sidebar/_progress/sync-progress"
@@ -14,22 +16,41 @@ export function ThreadsSidebar(): React.ReactElement {
   const query = useGetAllThreads(syncing ? 2500 : undefined)
   const syncNow = useSyncNow()
   const kickedRef = React.useRef(false)
+  const sentinelRef = React.useRef<HTMLDivElement>(null)
+
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = query
+  const threads = query.data?.pages.flatMap((page) => page.threads) ?? []
+
+  // Infinite scroll: the sentinel entering the viewport is the fetch
+  // signal. IntersectionObserver rather than a scroll handler because
+  // it also covers the no-scrollbar case — a first page shorter than
+  // the column never fires a scroll event, but the sentinel is simply
+  // visible and the next page arrives unprompted.
+  React.useEffect(() => {
+    const sentinel = sentinelRef.current
+    if (!sentinel) {
+      return
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting && hasNextPage && !isFetchingNextPage) {
+        void fetchNextPage()
+      }
+    })
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
   React.useEffect(() => {
     if (kickedRef.current) {
       return
     }
-    if (
-      query.isSuccess &&
-      query.data.threads.length === 0 &&
-      statusQuery.data?.state === "never_synced"
-    ) {
+    if (query.isSuccess && threads.length === 0 && statusQuery.data?.state === "never_synced") {
       kickedRef.current = true
       syncNow.mutate()
     }
-  }, [query.isSuccess, query.data, statusQuery.data?.state, syncNow])
+  }, [query.isSuccess, threads.length, statusQuery.data?.state, syncNow])
 
-  const empty = query.isSuccess && query.data.threads.length === 0
+  const empty = query.isSuccess && threads.length === 0
   const emptyCopy =
     statusQuery.data?.state === "idle"
       ? "No threads yet. Once mail syncs in, it will appear here."
@@ -60,8 +81,13 @@ export function ThreadsSidebar(): React.ReactElement {
           </p>
         )}
 
-        {query.isSuccess &&
-          query.data.threads.map((thread) => <ThreadCard key={thread.id} thread={thread} />)}
+        {query.isSuccess && threads.map((thread) => <ThreadCard key={thread.id} thread={thread} />)}
+
+        {query.isSuccess && hasNextPage && (
+          <div ref={sentinelRef} className="flex items-center justify-center p-3">
+            {isFetchingNextPage && <Spinner aria-label="Loading more threads" />}
+          </div>
+        )}
       </div>
       {syncing && (
         <div className="border-border flex h-12 shrink-0 items-center gap-3 border-t px-4">

@@ -9,7 +9,8 @@ use super::AppError;
 
 #[derive(Serialize)]
 struct ErrorBody {
-    error: ErrorDetail,
+    data: serde_json::Value,
+    errors: Vec<ErrorDetail>,
 }
 
 #[derive(Serialize)]
@@ -39,6 +40,7 @@ impl IntoResponse for AppError {
                 )
             }
             Self::NotFound => (StatusCode::NOT_FOUND, "not_found", "not found"),
+            Self::BadRequest => (StatusCode::BAD_REQUEST, "bad_request", "bad request"),
             Self::MethodNotAllowed => (
                 StatusCode::METHOD_NOT_ALLOWED,
                 "method_not_allowed",
@@ -54,7 +56,8 @@ impl IntoResponse for AppError {
         (
             status,
             Json(ErrorBody {
-                error: ErrorDetail { code, message },
+                data: serde_json::Value::Null,
+                errors: vec![ErrorDetail { code, message }],
             }),
         )
             .into_response()
