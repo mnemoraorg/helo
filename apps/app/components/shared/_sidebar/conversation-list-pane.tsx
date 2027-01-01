@@ -47,7 +47,7 @@ export function ConversationListPane(): React.ReactElement {
           <IconRefresh aria-hidden />
         </Button>
       </div>
-      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-x-clip overflow-y-auto">
         {query.isPending && <p className="text-muted-foreground p-4 text-sm">Loading…</p>}
 
         {query.isError && (
