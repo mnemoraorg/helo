@@ -3,7 +3,7 @@ export interface Participant {
   name: string | null
 }
 
-export interface ConversationSummary {
+export interface ThreadSummary {
   id: string
   subject: string | null
   snippet: string | null
@@ -11,8 +11,8 @@ export interface ConversationSummary {
   participants: Participant[]
 }
 
-export interface ConversationListResponse {
-  conversations: ConversationSummary[]
+export interface ThreadListResponse {
+  threads: ThreadSummary[]
 }
 
 export interface AttachmentMeta {
@@ -30,7 +30,7 @@ export interface Message {
   attachments: AttachmentMeta[]
 }
 
-export interface ConversationDetail {
+export interface ThreadDetail {
   id: string
   subject: string | null
   messages: Message[]

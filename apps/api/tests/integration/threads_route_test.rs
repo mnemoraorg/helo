@@ -193,7 +193,7 @@ fn seed(connection: &mut PgConnection) -> Seed {
     }
 }
 
-async fn conversation_app(database_url: &str) -> axum::Router {
+async fn thread_app(database_url: &str) -> axum::Router {
     let auth_url = spawn_mock_auth().await;
     let mut config = Config::default();
     config.auth.service_url = Some(auth_url);
@@ -217,10 +217,10 @@ async fn json_body(response: axum::response::Response) -> Value {
 async fn get_all_requires_authentication() {
     let (_postgres, database_url) = boot_postgres().await;
     migrate(&database_url);
-    let app = conversation_app(&database_url).await;
+    let app = thread_app(&database_url).await;
 
     let request = Request::builder()
-        .uri("/api/v1/conversations")
+        .uri("/api/v1/threads")
         .body(Body::empty())
         .unwrap();
     let response = app.oneshot(request).await.unwrap();
@@ -234,25 +234,25 @@ async fn get_all_returns_only_the_callers_threads_recency_ordered_with_participa
     migrate(&database_url);
     let mut connection = PgConnection::establish(&database_url).unwrap();
     seed(&mut connection);
-    let app = conversation_app(&database_url).await;
+    let app = thread_app(&database_url).await;
 
     let response = app
-        .oneshot(authed_get("/api/v1/conversations", "token_a"))
+        .oneshot(authed_get("/api/v1/threads", "token_a"))
         .await
         .unwrap();
     assert_eq!(response.status(), StatusCode::OK);
     let body = json_body(response).await;
 
-    let conversations = body["conversations"].as_array().unwrap();
-    assert_eq!(conversations.len(), 2, "user A has exactly two threads");
+    let threads = body["threads"].as_array().unwrap();
+    assert_eq!(threads.len(), 2, "user A has exactly two threads");
 
     // Recency: the refund thread (1h ago) sorts before the export thread (5h ago).
-    assert_eq!(conversations[0]["subject"], "Refund request");
-    assert_eq!(conversations[1]["subject"], "How do I export my data?");
-    assert!(conversations[0]["last_message_at"].is_string());
+    assert_eq!(threads[0]["subject"], "Refund request");
+    assert_eq!(threads[1]["subject"], "How do I export my data?");
+    assert!(threads[0]["last_message_at"].is_string());
 
     // Participants are distinct senders, not raw per-message rows.
-    let export_participants = conversations[1]["participants"].as_array().unwrap();
+    let export_participants = threads[1]["participants"].as_array().unwrap();
     assert_eq!(export_participants.len(), 2);
     let addresses: Vec<&str> = export_participants
         .iter()
@@ -268,17 +268,17 @@ async fn get_all_never_leaks_another_users_threads() {
     migrate(&database_url);
     let mut connection = PgConnection::establish(&database_url).unwrap();
     seed(&mut connection);
-    let app = conversation_app(&database_url).await;
+    let app = thread_app(&database_url).await;
 
     let response = app
-        .oneshot(authed_get("/api/v1/conversations", "token_b"))
+        .oneshot(authed_get("/api/v1/threads", "token_b"))
         .await
         .unwrap();
     let body = json_body(response).await;
 
-    let conversations = body["conversations"].as_array().unwrap();
-    assert_eq!(conversations.len(), 1);
-    assert_eq!(conversations[0]["subject"], "Someone else's mail");
+    let threads = body["threads"].as_array().unwrap();
+    assert_eq!(threads.len(), 1);
+    assert_eq!(threads[0]["subject"], "Someone else's mail");
 }
 
 #[tokio::test]
@@ -287,9 +287,9 @@ async fn detail_returns_messages_in_order_with_bodies_and_attachment_metadata() 
     migrate(&database_url);
     let mut connection = PgConnection::establish(&database_url).unwrap();
     let seeded = seed(&mut connection);
-    let app = conversation_app(&database_url).await;
+    let app = thread_app(&database_url).await;
 
-    let uri = format!("/api/v1/conversations/{}", seeded.user_a_mailbox_thread_one);
+    let uri = format!("/api/v1/threads/{}", seeded.user_a_mailbox_thread_one);
     let response = app.oneshot(authed_get(&uri, "token_a")).await.unwrap();
     assert_eq!(response.status(), StatusCode::OK);
     let body = json_body(response).await;
@@ -319,20 +319,20 @@ async fn detail_returns_not_found_for_another_users_thread() {
     migrate(&database_url);
     let mut connection = PgConnection::establish(&database_url).unwrap();
     let seeded = seed(&mut connection);
-    let app = conversation_app(&database_url).await;
+    let app = thread_app(&database_url).await;
 
     // User B asking for A's thread must get 404 — not 403, so existence never leaks.
-    let uri = format!("/api/v1/conversations/{}", seeded.user_a_mailbox_thread_two);
+    let uri = format!("/api/v1/threads/{}", seeded.user_a_mailbox_thread_two);
     let response = app.clone().oneshot(authed_get(&uri, "token_b")).await.unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 
     // A nonexistent id behaves identically.
-    let uri = format!("/api/v1/conversations/{}", Uuid::new_v4());
+    let uri = format!("/api/v1/threads/{}", Uuid::new_v4());
     let response = app.clone().oneshot(authed_get(&uri, "token_a")).await.unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 
     // Sanity: B's own thread IS reachable for B.
-    let uri = format!("/api/v1/conversations/{}", seeded.user_b_thread);
+    let uri = format!("/api/v1/threads/{}", seeded.user_b_thread);
     let response = app.oneshot(authed_get(&uri, "token_b")).await.unwrap();
     assert_eq!(response.status(), StatusCode::OK);
 }

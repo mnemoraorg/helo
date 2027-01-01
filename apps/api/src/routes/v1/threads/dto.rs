@@ -21,7 +21,7 @@ impl From<ThreadParticipant> for ParticipantResponse {
 }
 
 #[derive(Debug, Serialize)]
-pub struct ConversationSummaryResponse {
+pub struct ThreadSummaryResponse {
     pub id: String,
     pub subject: Option<String>,
     pub snippet: Option<String>,
@@ -30,8 +30,8 @@ pub struct ConversationSummaryResponse {
 }
 
 #[derive(Debug, Serialize)]
-pub struct ConversationListResponse {
-    pub conversations: Vec<ConversationSummaryResponse>,
+pub struct ThreadListResponse {
+    pub threads: Vec<ThreadSummaryResponse>,
 }
 
 #[derive(Debug, Serialize)]
@@ -62,7 +62,7 @@ pub struct MessageResponse {
 }
 
 #[derive(Debug, Serialize)]
-pub struct ConversationDetailResponse {
+pub struct ThreadDetailResponse {
     pub id: String,
     pub subject: Option<String>,
     pub messages: Vec<MessageResponse>,
@@ -71,8 +71,8 @@ pub struct ConversationDetailResponse {
 pub fn summarize(
     thread: ThreadModel,
     participants: Vec<ThreadParticipant>,
-) -> ConversationSummaryResponse {
-    ConversationSummaryResponse {
+) -> ThreadSummaryResponse {
+    ThreadSummaryResponse {
         id: thread.id.to_string(),
         subject: thread.subject,
         snippet: thread.snippet,
@@ -87,8 +87,8 @@ pub fn summarize(
 pub fn detail(
     thread: ThreadModel,
     messages: Vec<(MessageModel, Vec<AttachmentModel>)>,
-) -> ConversationDetailResponse {
-    ConversationDetailResponse {
+) -> ThreadDetailResponse {
+    ThreadDetailResponse {
         id: thread.id.to_string(),
         subject: thread.subject,
         messages: messages
