@@ -10,7 +10,7 @@ use api::{build_router, config::Config, state::AppState};
 
 #[tokio::test]
 async fn health_returns_ok() {
-    let app = build_router(AppState::new(Config::default(), None));
+    let app = build_router(AppState::new(Config::default(), None, None));
 
     let response = app
         .oneshot(
@@ -32,7 +32,7 @@ async fn health_returns_ok() {
 
 #[tokio::test]
 async fn health_generates_a_request_id_when_none_is_sent() {
-    let app = build_router(AppState::new(Config::default(), None));
+    let app = build_router(AppState::new(Config::default(), None, None));
 
     let response = app
         .oneshot(
@@ -53,7 +53,7 @@ async fn health_generates_a_request_id_when_none_is_sent() {
 
 #[tokio::test]
 async fn health_propagates_a_caller_supplied_request_id() {
-    let app = build_router(AppState::new(Config::default(), None));
+    let app = build_router(AppState::new(Config::default(), None, None));
 
     let response = app
         .oneshot(
@@ -76,7 +76,7 @@ async fn health_propagates_a_caller_supplied_request_id() {
 async fn health_allows_a_configured_origin() {
     let mut config = Config::default();
     config.cors.allowed_origins = vec!["http://localhost:50001".to_string()];
-    let app = build_router(AppState::new(config, None));
+    let app = build_router(AppState::new(config, None, None));
 
     let response = app
         .oneshot(

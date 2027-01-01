@@ -39,7 +39,7 @@ async fn me_provisions_and_reuses_the_domain_user_end_to_end() {
 
     let mut config = Config::default();
     config.auth.service_url = Some(auth_url);
-    let state = AppState::new(config, Some(build_pool(&database_url)));
+    let state = AppState::new(config, Some(build_pool(&database_url)), None);
     let app = build_router(state);
 
     let request = || {

@@ -71,7 +71,11 @@ fn decodes_html_entities_in_html_derived_body_text() {
 
 #[test]
 fn leaves_entity_like_sequences_in_plain_text_untouched() {
-    let body = payload("text/plain", Some(&base64url("literal &#39; stays")), vec![]);
+    let body = payload(
+        "text/plain",
+        Some(&base64url("literal &#39; stays")),
+        vec![],
+    );
     assert_eq!(
         extract_body_text(&body),
         Some("literal &#39; stays".to_string())
