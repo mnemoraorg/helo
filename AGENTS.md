@@ -13,6 +13,8 @@ These instructions apply across the repository. More specific rules in `.devin/r
 - Follow [`.devin/rules/apps/auth/structure.md`](.devin/rules/apps/auth/structure.md) when working in `apps/auth/`.
 - Follow [`.devin/rules/data-access.md`](.devin/rules/data-access.md) when working in any client-facing application (`apps/app/` today, and any future frontend); it governs the `api/` and `hooks/` data-access layers shared by all of them.
 - Follow [`.devin/rules/ui.md`](.devin/rules/ui.md) when writing or editing component markup in any frontend app or `packages/ui-w`.
+- Follow [`.devin/rules/component-structure.md`](.devin/rules/component-structure.md) when creating or moving component files or directories in any frontend app.
+- Follow [`.devin/rules/comments.md`](.devin/rules/comments.md) when writing or editing code anywhere in the repository; code carries no comments by default.
 - Follow [`.devin/rules/apps/web/structure.md`](.devin/rules/apps/web/structure.md) when working in `apps/web/`.
 - Read [`.docs/devin.md`](.docs/devin.md) when changing how Devin rules, skills, or documentation are organized.
 - Read [`.docs/port.md`](.docs/port.md) before adding, moving, or removing local application or service listeners.

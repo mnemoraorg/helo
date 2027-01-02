@@ -4,9 +4,6 @@ use uuid::Uuid;
 use crate::db::schema::email_mailboxes;
 use crate::error::AppError;
 
-/// Registers a mailbox for its owner, or refreshes the address when the
-/// row already exists. One mailbox per owner is a database invariant
-/// (`mailboxes_owner_user_id_key`), so the conflict target is the owner.
 pub fn upsert_mailbox(
     connection: &mut PgConnection,
     owner_user_id: Uuid,
