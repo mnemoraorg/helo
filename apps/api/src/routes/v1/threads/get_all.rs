@@ -43,8 +43,6 @@ pub async fn get_all_threads(
     let auth_user_id = user.auth_user_id.clone();
     let (threads, pagination) = db::with_connection(pool, move |connection| {
         let domain_user = find_or_create_by_auth_user_id(connection, &auth_user_id)?;
-        // One extra row is the has_next oracle: cheaper than a COUNT(*)
-        // and the only honest answer under concurrent writes.
         let rows = get_all_threads_for_owner(connection, domain_user.id, limit + 1, cursor)?;
         let has_next = rows.len() as i64 > limit;
         let rows: Vec<_> = rows.into_iter().take(limit as usize).collect();

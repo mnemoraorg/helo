@@ -6,10 +6,6 @@ use crate::{
     extractors::auth_user::AuthUser, state::AppState,
 };
 
-/// Kicks discovery+sync for the calling user immediately rather than at
-/// the next timer tick. Always 202: the work happens in the background,
-/// repeated kicks collapse into the in-flight pass, and progress is
-/// observable through GET /api/v1/sync.
 pub async fn sync_now(
     user: AuthUser,
     State(state): State<AppState>,

@@ -254,8 +254,6 @@ async fn get_all_returns_only_the_callers_threads_recency_ordered_with_participa
     assert_eq!(threads[1]["subject"], "How do I export my data?");
     assert!(threads[0]["last_message_at"].is_string());
 
-    // The envelope contract: errors always present, pagination carries
-    // the keyset metadata rather than page arithmetic.
     assert_eq!(body["errors"].as_array().unwrap().len(), 0);
     assert_eq!(body["pagination"]["items"], 2);
     assert_eq!(body["pagination"]["has_next"], false);

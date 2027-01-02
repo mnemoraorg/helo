@@ -21,11 +21,6 @@ export function ThreadsSidebar(): React.ReactElement {
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = query
   const threads = query.data?.pages.flatMap((page) => page.threads) ?? []
 
-  // Infinite scroll: the sentinel entering the viewport is the fetch
-  // signal. IntersectionObserver rather than a scroll handler because
-  // it also covers the no-scrollbar case — a first page shorter than
-  // the column never fires a scroll event, but the sentinel is simply
-  // visible and the next page arrives unprompted.
   React.useEffect(() => {
     const sentinel = sentinelRef.current
     if (!sentinel) {
